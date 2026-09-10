@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+npm ci
+npm run check
+npm run test:unit
+npm run build
+
+echo "WeForge checks passed."
