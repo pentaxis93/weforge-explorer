@@ -1,0 +1,13 @@
+{
+  "nodes": {
+    "defaultHttpdPort": 8081,
+    "defaultHttpdScheme": "http"
+  },
+  "preferredSeeds": [
+    {
+      "hostname": "localhost",
+      "port": 8081,
+      "scheme": "http"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "nodes": {
+    "fallbackPublicExplorer": "FALLBACK_PUBLIC_EXPLORER",
+    "requiredApiVersion": "REQUIRED_API_VERSION",
+    "defaultHttpdPort": "DEFAULT_HTTPD_PORT",
+    "defaultLocalHttpdPort": "DEFAULT_LOCAL_HTTPD_PORT",
+    "defaultHttpdScheme": "DEFAULT_HTTPD_SCHEME"
+  },
+  "source": {
+    "commitsPerPage": "COMMITS_PER_PAGE"
+  },
+  "supportWebsite": "SUPPORT_WEBSITE",
+  "deploymentId": "VERCEL_DEPLOYMENT_ID",
+  "fallbackPreferredSeed": {
+    "__name": "PREFERRED_SEEDS",
+    "__format": "json"
+  }
+}

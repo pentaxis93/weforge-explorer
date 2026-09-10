@@ -1,0 +1,2 @@
+#!/bin/sh
+find "$(dirname "$0")/artifacts" -type f -name '*.sha256' -exec cat {} +
