@@ -9,7 +9,7 @@ test("default theme", async ({ page }) => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect(page.locator("html")).toHaveAttribute(
       "data-codefont",
-      "jetbrains",
+      "firacode",
     );
   }
 });
@@ -76,9 +76,9 @@ test("change code font", async ({ page }) => {
   await page.getByRole("button", { name: "Code Font System" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-codefont", "system");
 
-  await page.getByRole("button", { name: "Code Font JetBrains Mono" }).click();
+  await page.getByRole("button", { name: "Code Font Fira Code" }).click();
   await expect(page.locator("html")).toHaveAttribute(
     "data-codefont",
-    "jetbrains",
+    "firacode",
   );
 });

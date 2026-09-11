@@ -23,13 +23,13 @@ export function loadTheme(): Theme {
   return matches ? "dark" : "light";
 }
 
-const codeFontSchema = union([literal("jetbrains"), literal("system")]);
+const codeFontSchema = union([literal("firacode"), literal("system")]);
 type CodeFont = z.infer<typeof codeFontSchema>;
 
 export const codeFont = storedWritable(
   "codefont",
   codeFontSchema,
-  "jetbrains",
+  "firacode",
   !window.localStorage,
 );
 
@@ -39,9 +39,9 @@ export const codeFonts: {
   displayName: string;
 }[] = [
   {
-    storedName: "jetbrains",
-    fontFamily: "JetBrains Mono",
-    displayName: "JetBrains Mono",
+    storedName: "firacode",
+    fontFamily: "Fira Code",
+    displayName: "Fira Code",
   },
   { storedName: "system", fontFamily: "monospace", displayName: "System" },
 ];
