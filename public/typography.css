@@ -50,26 +50,98 @@
   src: url("fonts/JetBrainsMono-Bold.woff2");
 }
 
+@font-face {
+  font-family: "Anybody";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/Anybody-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Recursive";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/RecursiveSans-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Recursive";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/RecursiveSans-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Recursive";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/RecursiveSans-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Recursive";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/RecursiveSans-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/FiraCode-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/FiraCode-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/FiraCode-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/FiraCode-Bold.woff2") format("woff2");
+}
+
 :root {
-  --txt-heading-xxs: 600 0.75rem/1rem Booton, sans-serif;
-  --txt-heading-xs: 600 0.875rem/1.25rem Booton, sans-serif;
-  --txt-heading-s: 600 1rem/1.25rem Booton, sans-serif;
-  --txt-heading-m: 600 1.125rem/1.25rem Booton, sans-serif;
-  --txt-heading-l: 600 1.375rem/1.75rem Booton, sans-serif;
-  --txt-heading-xl: 600 1.75rem/2rem Booton, sans-serif;
-  --txt-heading-xxl: 600 2rem/2.25rem Booton, sans-serif;
+  --txt-heading-xxs: 600 0.75rem/1rem Recursive, system-ui, sans-serif;
+  --txt-heading-xs: 600 0.875rem/1.25rem Recursive, system-ui, sans-serif;
+  --txt-heading-s: 600 1rem/1.25rem Recursive, system-ui, sans-serif;
+  --txt-heading-m: 600 1.125rem/1.25rem Recursive, system-ui, sans-serif;
+  --txt-heading-l: 600 1.375rem/1.75rem Recursive, system-ui, sans-serif;
+  --txt-heading-xl: 600 1.75rem/2rem Recursive, system-ui, sans-serif;
+  --txt-heading-xxl: 600 2rem/2.25rem Recursive, system-ui, sans-serif;
 
-  --txt-body-s-regular: 400 0.75rem/1rem Booton, sans-serif;
-  --txt-body-s-medium: 468 0.75rem/1rem Booton, sans-serif;
-  --txt-body-s-semibold: 600 0.75rem/1rem Booton, sans-serif;
+  --txt-body-s-regular: 400 0.75rem/1rem Recursive, system-ui, sans-serif;
+  --txt-body-s-medium: 500 0.75rem/1rem Recursive, system-ui, sans-serif;
+  --txt-body-s-semibold: 600 0.75rem/1rem Recursive, system-ui, sans-serif;
 
-  --txt-body-m-regular: 400 0.875rem/1.25rem Booton, sans-serif;
-  --txt-body-m-medium: 468 0.875rem/1.25rem Booton, sans-serif;
-  --txt-body-m-semibold: 600 0.875rem/1.25rem Booton, sans-serif;
+  --txt-body-m-regular: 400 0.875rem/1.25rem Recursive, system-ui, sans-serif;
+  --txt-body-m-medium: 500 0.875rem/1.25rem Recursive, system-ui, sans-serif;
+  --txt-body-m-semibold: 600 0.875rem/1.25rem Recursive, system-ui, sans-serif;
 
-  --txt-body-l-regular: 400 1rem/1.5rem Booton, sans-serif;
-  --txt-body-l-medium: 468 1rem/1.5rem Booton, sans-serif;
-  --txt-body-l-semibold: 600 1rem/1.5rem Booton, sans-serif;
+  --txt-body-l-regular: 400 1rem/1.5rem Recursive, system-ui, sans-serif;
+  --txt-body-l-medium: 500 1rem/1.5rem Recursive, system-ui, sans-serif;
+  --txt-body-l-semibold: 600 1rem/1.5rem Recursive, system-ui, sans-serif;
 }
 
 [data-codefont="system"] {
@@ -88,7 +160,7 @@ html {
   -ms-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
-  font-family: Booton, sans-serif;
+  font-family: Recursive, system-ui, sans-serif;
   /* The root element font size has to be set in px,
    * otherwise Safari breaks. */
   font-size: 16px;
