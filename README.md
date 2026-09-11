@@ -57,7 +57,7 @@ npm run build
 
 ## Configuration
 
-Defaults live in [config/default.json](config/default.json) and environment overrides in [config/custom-environment-variables.json](config/custom-environment-variables.json); the runtime `config.json` mechanism, described in the [upstream README at the imported revision](https://github.com/radicle-dev/radicle-explorer/blob/fb11e4d9c2c758468b9dca5c615f2392fb011c6e/README.md#run-time-configuration), is how the live service selects the WeForge seed.
+See [operator configuration](docs/configuration.md) for build and runtime settings and [examples/config.json](examples/config.json) for an illustrative WeForge configuration.
 Production configuration, credentials, and service management live in a separate private operations repository.
 
 ## Contributing
