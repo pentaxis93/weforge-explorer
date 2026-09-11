@@ -1,0 +1,49 @@
+# WeForge identity
+
+WeForge is an Explorer for browsing Radicle repositories, issues, and patches. The package/application name remains `radicle-explorer`; the visible name, HTML name metadata, document title, and manifest name are `WeForge`. Marketing routes retain their Radicle titles, copy, and styling. Because `src/marketing/Marketing.svelte` uses the shared application header, the WeForge wordmark is the only marketing-visible identity change in Patch 2.
+
+## Typography
+
+| Use | Family | Weights | License |
+| --- | --- | --- | --- |
+| Wordmark | Anybody 1.113 | 600 | SIL Open Font License 1.1 (`public/fonts/OFL-Anybody.txt`) |
+| Interface | Recursive 1.085 | 400, 500, 600, 700 | SIL Open Font License 1.1 (`public/fonts/OFL-Recursive.txt`) |
+| Bundled code | Fira Code 6.2 (font version 6.002) | 400, 500, 600, 700 | SIL Open Font License 1.1 (`public/fonts/OFL-FiraCode.txt`) |
+
+Anybody and Recursive use `system-ui, sans-serif` fallbacks. Fira Code uses `ui-monospace, monospace`; ligatures are the font's default features and nothing in the application disables them. The optional System code-font choice remains `monospace`. The static files are served from `public/fonts/`; no font is fetched from a third party. Recursive is primarily Latin with partial Greek coverage, so other scripts use the fallback stack.
+
+Source projects are [Anybody](https://github.com/Etcetera-Type-Co/Anybody), [Recursive](https://github.com/arrowtype/recursive), and the [Fira Code 6.2 release](https://github.com/tonsky/FiraCode/releases/tag/6.2).
+
+## Jade palette
+
+| Semantic role          | Light     | Dark (Jade Deepest) |
+| ---------------------- | --------- | ------------------- |
+| Surface base           | `#f0f3f2` | `#040907`           |
+| Canvas                 | `#f8fbfa` | `#09100e`           |
+| Subtle surface         | `#e8ebea` | `#101816`           |
+| Mid surface            | `#dde3e1` | `#171f1d`           |
+| Strong surface         | `#d2d9d7` | `#1f2725`           |
+| Primary text           | `#28302d` | `#dae4e1`           |
+| Secondary text         | `#3c4542` | `#c0cac7`           |
+| Tertiary text          | `#48514e` | `#adb7b4`           |
+| Quaternary text        | `#515a58` | `#9da7a4`           |
+| Subtle border          | `#dde3e1` | `#171f1d`           |
+| Mid border             | `#d2d9d7` | `#1f2725`           |
+| Strong border          | `#b6c0bd` | `#3d4643`           |
+| Brand surface          | `#016e5b` | `#49b49b`           |
+| Brand hover            | `#035e4d` | `#5ec7ad`           |
+| On-brand text          | `#f8fbfa` | `#101816`           |
+| Brand text/link        | `#056453` | `#75cbb4`           |
+| Brand border/indicator | `#017460` | `#49b49b`           |
+
+The palette is integrated into the existing unconditional primitive scale in `public/colors.css`. Consequently, the dark modal scrim resolves to `#101816a3`, rather than the frozen design export's `#00060fa3`. This is the single accepted deviation from `planning/patch-2-handoff/colors/jade.json`.
+
+## Icons and metadata
+
+The Weave mark is the interlocking-loop asset at `public/images/weforge-mark.svg`. Browser and installation assets are `public/favicon.svg`, `public/favicon.png`, `public/images/apple-touch-icon.png`, `public/images/weforge-icon-192.png`, and `public/images/weforge-icon-512.png`. The manifest icons use purpose `any`.
+
+The exact HTML and manifest description is: “Browse Radicle repositories, issues, and patches.” The manifest id remains `radicle-explorer`, its start URL remains `/`, and its display mode remains `standalone`.
+
+## Reference screenshots
+
+The screenshots in `docs/identity/` were captured from a Node 24 production build served by `npm run serve -- --strictPort --port 3001`. A one-off Playwright script used the repository's e2e fixture httpd on localhost:8081 and waited for network and font loading. It captured the node route and the source-browsing fixture's `src/true.c` source route in explicit light and dark themes at 1440x900 and 375x812 CSS pixels. The capture script was not committed.

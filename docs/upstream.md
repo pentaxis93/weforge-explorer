@@ -32,7 +32,10 @@ Keep upstream updates in their own patch, separate from feature work.
 1. Fetch the canonical remote with `git fetch upstream`.
 2. Create a branch from the current WeForge integration branch for the update.
 3. Merge with `git merge upstream/master`.
-4. Resolve conflicts only in WeForge-owned paths: `README.md`, `.gitignore`, `docs/`, and `scripts/weforge-check`. Keep our README and review relevant upstream documentation changes. Preserve upstream files elsewhere without local edits.
+4. Resolve conflicts only in WeForge-owned paths. Keep our changes in these paths and review relevant upstream changes rather than accepting either side wholesale:
+   - Patches 0 and 1: `README.md`, `.gitignore`, `docs/` (including `docs/configuration.md`), `scripts/weforge-check`, `config/custom-environment-variables.json`, `examples/config.json`, `tests/unit/configEnvironment.test.ts`, and `tests/e2e/config.spec.ts`.
+   - Patch 2 assets and styles: `public/fonts/Anybody-SemiBold.woff2`, `public/fonts/RecursiveSans-*.woff2`, `public/fonts/FiraCode-*.woff2`, `public/fonts/OFL-*.txt`, `public/images/`, `public/favicon.svg`, `public/favicon.png`, `public/app.webmanifest`, `public/typography.css`, `public/colors.css`, `public/index.css`, `public/prettylights.css`, and `index.html`.
+   - Patch 2 application and tests: `src/components/Wordmark.svelte`, `src/components/Header.svelte`, `src/lib/appearance.ts`, `src/lib/router.ts`, `src/views/explore/router.ts`, `tests/e2e/theme.spec.ts`, and `tests/e2e/router.spec.ts`.
 5. Run `scripts/weforge-check` from a clean checkout of the candidate.
 6. Append the import date, full upstream commit, and notes to the table.
 7. Open a Radicle patch against the WeForge repository for review.
