@@ -1,6 +1,6 @@
 # WeForge identity
 
-WeForge is an Explorer for browsing Radicle repositories, issues, and patches. The package/application name remains `radicle-explorer`; the visible name, HTML name metadata, document title, and manifest name are `WeForge`. Marketing routes retain their Radicle titles, copy, and styling. Because `src/marketing/Marketing.svelte` uses the shared application header, the WeForge wordmark is the only marketing-visible identity change in Patch 2.
+WeForge is an Explorer for browsing Radicle repositories, issues, and patches. The package/application name remains `radicle-explorer`; the visible name, HTML name metadata, document title, and manifest name are `WeForge`. Marketing-specific content, titles, canonical links, and font-specific styles are unchanged. Marketing pages inherit the shared application header and wordmark, shared palette and typography tokens, global focus treatment, and new browser and installation icons.
 
 ## Typography
 
