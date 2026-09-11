@@ -11,7 +11,7 @@
   },
   "supportWebsite": "SUPPORT_WEBSITE",
   "deploymentId": "VERCEL_DEPLOYMENT_ID",
-  "fallbackPreferredSeed": {
+  "preferredSeeds": {
     "__name": "PREFERRED_SEEDS",
     "__format": "json"
   }
