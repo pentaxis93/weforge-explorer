@@ -1,14 +1,21 @@
 {
   "id": "radicle-explorer",
-  "name": "Radicle Explorer",
-  "short_name": "Radicle",
-  "description": "Explore the Radicle network",
+  "name": "WeForge",
+  "short_name": "WeForge",
+  "description": "Browse Radicle repositories, issues, and patches.",
   "start_url": "/",
   "icons": [
     {
-      "src": "/images/apple-touch-icon.png",
+      "src": "/images/weforge-icon-192.png",
       "type": "image/png",
-      "sizes": "192x192"
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/weforge-icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
     }
   ],
   "display": "standalone"

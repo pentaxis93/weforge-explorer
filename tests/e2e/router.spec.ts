@@ -25,6 +25,7 @@ test("navigate between landing and repo page", async ({ page }) => {
 
 test("navigation between node and repo pages", async ({ page }) => {
   await page.goto("/nodes/localhost");
+  await expect(page).toHaveTitle("localhost · WeForge");
 
   const repo = page
     .locator(".repo-card", { hasText: "source-browsing" })
@@ -127,7 +128,7 @@ test.describe("repo page navigation", () => {
     });
     const title = await page.title();
     expect(title).toBe(
-      "source-browsing · Git repository for source browsing tests",
+      "source-browsing · Git repository for source browsing tests · WeForge",
     );
   });
 
@@ -139,7 +140,7 @@ test.describe("repo page navigation", () => {
       waitUntil: "networkidle",
     });
     const title = await page.title();
-    expect(title).toBe("RepoWithNoDescription");
+    expect(title).toBe("RepoWithNoDescription · WeForge");
   });
 
   test("navigate repo paths with an explicitly selected peer", async ({

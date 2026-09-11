@@ -107,9 +107,9 @@ export function exploreTitle(
         : route.params.sort === "seeding"
           ? "Most seeded"
           : "All repos";
-    return [heading, "Explore", "Radicle"];
+    return [heading, "Explore"];
   }
-  return ["Explore", "Radicle"];
+  return ["Explore"];
 }
 
 export async function loadExploreRoute(): Promise<

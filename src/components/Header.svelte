@@ -24,7 +24,7 @@
   import Icon from "@app/components/Icon.svelte";
   import IconButton from "@app/components/IconButton.svelte";
   import Link from "@app/components/Link.svelte";
-  import Logo from "@app/components/Logo.svelte";
+  import Wordmark from "@app/components/Wordmark.svelte";
   import Popover from "@app/components/Popover.svelte";
   import HeaderSearch from "@app/views/explore/HeaderSearch.svelte";
   import MobileNav from "@app/marketing/MobileNav.svelte";
@@ -219,10 +219,10 @@
     <div class="left-section">
       {#if !hideLogo}
         <Link
-          ariaLabel="Radicle"
+          ariaLabel="WeForge"
           route={homeRoute()}
-          style="height: 1rem; display: flex; align-items: center;">
-          <span class="header-logo"><Logo /></span>
+          style="height: 1.25rem; display: flex; align-items: center;">
+          <span class="header-logo"><Wordmark /></span>
         </Link>
       {/if}
       {#if $$slots.breadcrumbs && !hideLogo}

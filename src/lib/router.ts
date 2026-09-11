@@ -280,15 +280,16 @@ function setTitle(loadedRoute: LoadedRoute) {
   const title: string[] = [];
 
   if (loadedRoute.resource === "booting") {
-    title.push("Radicle");
+    title.push("WeForge");
   } else if (loadedRoute.resource === "error") {
     title.push("Error");
-    title.push("Radicle");
+    title.push("WeForge");
   } else if (loadedRoute.resource === "users") {
     title.push(...userTitle(loadedRoute));
+    title.push("WeForge");
   } else if (loadedRoute.resource === "notFound") {
     title.push("Page not found");
-    title.push("Radicle");
+    title.push("WeForge");
   } else if (
     loadedRoute.resource === "repo.source" ||
     loadedRoute.resource === "repo.history" ||
@@ -301,13 +302,16 @@ function setTitle(loadedRoute: LoadedRoute) {
     loadedRoute.resource === "repo.release"
   ) {
     title.push(...repoTitle(loadedRoute));
+    title.push("WeForge");
   } else if (loadedRoute.resource === "nodes") {
     title.push(loadedRoute.params.baseUrl.hostname);
+    title.push("WeForge");
   } else if (
     loadedRoute.resource === "explore" ||
     loadedRoute.resource === "explore.repos"
   ) {
     title.push(...exploreTitle(loadedRoute));
+    title.push("WeForge");
   } else if (loadedRoute.resource === "landing") {
     title.push("Radicle");
   } else if (loadedRoute.resource === "learn") {
