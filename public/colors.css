@@ -52,15 +52,15 @@
   --color-code-functions: var(--color-accent-emerald-700);
 
   /* Brand. */
-  --color-brand-bg: var(--color-accent-blue-600);
-  --color-brand-hover: var(--color-accent-blue-500);
-  --color-brand-text-light: var(--color-accent-blue-600);
-  --color-brand-text-dark: var(--color-accent-blue-400);
-  --color-text-on-brand: var(--color-neutrals-opaque-light-0);
+  --color-brand-bg: #016e5b;
+  --color-brand-hover: #035e4d;
+  --color-brand-text-light: #056453;
+  --color-brand-text-dark: #056453;
+  --color-text-on-brand: #f8fbfa;
 
   --color-surface-brand-primary: var(--color-brand-bg);
   --color-surface-brand-secondary: var(--color-brand-hover);
-  --color-border-brand: var(--color-brand-hover);
+  --color-border-brand: #017460;
   --color-text-brand: var(--color-brand-text-light);
 }
 
@@ -117,60 +117,66 @@
   --color-code-error: var(--color-semantic-red-400);
   --color-code-functions: var(--color-accent-emerald-400);
 
+  --color-brand-bg: #49b49b;
+  --color-brand-hover: #5ec7ad;
+  --color-brand-text-light: #75cbb4;
+  --color-brand-text-dark: #75cbb4;
+  --color-text-on-brand: #101816;
+  --color-border-brand: #49b49b;
   --color-text-brand: var(--color-brand-text-dark);
 }
 
 /* Internal color system, don't use directly! */
 :root {
-  --color-neutrals-opaque-light-0: #ffffff;
-  --color-neutrals-opaque-light-50: #f8f9fa;
-  --color-neutrals-opaque-light-100: #f1f3f5;
-  --color-neutrals-opaque-light-150: #e9ebef;
-  --color-neutrals-opaque-light-200: #e1e4e8;
-  --color-neutrals-opaque-light-250: #d6d9e0;
-  --color-neutrals-opaque-light-300: #c9cdd4;
-  --color-neutrals-opaque-light-400: #a2a7b1;
-  --color-neutrals-opaque-light-500: #7a8190;
-  --color-neutrals-opaque-light-600: #5a5f6b;
-  --color-neutrals-opaque-light-700: #3a3f49;
-  --color-neutrals-opaque-light-800: #1f232b;
-  --color-neutrals-opaque-light-900: #0b0d12;
+  --color-neutrals-opaque-light-0: #f8fbfa;
+  --color-neutrals-opaque-light-50: #f0f3f2;
+  --color-neutrals-opaque-light-100: #e8ebea;
+  --color-neutrals-opaque-light-150: #dde3e1;
+  --color-neutrals-opaque-light-200: #d2d9d7;
+  --color-neutrals-opaque-light-250: #c7d0cd;
+  --color-neutrals-opaque-light-300: #b6c0bd;
+  --color-neutrals-opaque-light-400: #88928f;
+  --color-neutrals-opaque-light-500: #515a58;
+  --color-neutrals-opaque-light-600: #48514e;
+  --color-neutrals-opaque-light-700: #3c4542;
+  --color-neutrals-opaque-light-800: #323a37;
+  --color-neutrals-opaque-light-900: #28302d;
 
-  --color-neutrals-opaque-dark-0: #00060f;
-  --color-neutrals-opaque-dark-50: #0a1018;
-  --color-neutrals-opaque-dark-100: #141a22;
-  --color-neutrals-opaque-dark-150: #1f242c;
-  --color-neutrals-opaque-dark-200: #29303a;
-  --color-neutrals-opaque-dark-250: #33383f;
-  --color-neutrals-opaque-dark-300: #3d4248;
-  --color-neutrals-opaque-dark-400: #52565c;
-  --color-neutrals-opaque-dark-500: #666a6f;
-  --color-neutrals-opaque-dark-600: #8f9296;
-  --color-neutrals-opaque-dark-700: #b8babc;
-  --color-neutrals-opaque-dark-800: #e0e1e2;
-  --color-neutrals-opaque-dark-900: #ffffff;
+  --color-neutrals-opaque-dark-0: #040907;
+  --color-neutrals-opaque-dark-50: #09100e;
+  --color-neutrals-opaque-dark-100: #101816;
+  --color-neutrals-opaque-dark-150: #171f1d;
+  --color-neutrals-opaque-dark-200: #1f2725;
+  --color-neutrals-opaque-dark-250: #2c3432;
+  --color-neutrals-opaque-dark-300: #3d4643;
+  --color-neutrals-opaque-dark-400: #606966;
+  --color-neutrals-opaque-dark-500: #9da7a4;
+  --color-neutrals-opaque-dark-600: #adb7b4;
+  --color-neutrals-opaque-dark-700: #c0cac7;
+  --color-neutrals-opaque-dark-800: #cdd7d4;
+  --color-neutrals-opaque-dark-900: #dae4e1;
 
-  --color-neutrals-alpha-light-50: #00060f0a;
-  --color-neutrals-alpha-light-100: #00060f14;
-  --color-neutrals-alpha-light-200: #00060f1f;
-  --color-neutrals-alpha-light-300: #00060f29;
-  --color-neutrals-alpha-light-400: #00060f3d;
-  --color-neutrals-alpha-light-500: #00060f52;
-  --color-neutrals-alpha-light-600: #00060f7a;
-  --color-neutrals-alpha-light-700: #00060fa3;
-  --color-neutrals-alpha-light-800: #00060fcc;
-  --color-neutrals-alpha-light-900: #00060feb;
+  --color-neutrals-alpha-light-50: #1018160a;
+  --color-neutrals-alpha-light-100: #10181614;
+  --color-neutrals-alpha-light-200: #1018161f;
+  --color-neutrals-alpha-light-300: #10181629;
+  --color-neutrals-alpha-light-400: #1018163d;
+  --color-neutrals-alpha-light-500: #10181652;
+  --color-neutrals-alpha-light-600: #1018167a;
+  --color-neutrals-alpha-light-700: #101816a3;
+  --color-neutrals-alpha-light-800: #101816cc;
+  --color-neutrals-alpha-light-900: #101816eb;
 
-  --color-neutrals-alpha-dark-50: #ffffff0a;
-  --color-neutrals-alpha-dark-100: #ffffff14;
-  --color-neutrals-alpha-dark-200: #ffffff1f;
-  --color-neutrals-alpha-dark-300: #ffffff29;
-  --color-neutrals-alpha-dark-400: #ffffff3d;
-  --color-neutrals-alpha-dark-500: #ffffff52;
-  --color-neutrals-alpha-dark-600: #ffffff7a;
-  --color-neutrals-alpha-dark-700: #ffffffa3;
-  --color-neutrals-alpha-dark-800: #ffffffcc;
-  --color-neutrals-alpha-dark-900: #ffffffeb;
+  --color-neutrals-alpha-dark-50: #dae4e10a;
+  --color-neutrals-alpha-dark-100: #dae4e114;
+  --color-neutrals-alpha-dark-200: #dae4e11f;
+  --color-neutrals-alpha-dark-300: #dae4e129;
+  --color-neutrals-alpha-dark-400: #dae4e13d;
+  --color-neutrals-alpha-dark-500: #dae4e152;
+  --color-neutrals-alpha-dark-600: #dae4e17a;
+  --color-neutrals-alpha-dark-700: #dae4e1a3;
+  --color-neutrals-alpha-dark-800: #dae4e1cc;
+  --color-neutrals-alpha-dark-900: #dae4e1eb;
 
   --color-accent-blue-0: #f4f9ff;
   --color-accent-blue-100: #d6e9ff;

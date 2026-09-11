@@ -48,19 +48,19 @@ test("change theme", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator("body")).toHaveCSS(
     "background-color",
-    "rgb(248, 249, 250)",
+    "rgb(240, 243, 242)",
   );
   // Source highlighting reacts to theme change.
-  await expect(page.getByText("() {")).toHaveCSS("color", "rgb(11, 13, 18)");
+  await expect(page.getByText("() {")).toHaveCSS("color", "rgb(40, 48, 45)");
 
   await page.getByRole("button", { name: "Dark Mode" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator("body")).toHaveCSS(
     "background-color",
-    "rgb(0, 6, 15)",
+    "rgb(4, 9, 7)",
   );
   // Source highlighting reacts to theme change.
-  await expect(page.getByText("() {")).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(page.getByText("() {")).toHaveCSS("color", "rgb(218, 228, 225)");
 });
 
 test("change code font", async ({ page }) => {
