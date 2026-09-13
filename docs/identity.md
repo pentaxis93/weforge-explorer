@@ -36,7 +36,7 @@ Source projects are [Anybody](https://github.com/Etcetera-Type-Co/Anybody), [Rec
 | Brand text/link        | `#056453` | `#75cbb4`           |
 | Brand border/indicator | `#017460` | `#49b49b`           |
 
-The palette is integrated into the existing unconditional primitive scale in `public/colors.css`. Consequently, the dark modal scrim resolves to `#101816a3`, rather than the frozen design export's `#00060fa3`. This is the single accepted deviation from `planning/patch-2-handoff/colors/jade.json`.
+The palette is integrated into the existing unconditional primitive scale in `public/colors.css`. Consequently, the dark modal scrim resolves to `#101816a3`, rather than the frozen design export's `#00060fa3`. This is the single accepted deviation from the approved design export.
 
 ## Icons and metadata
 
