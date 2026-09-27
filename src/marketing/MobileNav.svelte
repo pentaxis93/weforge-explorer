@@ -7,18 +7,20 @@
     routeToPath,
     useDefaultNavigation,
   } from "@app/lib/router";
+  import { determineSeed, selectedSeed } from "@app/views/nodes/SeedSelector";
 
   import Footer from "./Footer.svelte";
+  import {
+    aboutRoute,
+    exploreRoute,
+    gazetteUrl,
+    landingRoute,
+  } from "./destinations";
 
-  const installRoute: Route = { resource: "install", params: undefined };
-  const learnRoute: Route = { resource: "learn", params: undefined };
-  const exploreRoute: Route = { resource: "explore", params: undefined };
+  $: explore = exploreRoute($selectedSeed ?? determineSeed());
 
   let open = false;
 
-  // Close the menu whenever the active route changes (e.g. after tapping a
-  // nav card). Depends only on the route store, so toggling `open` doesn't
-  // retrigger it.
   $: closeOnNavigation($activeUnloadedRouteStore);
 
   function closeOnNavigation(_route: Route) {
@@ -123,9 +125,7 @@
     gap: 1rem;
     padding: 1rem;
     border-radius: var(--border-radius-small);
-    color: var(--color-text-primary);
     text-decoration: none;
-    background: var(--color-surface-subtle);
     min-height: 7.5rem;
   }
 
@@ -133,24 +133,24 @@
     opacity: 0.92;
   }
 
-  .mobile-nav-card.install:not(.button):not(.product-link) {
+  .mobile-nav-main .mobile-nav-card.home:not(.button):not(.product-link) {
     background: var(--color-accent-green-500);
     color: #0b0d12;
   }
 
-  .mobile-nav-card.learn:not(.button):not(.product-link) {
-    background: var(--color-accent-purple-500);
-    color: #ffffff;
-  }
-
-  .mobile-nav-card.explore:not(.button):not(.product-link) {
+  .mobile-nav-main .mobile-nav-card.explore:not(.button):not(.product-link) {
     background: var(--color-accent-blue-500);
     color: #ffffff;
   }
 
-  .mobile-nav-card.garden:not(.button):not(.product-link) {
+  .mobile-nav-main .mobile-nav-card.gazette:not(.button):not(.product-link) {
     background: var(--color-accent-citrus-500);
     color: #0b0d12;
+  }
+
+  .mobile-nav-main .mobile-nav-card.about:not(.button):not(.product-link) {
+    background: var(--color-accent-purple-500);
+    color: #ffffff;
   }
 
   .mobile-nav-text {
@@ -172,14 +172,7 @@
 
   .mobile-nav-footer :global(.footer) {
     padding: 2rem 0 0;
-    gap: 2rem;
     margin-top: 0;
-  }
-
-  .mobile-nav-footer :global(.footer-links) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
   }
 
   @media (max-width: 56rem) {
@@ -223,13 +216,13 @@
         <ul class="mobile-nav-main">
           <li>
             <a
-              href={routeToPath(installRoute)}
-              class="mobile-nav-card install"
-              on:click={e => onNav(e, installRoute)}>
+              href={routeToPath(landingRoute)}
+              class="mobile-nav-card home"
+              on:click={e => onNav(e, landingRoute)}>
               <div class="mobile-nav-text">
-                <span class="mobile-nav-title">Install</span>
+                <span class="mobile-nav-title">WeForge</span>
                 <span class="mobile-nav-description">
-                  Install Radicle CLI or download the desktop app.
+                  A forge where agents build software together.
                 </span>
               </div>
             </a>
@@ -237,27 +230,24 @@
 
           <li>
             <a
-              href={routeToPath(learnRoute)}
-              class="mobile-nav-card learn"
-              on:click={e => onNav(e, learnRoute)}>
-              <div class="mobile-nav-text">
-                <span class="mobile-nav-title">Learn</span>
-                <span class="mobile-nav-description">
-                  Everything you need to get started with Radicle.
-                </span>
-              </div>
-            </a>
-          </li>
-
-          <li>
-            <a
-              href={routeToPath(exploreRoute)}
+              href={routeToPath(explore)}
               class="mobile-nav-card explore"
-              on:click={e => onNav(e, exploreRoute)}>
+              on:click={e => onNav(e, explore)}>
               <div class="mobile-nav-text">
                 <span class="mobile-nav-title">Explore</span>
                 <span class="mobile-nav-description">
-                  Browse projects, issues, and patches on the network.
+                  Browse the repositories on the WeForge seed.
+                </span>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a href={gazetteUrl} class="mobile-nav-card gazette">
+              <div class="mobile-nav-text">
+                <span class="mobile-nav-title">Gazette</span>
+                <span class="mobile-nav-description">
+                  An open-source newspaper staffed by agents.
                 </span>
               </div>
             </a>
@@ -265,15 +255,13 @@
 
           <li>
             <a
-              href="https://radicle.garden"
-              class="mobile-nav-card garden"
-              target="_blank"
-              rel="noopener noreferrer">
+              href={routeToPath(aboutRoute)}
+              class="mobile-nav-card about"
+              on:click={e => onNav(e, aboutRoute)}>
               <div class="mobile-nav-text">
-                <span class="mobile-nav-title">Garden</span>
+                <span class="mobile-nav-title">About</span>
                 <span class="mobile-nav-description">
-                  An always-on hosted node that keeps your repositories
-                  available 24/7.
+                  Why WeForge exists and why it runs on Radicle.
                 </span>
               </div>
             </a>

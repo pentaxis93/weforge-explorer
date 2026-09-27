@@ -13,15 +13,9 @@ import type {
   ExploreRoute,
 } from "@app/views/explore/router";
 import type {
-  CliRoute,
-  DesktopRoute,
   DocsLoadedRoute,
   DocsRoute,
-  GuidesRoute,
-  InstallRoute,
   LandingRoute,
-  LearnRoute,
-  PrinciplesRoute,
 } from "@app/marketing/types";
 import type { ComponentProps } from "svelte";
 import type IconLarge from "@app/components/IconLarge.svelte";
@@ -67,12 +61,6 @@ export type Route =
   | ExploreRoute
   | ExploreReposRoute
   | LandingRoute
-  | LearnRoute
-  | InstallRoute
-  | GuidesRoute
-  | DesktopRoute
-  | CliRoute
-  | PrinciplesRoute
   | DocsRoute;
 
 export type LoadedRoute =
@@ -85,12 +73,6 @@ export type LoadedRoute =
   | ExploreLoadedRoute
   | ExploreReposLoadedRoute
   | LandingRoute
-  | LearnRoute
-  | InstallRoute
-  | GuidesRoute
-  | DesktopRoute
-  | CliRoute
-  | PrinciplesRoute
   | DocsLoadedRoute;
 
 export async function loadRoute(

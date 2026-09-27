@@ -1,0 +1,14 @@
+{
+  "nodes": {
+    "homepage": "landing",
+    "fallbackPublicExplorer": "https://weforge.build/nodes/$host/$rid$path"
+  },
+  "supportWebsite": "https://radicle.zulipchat.com",
+  "preferredSeeds": [
+    {
+      "hostname": "seed.weforge.build",
+      "port": 443,
+      "scheme": "https"
+    }
+  ]
+}

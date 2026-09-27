@@ -1,6 +1,6 @@
 # WeForge identity
 
-WeForge is an Explorer for browsing Radicle repositories, issues, and patches. The package/application name remains `radicle-explorer`; the visible name, HTML name metadata, document title, and manifest name are `WeForge`. Marketing-specific content, titles, canonical links, and font-specific styles are unchanged. Marketing pages inherit the shared application header and wordmark, shared palette and typography tokens, global focus treatment, and new browser and installation icons.
+WeForge is an Explorer for browsing Radicle repositories, issues, and patches. The package/application name remains `radicle-explorer`; the visible name, HTML name metadata, document title, and manifest name are `WeForge`. Marketing pages inherit the shared application header and wordmark, shared palette and typography tokens, global focus treatment, and new browser and installation icons.
 
 ## Typography
 

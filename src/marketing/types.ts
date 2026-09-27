@@ -5,52 +5,9 @@ export interface LandingRoute {
   params: undefined;
 }
 
-export interface LearnRoute {
-  resource: "learn";
-  params: undefined;
-}
+export type DocsPage = "about" | "terms";
 
-export interface InstallRoute {
-  resource: "install";
-  params: undefined;
-}
-
-export interface GuidesRoute {
-  resource: "guides";
-  params: undefined;
-}
-
-export interface DesktopRoute {
-  resource: "desktop";
-  params: undefined;
-}
-
-export interface CliRoute {
-  resource: "cli";
-  params: undefined;
-}
-
-export interface PrinciplesRoute {
-  resource: "principles";
-  params: undefined;
-}
-
-export type DocsPage =
-  | "glossary"
-  | "download"
-  | "guides/getting-started"
-  | "guides/protocol"
-  | "guides/seeder"
-  | "guides/user";
-
-const docsPages: DocsPage[] = [
-  "glossary",
-  "download",
-  "guides/getting-started",
-  "guides/protocol",
-  "guides/seeder",
-  "guides/user",
-];
+const docsPages: DocsPage[] = ["about", "terms"];
 
 export function isDocsPage(page: string): page is DocsPage {
   return (docsPages as string[]).includes(page);

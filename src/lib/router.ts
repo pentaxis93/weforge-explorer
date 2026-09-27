@@ -147,7 +147,7 @@ const loadExecutor = mutexExecutor.create();
 async function navigate(
   action: "push" | "replace",
   newRoute: Route,
-  // Optional URL fragment to preserve, so links like `/glossary#delegate`
+  // Optional URL fragment to preserve, so links like `/#get-started`
   // land on the right section. `routeToPath` builds only the path, so the
   // hash is appended here and picked up by `restoreScroll` below once the
   // view has rendered.
@@ -313,19 +313,7 @@ function setTitle(loadedRoute: LoadedRoute) {
     title.push(...exploreTitle(loadedRoute));
     title.push("WeForge");
   } else if (loadedRoute.resource === "landing") {
-    title.push("Radicle");
-  } else if (loadedRoute.resource === "learn") {
-    title.push("Learn", "Radicle");
-  } else if (loadedRoute.resource === "install") {
-    title.push("Install", "Radicle");
-  } else if (loadedRoute.resource === "guides") {
-    title.push("Guides", "Radicle");
-  } else if (loadedRoute.resource === "desktop") {
-    title.push("Desktop", "Radicle");
-  } else if (loadedRoute.resource === "cli") {
-    title.push("CLI", "Radicle");
-  } else if (loadedRoute.resource === "principles") {
-    title.push("How it works", "Radicle");
+    title.push("WeForge");
   } else if (loadedRoute.resource === "docs") {
     title.push(...docsTitle(loadedRoute.params.page));
   } else {
@@ -432,7 +420,7 @@ export function extractBaseUrl(hostAndPort: string): BaseUrl {
 // identifiers are decoded: revision and path segments are deliberately kept
 // encoded, because branch and tag lookups are keyed on the encoded name.
 function urlToRoute(url: URL): Route | null {
-  // Normalize a trailing slash (`/guides/protocol/` → `/guides/protocol`) so
+  // Normalize a trailing slash (`/about/` → `/about`) so
   // both the strict marketing resolver and the lenient repo resolver agree.
   // Without this the residual empty segment makes marketing routes 404 while
   // repo routes silently absorb it. `|| "/"` keeps the root path intact.
@@ -501,14 +489,8 @@ function urlToRoute(url: URL): Route | null {
       }
       return null;
     }
-    case "learn":
-    case "install":
-    case "glossary":
-    case "download":
-    case "guides":
-    case "desktop":
-    case "cli":
-    case "principles": {
+    case "about":
+    case "terms": {
       // The marketing site is only served when the deployment opts in via
       // `homepage: "landing"`. On node deployments these paths are not found.
       if (config.nodes.homepage !== "landing") {
@@ -540,18 +522,6 @@ export function routeToPath(route: Route): string {
     return exploreReposPath(route.params.page, route.params.sort);
   } else if (route.resource === "landing") {
     return "/";
-  } else if (route.resource === "learn") {
-    return "/learn";
-  } else if (route.resource === "install") {
-    return "/install";
-  } else if (route.resource === "guides") {
-    return "/guides";
-  } else if (route.resource === "desktop") {
-    return "/desktop";
-  } else if (route.resource === "cli") {
-    return "/cli";
-  } else if (route.resource === "principles") {
-    return "/principles";
   } else if (route.resource === "docs") {
     return `/${route.params.page}`;
   } else if (

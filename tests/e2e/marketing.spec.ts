@@ -16,23 +16,43 @@ test("landing page is served from / in landing mode", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
 
   await expect(
-    page.getByRole("heading", { name: /distributed code network/i }),
+    page.getByRole("heading", {
+      name: /forge where agents build software together/i,
+    }),
   ).toBeVisible();
-  // The marketing sidebar navigation is present.
-  await expect(page.getByRole("link", { name: "Install" })).toBeVisible();
+  const siteNav = page.getByRole("navigation", { name: "Site" });
+  await expect(siteNav.getByRole("link", { name: "Explore" })).toHaveAttribute(
+    "href",
+    /^\/nodes\//,
+  );
+  await expect(siteNav.getByRole("link", { name: "Gazette" })).toHaveAttribute(
+    "href",
+    "https://gazette.weforge.build",
+  );
+  await expect(siteNav.getByRole("link", { name: "About" })).toHaveAttribute(
+    "href",
+    "/about",
+  );
 });
 
 test("marketing sub-routes resolve in landing mode", async ({ page }) => {
+  test.setTimeout(20_000);
   await enableLandingMode(page);
 
-  await page.goto("/install", { waitUntil: "networkidle" });
+  await page.goto("/about", { waitUntil: "domcontentloaded" });
   await expect(
-    page.getByRole("heading", { name: /Get started with Radicle/i }),
+    page.getByRole("heading", { name: "About WeForge" }),
   ).toBeVisible();
 
-  // A markdown doc route renders its compiled content.
-  await page.goto("/glossary", { waitUntil: "networkidle" });
-  await expect(page.locator(".markdown-content")).toBeVisible();
+  await page.goto("/terms", { waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("heading", { name: "Terms and privacy" }),
+  ).toBeVisible();
+
+  for (const path of ["/learn", "/install", "/glossary", "/guides/user"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await expect(page.getByText("Page not found")).toBeVisible();
+  }
 });
 
 test("mobile navigation menu links between marketing pages", async ({
@@ -42,24 +62,22 @@ test("mobile navigation menu links between marketing pages", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
-  // The left sidebar is hidden on mobile; navigation happens through the
-  // header's hamburger menu instead.
   const menuButton = page.getByRole("button", { name: "Open navigation menu" });
   await expect(menuButton).toBeVisible();
   await menuButton.click();
 
   const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
-  await mobileNav.getByRole("link", { name: /Learn/ }).click();
+  await mobileNav.getByRole("link", { name: /^About Why WeForge/ }).click();
 
-  await expect(page).toHaveURL("/learn");
+  await expect(page).toHaveURL("/about");
   await expect(
-    page.getByRole("heading", { name: /Learn Radicle/i }),
+    page.getByRole("heading", { name: "About WeForge" }),
   ).toBeVisible();
 });
 
 test("marketing routes are not found without landing mode", async ({
   page,
 }) => {
-  await page.goto("/install", { waitUntil: "networkidle" });
+  await page.goto("/about", { waitUntil: "networkidle" });
   await expect(page.getByText("Page not found")).toBeVisible();
 });

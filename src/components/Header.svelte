@@ -17,6 +17,12 @@
   import config from "@app/lib/config";
   import { isMobile } from "@app/lib/media";
   import { determineSeed, selectedSeed } from "@app/views/nodes/SeedSelector";
+  import { link } from "@app/marketing/link";
+  import {
+    aboutRoute,
+    exploreRoute,
+    gazetteUrl,
+  } from "@app/marketing/destinations";
 
   import Settings from "@app/App/Settings.svelte";
   import Help from "@app/App/Help.svelte";
@@ -38,16 +44,9 @@
   $: isExplore =
     $activeRouteStore.resource === "explore" ||
     $activeRouteStore.resource === "explore.repos";
-  // The marketing pages carry their own calls to action, so the header's
-  // "Get started" button is hidden there.
+  $: explore = exploreRoute($selectedSeed ?? determineSeed());
   $: isMarketingRoute =
     $activeRouteStore.resource === "landing" ||
-    $activeRouteStore.resource === "learn" ||
-    $activeRouteStore.resource === "install" ||
-    $activeRouteStore.resource === "guides" ||
-    $activeRouteStore.resource === "desktop" ||
-    $activeRouteStore.resource === "cli" ||
-    $activeRouteStore.resource === "principles" ||
     $activeRouteStore.resource === "docs";
   // The explore and marketing routes both use the narrow, centered header
   // layout (fixed, constrained width, inline search) instead of the full-width
@@ -199,6 +198,26 @@
     width: clamp(18rem, 30vw, 34rem);
   }
 
+  .marketing-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-left: 1rem;
+    font: var(--txt-body-m-regular);
+  }
+  .marketing-nav :global(a) {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+  }
+  .marketing-nav :global(a:hover) {
+    color: var(--color-text-primary);
+  }
+  @media (max-width: 56rem) {
+    .marketing-nav {
+      display: none;
+    }
+  }
+
   @media (max-width: 720px) {
     .get-started {
       display: none;
@@ -225,6 +244,13 @@
           <span class="header-logo"><Wordmark /></span>
         </Link>
       {/if}
+      {#if isMarketingRoute}
+        <nav class="marketing-nav" aria-label="Site">
+          <Link route={explore}>Explore</Link>
+          <a href={gazetteUrl}>Gazette</a>
+          <Link route={aboutRoute}>About</Link>
+        </nav>
+      {/if}
       {#if $$slots.breadcrumbs && !hideLogo}
         <div class="left-divider"></div>
       {/if}
@@ -245,17 +271,13 @@
         <SeedPicker baseUrl={seedPickerBaseUrl} />
       {/if}
       {#if isMarketingRoute}
-        <span class="get-started">
-          <Link route={{ resource: "install", params: undefined }}>
-            <Button variant="foreground">Get started</Button>
-          </Link>
-        </span>
+        <a class="get-started" href="/#get-started" use:link>
+          <Button variant="foreground">Get started</Button>
+        </a>
       {:else if isLandingDeployment}
-        <span class="get-started">
-          <Link route={{ resource: "install", params: undefined }}>
-            <Button variant="outline">Get started</Button>
-          </Link>
-        </span>
+        <a class="get-started" href="/#get-started" use:link>
+          <Button variant="outline">Get started</Button>
+        </a>
       {:else}
         <a
           class="get-started"
