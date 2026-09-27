@@ -1,7 +1,9 @@
 <script lang="ts">
   import { onDestroy } from "svelte";
 
-  export let command = "curl -sSf https://radicle.dev/install | sh";
+  export let command: string;
+  export let prompt: boolean = false;
+  export let multiline: boolean = false;
 
   let isCopied = false;
   let resetCopyStateTimeout: ReturnType<typeof setTimeout> | undefined;
@@ -25,67 +27,102 @@
 </script>
 
 <style>
-  .wrapper {
-    display: block;
-    max-width: 100%;
-    overflow: hidden;
+  .command {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-border-mid);
+    border-radius: var(--border-radius-lg);
+    background: var(--color-surface-subtle);
+    color: var(--color-text-primary);
+    font: var(--txt-command);
+    text-align: left;
   }
 
-  .codeblock {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.5rem 0.5rem 0.5rem 0.75rem;
-    gap: 0.75rem;
-    background: var(--color-surface-subtle);
-    border-radius: 0.25rem;
-    max-width: 100%;
-    box-sizing: border-box;
+  .command.multiline {
+    align-items: flex-start;
+  }
+
+  .text {
+    display: flex;
+    gap: 1ch;
+    min-width: 0;
+  }
+
+  .prompt {
+    color: var(--color-text-brand);
+    user-select: none;
   }
 
   code {
-    min-width: 0;
-    font-family: "JetBrains Mono", monospace;
-    font-weight: 500;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    color: var(--color-text-secondary);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   .copy-button {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 0;
     flex-shrink: 0;
     width: 1rem;
     height: 1rem;
-    background: none;
+    padding: 0;
     border: none;
     border-radius: 0.125rem;
+    background: none;
+    color: var(--color-text-tertiary);
     cursor: pointer;
-    color: var(--color-text-secondary);
   }
 
   .copy-button:hover {
     color: var(--color-text-primary);
   }
+
+  @media (max-width: 44rem) {
+    .command {
+      padding: 0.75rem 0.875rem;
+    }
+  }
 </style>
 
-<span class="wrapper">
-  <span class="codeblock">
+<div class="command" class:multiline>
+  <span class="text">
+    {#if prompt}
+      <span class="prompt" aria-hidden="true">$</span>
+    {/if}
     <code>{command}</code>
-    <button
-      class="copy-button"
-      aria-label={isCopied ? "Copied to clipboard" : "Copy to clipboard"}
-      on:click={copyToClipboard}>
-      <img
-        src={isCopied ? "/icons/check.svg" : "/icons/copy.svg"}
-        alt={isCopied ? "Copied" : "Copy"}
-        width="16"
-        height="16" />
-    </button>
   </span>
-</span>
+  <button
+    class="copy-button"
+    aria-label={isCopied ? "Copied to clipboard" : "Copy to clipboard"}
+    on:click={copyToClipboard}>
+    {#if isCopied}
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true">
+        <path
+          d="M3 8.5L6.5 12L13 5.5"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    {:else}
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true">
+        <rect x="2" y="6" width="8" height="8" stroke="currentColor" />
+        <path d="M5 6V3H13V11H10" stroke="currentColor" />
+      </svg>
+    {/if}
+  </button>
+</div>
