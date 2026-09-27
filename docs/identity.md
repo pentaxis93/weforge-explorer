@@ -9,10 +9,11 @@ WeForge is an Explorer for browsing Radicle repositories, issues, and patches. T
 | Wordmark | Anybody 1.113 | 600 | SIL Open Font License 1.1 (`public/fonts/OFL-Anybody.txt`) |
 | Interface | Recursive 1.085 | 400, 500, 600, 700 | SIL Open Font License 1.1 (`public/fonts/OFL-Recursive.txt`) |
 | Bundled code | Fira Code 6.2 (font version 6.002) | 400, 500, 600, 700 | SIL Open Font License 1.1 (`public/fonts/OFL-FiraCode.txt`) |
+| Marketing headings | Bricolage Grotesque 1.001 (variable: optical size 12–96, width 75–100; Latin subset) | 200–800 | SIL Open Font License 1.1 (`public/fonts/OFL-BricolageGrotesque.txt`) |
 
-Anybody and Recursive use `system-ui, sans-serif` fallbacks. Fira Code uses `ui-monospace, monospace`; ligatures are the font's default features and nothing in the application disables them. The optional System code-font choice remains `monospace`. The static files are served from `public/fonts/`; no font is fetched from a third party. Recursive is primarily Latin with partial Greek coverage, so other scripts use the fallback stack.
+Anybody, Recursive and Bricolage Grotesque use `system-ui, sans-serif` fallbacks. Fira Code uses `ui-monospace, monospace`; ligatures are the font's default features and nothing in the application disables them. The optional System code-font choice remains `monospace`. The static files are served from `public/fonts/`; no font is fetched from a third party. Recursive is primarily Latin with partial Greek coverage, so other scripts use the fallback stack.
 
-Source projects are [Anybody](https://github.com/Etcetera-Type-Co/Anybody), [Recursive](https://github.com/arrowtype/recursive), and the [Fira Code 6.2 release](https://github.com/tonsky/FiraCode/releases/tag/6.2).
+Source projects are [Anybody](https://github.com/Etcetera-Type-Co/Anybody), [Recursive](https://github.com/arrowtype/recursive), [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) (Latin subset from Fontsource's `@fontsource-variable/bricolage-grotesque` 5.3.0), and the [Fira Code 6.2 release](https://github.com/tonsky/FiraCode/releases/tag/6.2).
 
 ## Jade palette
 

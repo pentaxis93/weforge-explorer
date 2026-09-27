@@ -19,6 +19,17 @@
      footer, so they align regardless of which page is shown. */
   --marketing-inline-gap: 4rem;
 
+  --txt-hero: 700 108px/0.94 "Bricolage Grotesque", system-ui, sans-serif;
+  --txt-section: 700 52px/1.02 "Bricolage Grotesque", system-ui, sans-serif;
+  --txt-title-l: 650 34px/1.12 "Bricolage Grotesque", system-ui, sans-serif;
+  --txt-title-m: 650 23px/1.2 "Bricolage Grotesque", system-ui, sans-serif;
+  --txt-figure: 700 36px/1 "Bricolage Grotesque", system-ui, sans-serif;
+  --txt-lead: 400 20px/30px Recursive, system-ui, sans-serif;
+  --txt-body: 400 16px/25px Recursive, system-ui, sans-serif;
+  --txt-small: 400 15px/23px Recursive, system-ui, sans-serif;
+  --txt-command: 400 15px/24px "Fira Code", ui-monospace, monospace;
+  --txt-eyebrow: 500 12px/16px "Fira Code", ui-monospace, monospace;
+
   /* Bold */
   --txt-bold-48: 600 48px/52px Booton, sans-serif;
   --txt-bold-32: 600 32px/40px Booton, sans-serif;
@@ -85,15 +96,14 @@
   text-wrap: pretty;
 }
 
-/* Link defaults. `.product-link` is the standard blue call-to-action link, so
-   it opts out of the default dark link color. */
-.marketing a:-webkit-any-link:not(.button):not(.product-link) {
+/* Link defaults. Scoped component rules can override these declarations. */
+.marketing :where(a:any-link) {
   font-weight: 600;
   text-decoration: none;
   color: var(--color-text-primary);
 }
 
-.marketing a:-webkit-any-link:not(.button):not(.product-link):hover {
+.marketing :where(a:any-link:hover) {
   color: var(--color-text-secondary);
 }
 
@@ -191,6 +201,62 @@
 }
 .marketing .txt-color-tertiary {
   color: var(--color-text-tertiary);
+}
+
+.marketing .txt-hero {
+  font: var(--txt-hero);
+}
+.marketing .txt-section {
+  font: var(--txt-section);
+}
+.marketing .txt-hero,
+.marketing .txt-section {
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.marketing .txt-title-l {
+  font: var(--txt-title-l);
+}
+.marketing .txt-title-m {
+  font: var(--txt-title-m);
+}
+.marketing .txt-title-l,
+.marketing .txt-title-m {
+  letter-spacing: -0.01em;
+}
+.marketing .txt-figure {
+  font: var(--txt-figure);
+}
+.marketing .txt-lead {
+  font: var(--txt-lead);
+}
+.marketing .txt-body {
+  font: var(--txt-body);
+}
+.marketing .txt-small {
+  font: var(--txt-small);
+}
+.marketing .txt-command {
+  font: var(--txt-command);
+}
+.marketing .txt-eyebrow {
+  font: var(--txt-eyebrow);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 44rem) {
+  .marketing {
+    --txt-hero: 700 50px/0.98 "Bricolage Grotesque", system-ui, sans-serif;
+    --txt-section: 700 34px/1.02 "Bricolage Grotesque", system-ui, sans-serif;
+    --txt-title-l: 650 26px/1.12 "Bricolage Grotesque", system-ui, sans-serif;
+    --txt-title-m: 650 21px/1.2 "Bricolage Grotesque", system-ui, sans-serif;
+    --txt-figure: 700 30px/1 "Bricolage Grotesque", system-ui, sans-serif;
+    --txt-lead: 400 17px/27px Recursive, system-ui, sans-serif;
+    --txt-small: 400 13px/20px Recursive, system-ui, sans-serif;
+    --txt-command: 400 13px/20px "Fira Code", ui-monospace, monospace;
+    --txt-eyebrow: 500 11px/16px "Fira Code", ui-monospace, monospace;
+  }
 }
 
 .marketing .global-flex {
