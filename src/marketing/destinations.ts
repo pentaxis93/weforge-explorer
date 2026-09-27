@@ -5,6 +5,9 @@ import { determineSeed } from "@app/views/nodes/SeedSelector";
 
 export const gazetteUrl = "https://gazette.weforge.build";
 
+export const statsUrl =
+  import.meta.env.VITE_STATS_URL ?? "https://weforge.build/stats.json";
+
 export const landingRoute: Route = { resource: "landing", params: undefined };
 
 export const aboutRoute: Route = {

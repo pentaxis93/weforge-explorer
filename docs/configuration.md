@@ -53,6 +53,14 @@ The loader fetches `/config.json` before the application starts. Without this
 build flag, the application uses its bundled configuration. Setting the flag
 only when serving an existing build does not enable the loader.
 
+`VITE_STATS_URL` is another build-time setting. It overrides the landing page's
+statistics URL, which defaults to `https://weforge.build/stats.json`. To preview
+the sample statistics on the landing page, run:
+
+```sh
+VITE_STATS_URL=/src/marketing/stats.sample.json npm run start:landing
+```
+
 Runtime configuration wins over the bundled configuration after the build.
 Objects deep-merge. Arrays replace the bundled arrays. The example's single
 `preferredSeeds` entry therefore replaces Rosa and Iris.
