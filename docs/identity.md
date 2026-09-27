@@ -41,7 +41,7 @@ The palette is integrated into the existing unconditional primitive scale in `pu
 
 ## Icons and metadata
 
-The Weave mark is the interlocking-loop asset at `public/images/weforge-mark.svg`. Browser and installation assets are `public/favicon.svg`, `public/favicon.png`, `public/images/apple-touch-icon.png`, `public/images/weforge-icon-192.png`, and `public/images/weforge-icon-512.png`. The manifest icons use purpose `any`.
+The Weave mark is the interlocking-loop asset at `public/images/weforge-mark.svg`. The header on every route and the marketing footer show the mark before the wordmark, drawn inline in the brand border color (`--color-border-brand`). Browser and installation assets are `public/favicon.svg`, `public/favicon.png`, `public/images/apple-touch-icon.png`, `public/images/weforge-icon-192.png`, and `public/images/weforge-icon-512.png`. The manifest icons use purpose `any`.
 
 The exact HTML and manifest description is: “Browse Radicle repositories, issues, and patches.” The manifest id remains `radicle-explorer`, its start URL remains `/`, and its display mode remains `standalone`.
 

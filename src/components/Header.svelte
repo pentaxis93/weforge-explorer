@@ -30,6 +30,7 @@
   import Icon from "@app/components/Icon.svelte";
   import IconButton from "@app/components/IconButton.svelte";
   import Link from "@app/components/Link.svelte";
+  import Mark from "@app/components/Mark.svelte";
   import Wordmark from "@app/components/Wordmark.svelte";
   import Popover from "@app/components/Popover.svelte";
   import HeaderSearch from "@app/views/explore/HeaderSearch.svelte";
@@ -177,6 +178,7 @@
   .header-logo {
     display: inline-flex;
     align-items: center;
+    gap: 0.5rem;
     view-transition-name: header-logo;
   }
   .get-started {
@@ -240,8 +242,8 @@
         <Link
           ariaLabel="WeForge"
           route={homeRoute()}
-          style="height: 1.25rem; display: flex; align-items: center;">
-          <span class="header-logo"><Wordmark /></span>
+          style="height: 1.5rem; display: flex; align-items: center;">
+          <span class="header-logo"><Mark /><Wordmark /></span>
         </Link>
       {/if}
       {#if isMarketingRoute}

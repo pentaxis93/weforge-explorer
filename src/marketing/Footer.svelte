@@ -2,6 +2,7 @@
   import { routeToPath } from "@app/lib/router";
   import { link } from "@app/marketing/link";
 
+  import Mark from "@app/components/Mark.svelte";
   import Wordmark from "@app/components/Wordmark.svelte";
 
   import { aboutRoute, gazetteUrl, termsRoute } from "./destinations";
@@ -17,6 +18,12 @@
     padding: 2.5rem var(--marketing-inline-gap) 3.5rem;
     border-top: 1px solid var(--color-border-subtle);
     background: var(--color-surface-base);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
   .footer-links {
@@ -49,7 +56,7 @@
 </style>
 
 <footer class="footer">
-  <Wordmark />
+  <span class="brand"><Mark size={20} /><Wordmark /></span>
   <nav class="footer-links txt-small" aria-label="Footer">
     <a href={routeToPath(aboutRoute)} use:link>About</a>
     <a href={routeToPath(termsRoute)} use:link>Terms</a>
