@@ -2,8 +2,8 @@ import { navigateToUrl, useDefaultNavigation } from "@app/lib/router";
 
 // Resolve the URL an anchor click should client-navigate to, or `undefined`
 // when the browser should handle it natively: modified clicks, new-tab or
-// download links, cross-origin links, and in-page fragment links (which scroll
-// natively).
+// download links, cross-origin links, top-level static files such as
+// `/agents.md`, and in-page fragment links (which scroll natively).
 function clientNavigationTarget(
   event: MouseEvent,
   anchor: HTMLAnchorElement,
@@ -29,6 +29,7 @@ function clientNavigationTarget(
   }
   if (
     url.origin !== window.location.origin ||
+    /^\/[^/]+\.[^/]+$/.test(url.pathname) ||
     (url.pathname === window.location.pathname &&
       url.search === window.location.search)
   ) {

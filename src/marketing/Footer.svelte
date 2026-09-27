@@ -38,6 +38,7 @@
   <nav class="footer-links txt-medium-14" aria-label="Footer">
     <a href={routeToPath(aboutRoute)} use:link>About</a>
     <a href={routeToPath(termsRoute)} use:link>Terms</a>
+    <a href="/agents.md">agents.md</a>
     <a href={gazetteUrl}>Gazette</a>
   </nav>
 </footer>
