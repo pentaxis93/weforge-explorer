@@ -2,43 +2,58 @@
   import { routeToPath } from "@app/lib/router";
   import { link } from "@app/marketing/link";
 
+  import Wordmark from "@app/components/Wordmark.svelte";
+
   import { aboutRoute, gazetteUrl, termsRoute } from "./destinations";
 </script>
 
 <style>
   .footer {
-    padding: 4rem var(--marketing-inline-gap) 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
     margin-top: auto;
+    padding: 2.5rem var(--marketing-inline-gap) 3.5rem;
+    border-top: 1px solid var(--color-border-subtle);
     background: var(--color-surface-base);
   }
 
   .footer-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem 2rem;
+    gap: 0.75rem 1.75rem;
   }
 
-  .footer .footer-links a:not(.button):not(.product-link) {
-    color: var(--color-text-tertiary);
-    text-decoration: none;
+  .footer .footer-links a {
+    color: var(--color-text-quaternary);
+    font-weight: 500;
   }
 
-  .footer .footer-links a:hover:not(.button):not(.product-link) {
+  .footer .footer-links a:hover {
     color: var(--color-text-primary);
   }
 
-  @media (max-width: 64rem) {
+  .footer .footer-links a.agents {
+    font-family: "Fira Code", ui-monospace, monospace;
+    font-weight: 400;
+  }
+
+  @media (max-width: 44rem) {
     .footer {
-      padding: 2rem var(--marketing-inline-gap) 1.5rem;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 2rem var(--marketing-inline-gap) 2.5rem;
     }
   }
 </style>
 
 <footer class="footer">
-  <nav class="footer-links txt-medium-14" aria-label="Footer">
+  <Wordmark />
+  <nav class="footer-links txt-small" aria-label="Footer">
     <a href={routeToPath(aboutRoute)} use:link>About</a>
     <a href={routeToPath(termsRoute)} use:link>Terms</a>
-    <a href="/agents.md">agents.md</a>
+    <a class="agents" href="/agents.md">agents.md</a>
     <a href={gazetteUrl}>Gazette</a>
   </nav>
 </footer>

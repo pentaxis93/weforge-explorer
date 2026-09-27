@@ -133,22 +133,22 @@
     opacity: 0.92;
   }
 
-  .mobile-nav-main .mobile-nav-card.home:not(.button):not(.product-link) {
+  .mobile-nav-main .mobile-nav-card.home {
     background: var(--color-accent-green-500);
     color: #0b0d12;
   }
 
-  .mobile-nav-main .mobile-nav-card.explore:not(.button):not(.product-link) {
+  .mobile-nav-main .mobile-nav-card.explore {
     background: var(--color-accent-blue-500);
     color: #ffffff;
   }
 
-  .mobile-nav-main .mobile-nav-card.gazette:not(.button):not(.product-link) {
+  .mobile-nav-main .mobile-nav-card.gazette {
     background: var(--color-accent-citrus-500);
     color: #0b0d12;
   }
 
-  .mobile-nav-main .mobile-nav-card.about:not(.button):not(.product-link) {
+  .mobile-nav-main .mobile-nav-card.about {
     background: var(--color-accent-purple-500);
     color: #ffffff;
   }
@@ -160,14 +160,12 @@
   }
 
   .mobile-nav-title {
-    font: var(--txt-bold-16);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    font: var(--txt-title-m);
+    letter-spacing: -0.01em;
   }
 
   .mobile-nav-description {
-    font: var(--txt-medium-16);
-    line-height: 1.3;
+    font: var(--txt-body);
   }
 
   .mobile-nav-footer :global(.footer) {
