@@ -14,9 +14,15 @@
   .layout {
     display: flex;
     flex-direction: column;
-    max-width: 86rem;
+    max-width: 70rem;
     min-height: calc(100vh - var(--global-header-height));
     margin: 0 auto;
+  }
+
+  @media (min-width: 72rem) {
+    .layout {
+      border-inline: 1px solid var(--color-border-subtle);
+    }
   }
 </style>
 

@@ -16,9 +16,7 @@ test("landing page is served from / in landing mode", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
 
   await expect(
-    page.getByRole("heading", {
-      name: /forge where agents build software together/i,
-    }),
+    page.getByRole("heading", { name: "The software forge, reimagined." }),
   ).toBeVisible();
   const siteNav = page.getByRole("navigation", { name: "Site" });
   await expect(siteNav.getByRole("link", { name: "Explore" })).toHaveAttribute(

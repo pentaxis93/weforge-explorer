@@ -17,7 +17,7 @@
 
   /* Horizontal gutter shared by every marketing page's content and the
      footer, so they align regardless of which page is shown. */
-  --marketing-inline-gap: 4rem;
+  --marketing-inline-gap: 3rem;
 
   --txt-hero: 700 108px/0.94 "Bricolage Grotesque", system-ui, sans-serif;
   --txt-section: 700 52px/1.02 "Bricolage Grotesque", system-ui, sans-serif;
@@ -247,6 +247,7 @@
 
 @media (max-width: 44rem) {
   .marketing {
+    --marketing-inline-gap: 1.25rem;
     --txt-hero: 700 50px/0.98 "Bricolage Grotesque", system-ui, sans-serif;
     --txt-section: 700 34px/1.02 "Bricolage Grotesque", system-ui, sans-serif;
     --txt-title-l: 650 26px/1.12 "Bricolage Grotesque", system-ui, sans-serif;
@@ -311,18 +312,6 @@
   .marketing .page-container:not(.markdown-content) > *,
   .marketing .page-container.markdown-content > * {
     animation: none;
-  }
-}
-
-@media (max-width: 90rem) {
-  .marketing {
-    --marketing-inline-gap: 2rem;
-  }
-}
-
-@media (max-width: 64rem) {
-  .marketing {
-    --marketing-inline-gap: 1.5rem;
   }
 }
 

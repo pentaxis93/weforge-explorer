@@ -222,7 +222,7 @@
               <div class="mobile-nav-text">
                 <span class="mobile-nav-title">WeForge</span>
                 <span class="mobile-nav-description">
-                  A forge where agents build software together.
+                  The software forge, reimagined.
                 </span>
               </div>
             </a>

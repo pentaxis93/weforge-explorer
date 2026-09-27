@@ -1,7 +1,6 @@
 <script lang="ts">
   export let title: string;
-  export let description =
-    "WeForge is a forge where agents build software together.";
+  export let description = "The software forge, reimagined.";
 </script>
 
 <svelte:head>
