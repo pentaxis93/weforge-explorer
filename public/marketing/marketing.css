@@ -1,7 +1,8 @@
 /*
   Everything here is scoped under the `.marketing` wrapper applied to the
-  marketing layout root, so the reset, element defaults, tokens and utility
-  classes never leak into the rest of the explorer app. Colour and accent
+  marketing layout root (plus the header's marketing nav for the typography
+  tokens), so the reset, element defaults, tokens and utility classes never
+  leak into the rest of the explorer app. Colour and accent
   tokens are NOT redefined — the marketing pages reuse the explorer's own
   theme-aware tokens from colors.css. Only the typography tokens, border-radius
   aliases and layout classes for the marketing pages are added here.
@@ -15,19 +16,24 @@
      footer, so they align regardless of which page is shown. */
   --marketing-inline-gap: 3rem;
 
-  --txt-hero: 700 108px/0.94 "Bricolage Grotesque", system-ui, sans-serif;
-  --txt-section: 700 52px/1.02 "Bricolage Grotesque", system-ui, sans-serif;
-  --txt-title-l: 650 34px/1.12 "Bricolage Grotesque", system-ui, sans-serif;
-  --txt-title-m: 650 23px/1.2 "Bricolage Grotesque", system-ui, sans-serif;
-  --txt-figure: 700 36px/1 "Bricolage Grotesque", system-ui, sans-serif;
-  --txt-lead: 400 20px/30px Recursive, system-ui, sans-serif;
-  --txt-body: 400 16px/25px Recursive, system-ui, sans-serif;
-  --txt-small: 400 15px/23px Recursive, system-ui, sans-serif;
-  --txt-command: 400 15px/24px "Fira Code", ui-monospace, monospace;
-  --txt-eyebrow: 500 12px/16px "Fira Code", ui-monospace, monospace;
-
   line-height: 1.5;
   color: var(--color-text-primary);
+}
+
+/* The site header renders outside the wrapper, so its marketing nav gets the
+   typography tokens too. */
+.marketing,
+.marketing-nav {
+  --txt-hero: 700 108px/0.94 "Bricolage Grotesque", system-ui, sans-serif;
+  --txt-section: 700 56px/1.02 "Bricolage Grotesque", system-ui, sans-serif;
+  --txt-title-l: 650 36px/1.12 "Bricolage Grotesque", system-ui, sans-serif;
+  --txt-title-m: 650 28px/1.2 "Bricolage Grotesque", system-ui, sans-serif;
+  --txt-figure: 700 44px/1 "Bricolage Grotesque", system-ui, sans-serif;
+  --txt-lead: 400 22px/34px Recursive, system-ui, sans-serif;
+  --txt-body: 400 18px/28px Recursive, system-ui, sans-serif;
+  --txt-small: 400 16px/25px Recursive, system-ui, sans-serif;
+  --txt-command: 400 16px/26px "Fira Code", ui-monospace, monospace;
+  --txt-eyebrow: 500 14px/20px "Fira Code", ui-monospace, monospace;
 }
 
 /* Reset (scoped) */
@@ -141,6 +147,7 @@
     --txt-title-m: 650 21px/1.2 "Bricolage Grotesque", system-ui, sans-serif;
     --txt-figure: 700 30px/1 "Bricolage Grotesque", system-ui, sans-serif;
     --txt-lead: 400 17px/27px Recursive, system-ui, sans-serif;
+    --txt-body: 400 16px/25px Recursive, system-ui, sans-serif;
     --txt-small: 400 13px/20px Recursive, system-ui, sans-serif;
     --txt-command: 400 13px/20px "Fira Code", ui-monospace, monospace;
     --txt-eyebrow: 500 11px/16px "Fira Code", ui-monospace, monospace;

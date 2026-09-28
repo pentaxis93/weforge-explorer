@@ -198,7 +198,7 @@
     align-items: center;
     gap: 1.25rem;
     margin-left: 1rem;
-    font: var(--txt-body-m-regular);
+    font: var(--txt-body);
   }
   .marketing-nav :global(a) {
     color: var(--color-text-secondary);
