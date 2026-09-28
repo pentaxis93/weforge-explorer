@@ -17,7 +17,6 @@
   import config from "@app/lib/config";
   import { isMobile } from "@app/lib/media";
   import { determineSeed, selectedSeed } from "@app/views/nodes/SeedSelector";
-  import { link } from "@app/marketing/link";
   import {
     aboutRoute,
     exploreRoute,
@@ -26,7 +25,6 @@
 
   import Settings from "@app/App/Settings.svelte";
   import Help from "@app/App/Help.svelte";
-  import Button from "@app/components/Button.svelte";
   import Icon from "@app/components/Icon.svelte";
   import IconButton from "@app/components/IconButton.svelte";
   import Link from "@app/components/Link.svelte";
@@ -39,7 +37,6 @@
   import SeedPicker from "@app/views/explore/SeedPicker.svelte";
 
   const isNodeHomepage = config.nodes.homepage === "node";
-  const isLandingDeployment = config.nodes.homepage === "landing";
   $: hideLogo =
     isNodeHomepage && $activeRouteStore.resource.startsWith("repo.");
   $: isExplore =
@@ -181,10 +178,6 @@
     gap: 0.5rem;
     view-transition-name: header-logo;
   }
-  .get-started {
-    text-decoration: none;
-    view-transition-name: header-get-started;
-  }
   .header-settings {
     display: inline-flex;
     align-items: center;
@@ -221,9 +214,6 @@
   }
 
   @media (max-width: 720px) {
-    .get-started {
-      display: none;
-    }
     .header-inner.constrained {
       padding: 0 1rem;
     }
@@ -248,9 +238,9 @@
       {/if}
       {#if isMarketingRoute}
         <nav class="marketing-nav" aria-label="Site">
+          <Link route={aboutRoute}>About</Link>
           <Link route={explore}>Explore</Link>
           <a href={gazetteUrl}>Gazette</a>
-          <Link route={aboutRoute}>About</Link>
         </nav>
       {/if}
       {#if $$slots.breadcrumbs && !hideLogo}
@@ -271,23 +261,6 @@
       {/if}
       {#if seedPickerBaseUrl}
         <SeedPicker baseUrl={seedPickerBaseUrl} />
-      {/if}
-      {#if isMarketingRoute}
-        <a class="get-started" href="/#get-started" use:link>
-          <Button variant="foreground">Get started</Button>
-        </a>
-      {:else if isLandingDeployment}
-        <a class="get-started" href="/#get-started" use:link>
-          <Button variant="outline">Get started</Button>
-        </a>
-      {:else}
-        <a
-          class="get-started"
-          href="https://radicle.dev"
-          target="_blank"
-          rel="noreferrer">
-          <Button variant="outline">Get started</Button>
-        </a>
       {/if}
       <Popover
         popoverPositionTop="2.5rem"

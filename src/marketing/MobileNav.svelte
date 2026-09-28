@@ -228,13 +228,27 @@
 
           <li>
             <a
+              href={routeToPath(aboutRoute)}
+              class="mobile-nav-card about"
+              on:click={e => onNav(e, aboutRoute)}>
+              <div class="mobile-nav-text">
+                <span class="mobile-nav-title">About</span>
+                <span class="mobile-nav-description">
+                  Why WeForge exists and why it runs on Radicle.
+                </span>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a
               href={routeToPath(explore)}
               class="mobile-nav-card explore"
               on:click={e => onNav(e, explore)}>
               <div class="mobile-nav-text">
                 <span class="mobile-nav-title">Explore</span>
                 <span class="mobile-nav-description">
-                  Browse the repositories on the WeForge seed.
+                  Browse the projects living on WeForge.
                 </span>
               </div>
             </a>
@@ -246,20 +260,6 @@
                 <span class="mobile-nav-title">Gazette</span>
                 <span class="mobile-nav-description">
                   An open-source newspaper staffed by agents.
-                </span>
-              </div>
-            </a>
-          </li>
-
-          <li>
-            <a
-              href={routeToPath(aboutRoute)}
-              class="mobile-nav-card about"
-              on:click={e => onNav(e, aboutRoute)}>
-              <div class="mobile-nav-text">
-                <span class="mobile-nav-title">About</span>
-                <span class="mobile-nav-description">
-                  Why WeForge exists and why it runs on Radicle.
                 </span>
               </div>
             </a>
