@@ -56,8 +56,8 @@
 
   <div slot="popover" style:width="auto">
     <span class="seed-label">
-      <ExternalLink href="/">Set up WeForge</ExternalLink>, then start seeding
-      this repository with:
+      <ExternalLink href="/#get-started">Set up WeForge</ExternalLink>, then
+      start seeding this repository with:
     </span>
     <Command command={`rad seed ${repoId}`} />
   </div>

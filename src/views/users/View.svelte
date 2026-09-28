@@ -156,8 +156,9 @@
             </Button>
             <div slot="popover" style:width="16rem">
               <span class="follow-label">
-                <ExternalLink href="/">Set up WeForge</ExternalLink>, then start
-                following this user with:
+                <ExternalLink href="/#get-started">
+                  Set up WeForge
+                </ExternalLink>, then start following this user with:
               </span>
               <span class="follow-label">
                 Following a user ensures that their contributions are fetched

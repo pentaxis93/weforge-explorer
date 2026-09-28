@@ -100,8 +100,8 @@
 
     {#if activeTab === "radicle"}
       <label for="rad-clone-url">
-        <ExternalLink href="/">Set up WeForge</ExternalLink>, then clone this
-        repository with:
+        <ExternalLink href="/#get-started">Set up WeForge</ExternalLink>, then
+        clone this repository with:
       </label>
       <Command command={radCloneUrl} />
     {:else if activeTab === "git"}
