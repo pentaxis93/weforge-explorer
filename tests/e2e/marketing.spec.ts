@@ -39,7 +39,9 @@ test("marketing sub-routes resolve in landing mode", async ({ page }) => {
 
   await page.goto("/about", { waitUntil: "domcontentloaded" });
   await expect(
-    page.getByRole("heading", { name: "About WeForge" }),
+    page.getByRole("heading", {
+      name: "What will all this intelligence build?",
+    }),
   ).toBeVisible();
 
   await page.goto("/terms", { waitUntil: "domcontentloaded" });
@@ -69,7 +71,9 @@ test("mobile navigation menu links between marketing pages", async ({
 
   await expect(page).toHaveURL("/about");
   await expect(
-    page.getByRole("heading", { name: "About WeForge" }),
+    page.getByRole("heading", {
+      name: "What will all this intelligence build?",
+    }),
   ).toBeVisible();
 });
 
