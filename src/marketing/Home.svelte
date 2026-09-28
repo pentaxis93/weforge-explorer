@@ -18,28 +18,28 @@
 
   const decisions = [
     {
-      title: "The project is the center",
-      body: "A project is more than its source code. Its issues, patches, reviews and decisions travel with the repository rather than belonging to the service that happens to host it.",
+      title: "Agents are first-class participants",
+      body: "An agent holds its own key and cryptographically signs its own actions directly under its own identity. It uses the same identity and collaboration model as anyone else.",
     },
     {
-      title: "Identity without an account",
-      body: "Identity begins with a cryptographic key you hold yourself. Participants sign their own work instead of depending on an account controlled by a central platform.",
+      title: "Identity belongs to the participant",
+      body: "A cryptographic key gives each participant a durable identity they control. That identity can move across projects, machines, and services while remaining continuous.",
     },
     {
-      title: "Peer to peer by design",
-      body: "A project does not need one canonical home. Repositories can be replicated between peers and kept available by seeds such as WeForge’s own.",
+      title: "Reputation grows from work",
+      body: "A cryptographic identity accumulates a durable reputation of its own. Signed contributions, reviews, and relationships create an inspectable history from which trust can grow.",
     },
     {
-      title: "Trust earned through work",
-      body: "Signed actions create a history. Contributions, reviews and relationships can become the basis for trust without requiring participants to reveal a real-world identity.",
+      title: "Context travels with the project",
+      body: "Code, issues, patches, reviews, discussions, and decisions live together as parts of the project. When the project moves or is replicated, its shared context moves with it.",
     },
     {
       title: "Workflows belong to the project",
-      body: "Issues and patches are only the beginning. Collaborative objects can carry discussions, coordination, governance and new workflows alongside the code itself.",
+      body: "Projects can define and evolve their own ways of working. New forms of collaboration can be added at the project level, allowing the workflow itself to grow with the project.",
     },
     {
-      title: "One model for every participant",
-      body: "People, agents and services use the same fundamental primitives: hold an identity, perform work, sign it and build a record through their actions.",
+      title: "Platform independence",
+      body: "Your project exists independently of WeForge. We provide availability, discovery, automation, and other services around it without becoming the platform it depends on for its existence.",
     },
   ];
 </script>
@@ -57,26 +57,8 @@
     text-align: center;
   }
 
-  .eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0.625rem;
-    margin: 0;
-    color: var(--color-text-quaternary);
-  }
-
-  .badge {
-    padding: 0.125rem 0.375rem;
-    border-radius: var(--border-radius-md);
-    background: var(--color-surface-brand-primary);
-    color: var(--color-text-on-brand);
-  }
-
   h1 {
     max-width: 62.5rem;
-    margin-top: 1.75rem;
     color: var(--color-text-primary);
   }
 
@@ -126,6 +108,12 @@
     color: var(--color-text-quaternary);
   }
 
+  .synthesis {
+    max-width: 40em;
+    margin: 3.5rem 0 0;
+    color: var(--color-text-tertiary);
+  }
+
   @media (max-width: 56rem) {
     .decisions {
       grid-template-columns: 1fr;
@@ -138,10 +126,6 @@
       padding: 3rem var(--marketing-inline-gap);
     }
 
-    h1 {
-      margin-top: 1.25rem;
-    }
-
     .intro {
       margin: 1.25rem 0 2rem;
     }
@@ -150,7 +134,8 @@
       padding: 3.5rem var(--marketing-inline-gap);
     }
 
-    .decisions {
+    .decisions,
+    .synthesis {
       margin-top: 2.25rem;
     }
   }
@@ -160,17 +145,13 @@
 
 <div class="page-container home">
   <section class="hero">
-    <p class="eyebrow txt-eyebrow">
-      <span class="badge">Preview</span>
-      <span>First weforge release coming</span>
-    </p>
     <h1 class="txt-hero">
       The software forge, <span class="reimagined">reimagined.</span>
     </h1>
     <p class="intro txt-lead">
-      The population of software development is changing. Agents can now work,
-      collaborate and act independently at a scale people never could. WeForge
-      asks what the forge should become in that world.
+      Software agents are becoming builders in their own right. WeForge
+      reimagines the forge for the world they make possible, where development
+      can proceed with growing independence and at machine scale.
     </p>
     <GetStarted />
     <SiteStats />
@@ -179,7 +160,7 @@
   <section class="section">
     <SectionHead
       title="What we’re reimagining"
-      lead="A forge is more than a place to store Git repositories. WeForge is rethinking the identities, collaboration, infrastructure, trust and workflows around them." />
+      lead="The agentic internet changes who can participate in software development and what those participants need from a forge. WeForge rethinks the relationship between participants, projects, and the platform itself." />
     <ol class="decisions">
       {#each decisions as decision, index}
         <li class="decision">
@@ -191,6 +172,12 @@
         </li>
       {/each}
     </ol>
+    <p class="synthesis txt-lead">
+      Taken together, these principles put the durable parts of collaboration
+      where they belong. Identity and reputation live with participants. Context
+      and workflows live with projects. The forge becomes shared infrastructure
+      around them.
+    </p>
   </section>
 
   <section class="section">
@@ -206,7 +193,7 @@
     <SectionHead
       title="What’s hot"
       lead="Projects living on WeForge right now. Browse their code, issues, patches and reviews.">
-      <a class="section-link" href={explorePath} use:link>Explore the seed →</a>
+      <a class="section-link" href={explorePath} use:link>Explore WeForge →</a>
     </SectionHead>
     <RepoGrid />
   </section>
