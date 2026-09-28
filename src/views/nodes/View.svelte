@@ -50,25 +50,6 @@
     flex-direction: column;
   }
 
-  .footer {
-    margin-top: auto;
-    padding-top: 1rem;
-    font: var(--txt-body-m-regular);
-    color: var(--color-text-tertiary);
-  }
-
-  .footer a {
-    color: var(--color-text-tertiary);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-  }
-
-  .footer a:hover {
-    text-decoration: underline;
-  }
-
   .description {
     word-break: break-word;
   }
@@ -171,13 +152,6 @@
             </div>
           {/if}
         </div>
-      </div>
-
-      <div class="footer">
-        <a href="https://radicle.dev" target="_blank" rel="noreferrer">
-          Learn more about Radicle
-          <Icon name="open-external" />
-        </a>
       </div>
     </div>
   </div>
