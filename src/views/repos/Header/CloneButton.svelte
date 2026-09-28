@@ -100,16 +100,15 @@
 
     {#if activeTab === "radicle"}
       <label for="rad-clone-url">
-        Use the <ExternalLink href="https://radicle.dev">
-          Radicle CLI
-        </ExternalLink> to clone this repository.
+        <ExternalLink href="/">Set up WeForge</ExternalLink>, then clone this
+        repository with:
       </label>
       <Command command={radCloneUrl} />
     {:else if activeTab === "git"}
       <div>
         <label for="git-clone-url">
-          If you don’t have Radicle installed, you can still clone the
-          repository via Git.
+          If you haven’t set up WeForge, you can still clone the repository via
+          Git.
         </label>
         <Command command={gitCloneUrl} />
         <div style:margin-top="1.5rem">
@@ -124,8 +123,8 @@
         {#if supported}
           <div>
             <label for="git-clone-url">
-              If you don’t have Radicle installed, you can still download an
-              archive of the repository.
+              If you haven’t set up WeForge, you can still download an archive
+              of the repository.
             </label>
             <Command command={archiveUrl} />
             <div style:margin-top="1.5rem">

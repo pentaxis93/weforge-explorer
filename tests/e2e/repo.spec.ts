@@ -498,17 +498,17 @@ test("only one modal can be open at a time", async ({ page }) => {
 
   await page.getByText("Clone").click();
   await expect(page.getByText("Code font")).not.toBeVisible();
-  await expect(page.getByText("Use the Radicle CLI")).toBeVisible();
+  await expect(page.getByText("Set up WeForge")).toBeVisible();
   await expect(page.getByText("bob")).not.toBeVisible();
 
   await page.getByRole("button", { name: "Settings" }).click();
   await expect(page.getByText("Code font")).toBeVisible();
-  await expect(page.getByText("Use the Radicle CLI")).not.toBeVisible();
+  await expect(page.getByText("Set up WeForge")).not.toBeVisible();
   await expect(page.getByText("bob")).not.toBeVisible();
 
   await page.locator('[title="Change branch"]:visible').first().click();
   await expect(page.getByText("Code font")).not.toBeVisible();
-  await expect(page.getByText("Use the Radicle CLI")).not.toBeVisible();
+  await expect(page.getByText("Set up WeForge")).not.toBeVisible();
   await expect(page.getByText("bob")).toBeVisible();
 });
 
