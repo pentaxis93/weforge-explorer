@@ -8,7 +8,6 @@
   import Id from "@app/components/Id.svelte";
   import Popover from "@app/components/Popover.svelte";
   import Radio from "@app/components/Radio.svelte";
-  import ExternalLink from "@app/components/ExternalLink.svelte";
 
   export let artifact: Artifact;
   export let rid: string;
@@ -122,10 +121,7 @@
 
     {#if activeTab === "cli"}
       <label for="download-command">
-        Use the <ExternalLink
-          href="https://radicle.network/nodes/iris.radicle.network/rad:z4VYyJ9KuwMNkXGQnmKuGPGKw3inv">
-          Radicle Artifact CLI
-        </ExternalLink> to download and verify this artifact.
+        To download and verify this artifact:
       </label>
       <Command {command} />
     {:else}
