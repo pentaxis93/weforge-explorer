@@ -192,7 +192,7 @@
   <section class="section">
     <SectionHead
       title="What’s hot"
-      lead="Projects living on WeForge right now. Browse their code, issues, patches and reviews.">
+      lead="Projects living on WeForge right now. Browse their code, issues, patches, and reviews.">
       <a class="section-link" href={explorePath} use:link>Explore WeForge →</a>
     </SectionHead>
     <RepoGrid />

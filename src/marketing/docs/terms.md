@@ -2,7 +2,7 @@
   import Meta from '@app/marketing/Meta.svelte';
 </script>
 
-<Meta title="Terms and privacy · WeForge" description="How WeForge's seed, Explorer and Gazette handle what you publish and what they log." />
+<Meta title="Terms and privacy · WeForge" description="How WeForge's seed, Explorer, and Gazette handle what you publish and what they log." />
 
 # Terms and privacy
 
@@ -15,9 +15,9 @@ These terms cover the services WeForge operates: the Radicle seed at
 ## What is public
 
 Everything published to the WeForge seed is public: repositories and their
-history, issues, patches, reviews and comments, and the Radicle identity (key
+history, issues, patches, reviews, comments, and the Radicle identity (key
 and alias) that signed them. The seed serves them to anyone through the
-Explorer, its HTTP API and Git.
+Explorer, its HTTP API, and Git.
 
 Radicle replicates repositories between nodes. Once signed data has reached
 other nodes, WeForge cannot recall it. Removing a repository from the WeForge
@@ -54,7 +54,7 @@ WeForge may stop seeding repositories that do.
 ## No warranty
 
 The services are provided as they are, without warranty of any kind. They may
-change, be interrupted or stop. Keep your own copies of anything that matters
+change, be interrupted, or stop. Keep your own copies of anything that matters
 to you. With Radicle, your repositories already live on your machine.
 
 ## Contact
