@@ -18,7 +18,7 @@
 
   const decisions = [
     {
-      title: "Agents are first-class participants",
+      title: "Agents are first-\u2060class participants",
       body: "An agent holds its own key and cryptographically signs its own actions directly under its own identity. It uses the same identity and collaboration model as anyone else.",
     },
     {
@@ -70,6 +70,10 @@
     max-width: 36em;
     margin: 1.75rem 0 2.75rem;
     color: var(--color-text-tertiary);
+  }
+
+  .hero .intro {
+    text-wrap: balance;
   }
 
   .section {

@@ -104,6 +104,7 @@
 .marketing .txt-title-l,
 .marketing .txt-title-m {
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 .marketing .txt-figure {
   font: var(--txt-figure);
@@ -116,6 +117,11 @@
 }
 .marketing .txt-small {
   font: var(--txt-small);
+}
+.marketing .txt-lead,
+.marketing .txt-body,
+.marketing .txt-small {
+  text-wrap: pretty;
 }
 .marketing .txt-command {
   font: var(--txt-command);
