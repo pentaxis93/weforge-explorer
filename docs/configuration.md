@@ -16,7 +16,7 @@ directory. It takes effect only when explicitly supplied.
 | `nodes.homepage` | `node` | `node` | Explicit `node`, supplied by operations at deployment time |
 | `preferredSeeds` | Rosa and Iris entries | One WeForge entry | One WeForge entry, supplied by operations at deployment time |
 | `nodes.fallbackPublicExplorer` | `https://radicle.network/nodes/$host/$rid$path` | `https://seed.weforge.build/nodes/$host/$rid$path` | WeForge template, supplied by operations at deployment time |
-| `supportWebsite` | `https://radicle.zulipchat.com` | Explicit upstream URL | Same upstream URL |
+| `supportWebsite` | `https://radicle.zulipchat.com` | `mailto:contact@weforge.build` | Same WeForge address, supplied by operations at deployment time |
 | API version, default ports, scheme, pagination, deployment ID | Existing upstream values | Omitted, inherited | Inherited unless separately justified |
 | Protocol/help/documentation links | Existing destinations | Unchanged | Not overridden |
 
@@ -129,6 +129,6 @@ or `$path`. They do not redirect after a seed failure. This Explorer setting is
 separate from the Radicle node's `publicExplorer` setting.
 
 `supportWebsite` supplies the support link in error messages and error modals.
-The example retains `https://radicle.zulipchat.com` because no WeForge support
-URL exists yet. This is upstream's community support destination. It does not
-imply that Radicle operates WeForge.
+WeForge uses `mailto:contact@weforge.build`, the contact address on the Terms
+page. A `mailto:` value is shown as the bare address. The application default
+stays upstream's community support destination.

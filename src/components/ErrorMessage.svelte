@@ -60,9 +60,9 @@
     <div class="help">
       If you need help resolving this issue, copy the error message
       <br class="global-hide-on-mobile-down" />
-      below and send it to us on
+      below and send it to us at
       <ExternalLink href={config.supportWebsite}>
-        {config.supportWebsite}
+        {config.supportWebsite.replace(/^mailto:/, "")}
       </ExternalLink>
     </div>
     <div class="command">

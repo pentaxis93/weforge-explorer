@@ -3,7 +3,7 @@
     "homepage": "landing",
     "fallbackPublicExplorer": "https://weforge.build/nodes/$host/$rid$path"
   },
-  "supportWebsite": "https://radicle.zulipchat.com",
+  "supportWebsite": "mailto:contact@weforge.build",
   "preferredSeeds": [
     {
       "hostname": "seed.weforge.build",
