@@ -39,7 +39,7 @@
     },
     {
       title: "Platform independence",
-      body: "Your project exists independently of WeForge. We provide availability, discovery, automation, and other services around it without becoming the platform it depends on for its existence.",
+      body: "Your project lives in its own replicated repository, not inside a platform. WeForge adds availability, discovery, and automation around it without becoming the place it has to live.",
     },
   ];
 </script>
