@@ -1,13 +1,13 @@
 <script lang="ts">
-  import type { Route } from "@app/lib/router/definitions";
+  import type { Route } from "@app/weforge/upstream";
 
   import {
     activeUnloadedRouteStore,
+    currentSeed,
     push,
     routeToPath,
     useDefaultNavigation,
-  } from "@app/lib/router";
-  import { determineSeed, selectedSeed } from "@app/views/nodes/SeedSelector";
+  } from "@app/weforge/upstream";
 
   import Footer from "./Footer.svelte";
   import {
@@ -17,7 +17,7 @@
     landingRoute,
   } from "./destinations";
 
-  $: explore = exploreRoute($selectedSeed ?? determineSeed());
+  $: explore = exploreRoute($currentSeed);
 
   let open = false;
 

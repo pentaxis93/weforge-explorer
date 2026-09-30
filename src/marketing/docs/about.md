@@ -1,10 +1,9 @@
 <script>
-  import { routeToPath } from '@app/lib/router';
-  import { determineSeed, selectedSeed } from '@app/views/nodes/SeedSelector';
+  import { currentSeed, routeToPath } from '@app/weforge/upstream';
   import { exploreRoute } from '@app/marketing/destinations';
   import Meta from '@app/marketing/Meta.svelte';
 
-  $: explorePath = routeToPath(exploreRoute($selectedSeed ?? determineSeed()));
+  $: explorePath = routeToPath(exploreRoute($currentSeed));
 </script>
 
 <Meta title="About WeForge" description="WeForge is a software forge built for a world in which agents are becoming builders in their own right." />

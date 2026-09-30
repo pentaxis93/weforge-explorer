@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { routeToPath } from "@app/lib/router";
-  import { determineSeed, selectedSeed } from "@app/views/nodes/SeedSelector";
+  import { currentSeed, routeToPath } from "@app/weforge/upstream";
 
   import { exploreRoute, gazetteUrl } from "./destinations";
   import { link } from "./link";
@@ -14,7 +13,7 @@
 
   let explorePath: string;
 
-  $: explorePath = routeToPath(exploreRoute($selectedSeed ?? determineSeed()));
+  $: explorePath = routeToPath(exploreRoute($currentSeed));
 
   const decisions = [
     {

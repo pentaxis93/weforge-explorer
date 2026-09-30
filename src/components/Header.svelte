@@ -22,6 +22,7 @@
     exploreRoute,
     gazetteUrl,
   } from "@app/marketing/destinations";
+  import { currentSeed } from "@app/weforge/upstream";
 
   import Settings from "@app/App/Settings.svelte";
   import Help from "@app/App/Help.svelte";
@@ -42,7 +43,7 @@
   $: isExplore =
     $activeRouteStore.resource === "explore" ||
     $activeRouteStore.resource === "explore.repos";
-  $: explore = exploreRoute($selectedSeed ?? determineSeed());
+  $: explore = exploreRoute($currentSeed);
   $: isMarketingRoute =
     $activeRouteStore.resource === "landing" ||
     $activeRouteStore.resource === "docs";

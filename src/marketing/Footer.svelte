@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { routeToPath } from "@app/lib/router";
+  import { routeToPath } from "@app/weforge/upstream";
   import { link } from "@app/marketing/link";
 
   import Mark from "@app/components/Mark.svelte";

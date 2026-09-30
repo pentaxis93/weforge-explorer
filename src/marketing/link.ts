@@ -1,4 +1,4 @@
-import { navigateToUrl, useDefaultNavigation } from "@app/lib/router";
+import { navigateToUrl, useDefaultNavigation } from "@app/weforge/upstream";
 
 // Resolve the URL an anchor click should client-navigate to, or `undefined`
 // when the browser should handle it natively: modified clicks, new-tab or

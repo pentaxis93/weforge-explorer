@@ -1,7 +1,4 @@
-import type { BaseUrl } from "@http-client";
-import type { Route } from "@app/lib/router/definitions";
-
-import { determineSeed } from "@app/views/nodes/SeedSelector";
+import type { BaseUrl, Route } from "@app/weforge/upstream";
 
 export const gazetteUrl = "https://gazette.weforge.build";
 
@@ -20,6 +17,6 @@ export const termsRoute: Route = {
   params: { page: "terms" },
 };
 
-export function exploreRoute(baseUrl: BaseUrl = determineSeed()): Route {
+export function exploreRoute(baseUrl: BaseUrl): Route {
   return { resource: "nodes", params: { baseUrl, repoPageIndex: 0 } };
 }

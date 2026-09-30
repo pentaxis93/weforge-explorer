@@ -1,11 +1,12 @@
 <script lang="ts">
-  import type { BaseUrl } from "@http-client";
-  import type { Route } from "@app/lib/router/definitions";
+  import type { BaseUrl, Route } from "@app/weforge/upstream";
 
-  import { HttpdClient } from "@http-client";
-  import { routeToPath } from "@app/lib/router";
-  import { renderRepoAvatar } from "@app/lib/avatar";
-  import { determineSeed, selectedSeed } from "@app/views/nodes/SeedSelector";
+  import {
+    HttpdClient,
+    currentSeed,
+    renderRepoAvatar,
+    routeToPath,
+  } from "@app/weforge/upstream";
 
   import { link } from "./link";
   import { formatCount } from "./stats";
@@ -24,7 +25,7 @@
   let repos: HotRepo[] = [];
   let loadToken = 0;
 
-  $: void loadRepos($selectedSeed ?? determineSeed());
+  $: void loadRepos($currentSeed);
 
   async function loadRepos(seed: BaseUrl) {
     const token = ++loadToken;
