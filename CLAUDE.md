@@ -101,6 +101,26 @@ crates and files in each.
 - **Seed** — hosting/replicating a repo; seed nodes are always-on servers
 - **Canonical refs** — branches/tags resolved by delegate quorum
 
+## Upstream zones
+
+This repository is a fork that merges from Radicle Explorer. Every path is
+in one of three zones, and `scripts/upstream-drift` (run by
+`scripts/weforge-check`) fails when the zones are broken. Read
+`docs/upstream.md` before editing a file that came from upstream.
+
+- **WeForge-owned:** `src/weforge/` (new features go here), `src/marketing/`,
+  `public/marketing/`, and any file that exists only in this tree. Change
+  freely.
+- **Seams:** upstream files we modify or delete, each listed with its reason
+  in `docs/upstream-seams.txt`. A seam edit is a deletion or a one-line hook
+  into WeForge-owned code. Adding a seam means adding its line in the same
+  patch.
+- **Upstream-owned:** everything else, including all of `crates/` and
+  `http-client/`. Do not edit.
+
+WeForge-owned code imports upstream stores, functions and types only from
+`src/weforge/upstream.ts`. Svelte components are imported directly.
+
 ## Code conventions
 
 - Prefer `undefined` over `null`

@@ -1,6 +1,7 @@
 #!/bin/sh
 set -e
 
+scripts/upstream-drift
 npm ci
 npm run check
 npm run test:unit

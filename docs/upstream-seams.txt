@@ -1,0 +1,45 @@
+# Upstream files that WeForge modifies or deletes outside src/marketing/ and
+# public/marketing/. One seam per line: the path, then the reason.
+# scripts/upstream-drift checks this list. See docs/upstream.md.
+
+.gitignore  ignores the WeForge planning directories
+CLAUDE.md  adds the upstream relationship section
+README.md  describes WeForge Explorer instead of Radicle Explorer
+config/custom-environment-variables.json  maps PREFERRED_SEEDS to preferredSeeds, the key the app reads
+index.html  WeForge title, description, icons and font preloads
+package.json  adds the start:landing script
+public/app.webmanifest  WeForge name, description and icons
+public/colors.css  WeForge palette
+public/favicon.png  WeForge icon
+public/fonts/Booton-Medium.woff2  deleted: Radicle brand font, replaced by Recursive
+public/fonts/Booton-Regular.woff2  deleted: Radicle brand font, replaced by Recursive
+public/fonts/Booton-SemiBold.woff2  deleted: Radicle brand font, replaced by Recursive
+public/fonts/JetBrainsMono-Bold.woff2  deleted: replaced by Fira Code
+public/fonts/JetBrainsMono-Medium.woff2  deleted: replaced by Fira Code
+public/fonts/JetBrainsMono-Regular.woff2  deleted: replaced by Fira Code
+public/fonts/JetBrainsMono-SemiBold.woff2  deleted: replaced by Fira Code
+public/images/apple-touch-icon.png  WeForge icon
+public/index.css  visible keyboard focus outline in the brand color
+public/prettylights.css  syntax colors adjusted for contrast on the WeForge palette
+public/radicle.svg  deleted: Radicle logo
+public/typography.css  WeForge font faces and type tokens
+src/App.svelte  sends only the landing and docs routes to the marketing site
+src/App/Footer.svelte  deleted: unused, and it linked to Radicle
+src/components/ErrorMessage.svelte  shows the support address without its mailto: prefix
+src/components/Header.svelte  WeForge mark, wordmark and site navigation in place of the Radicle logo and Get started button
+src/components/Logo.svelte  deleted: replaced by Mark.svelte and Wordmark.svelte
+src/env.d.ts  declares VITE_STATS_URL
+src/lib/appearance.ts  the bundled code font is Fira Code, not JetBrains Mono
+src/lib/router.ts  WeForge page titles, and marketing routes reduced to about and terms
+src/lib/router/definitions.ts  drops the route types of the deleted marketing pages
+src/modals/ErrorModal.svelte  shows the support address without its mailto: prefix
+src/views/explore/router.ts  Explore titles leave the site name to the router
+src/views/nodes/View.svelte  removes the Learn more about Radicle link
+src/views/repos/Header/CloneButton.svelte  points to Set up WeForge instead of radicle.dev
+src/views/repos/Header/SeedButton.svelte  points to Set up WeForge instead of radicle.dev
+src/views/repos/Release/DownloadButton.svelte  drops the link to the Radicle Artifact CLI repository
+src/views/users/View.svelte  points to Set up WeForge instead of radicle.dev
+tests/e2e/marketing.spec.ts  tests the WeForge marketing pages
+tests/e2e/repo.spec.ts  expects the Set up WeForge wording
+tests/e2e/router.spec.ts  expects WeForge page titles
+tests/e2e/theme.spec.ts  expects the WeForge palette and Fira Code

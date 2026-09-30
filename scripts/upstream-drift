@@ -1,0 +1,270 @@
+#!/usr/bin/env node
+
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+
+const upstreamDoc = "docs/upstream.md";
+const seamsFile = "docs/upstream-seams.txt";
+const adapter = "src/weforge/upstream.ts";
+const upstreamRef = "upstream/master";
+const takenOver = ["src/marketing/", "public/marketing/"];
+const weforgeCode = ["src/marketing/", "src/weforge/"];
+const scannedExtensions = [".ts", ".js", ".svelte", ".md"];
+const aliases = {
+  "@app": "src",
+  "@public": "public",
+  "@http-client": "http-client",
+  "@tests": "tests",
+};
+
+function git(...args) {
+  return execFileSync("git", args, {
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+}
+
+function gitSucceeds(...args) {
+  try {
+    git(...args);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function fail(lines) {
+  for (const line of lines) {
+    console.error(line);
+  }
+  console.error(`See ${upstreamDoc} for the zones and the update procedure.`);
+  process.exit(1);
+}
+
+function isUnder(file, directories) {
+  return directories.some(directory => file.startsWith(directory));
+}
+
+function lastImport() {
+  if (!fs.existsSync(upstreamDoc)) {
+    fail([`upstream-drift: ${upstreamDoc} is missing.`]);
+  }
+  const rows = [
+    ...fs
+      .readFileSync(upstreamDoc, "utf8")
+      .matchAll(/^\|[^|\n]*\|\s*`([0-9a-f]{40})`\s*\|/gm),
+  ];
+  if (rows.length === 0) {
+    fail([
+      `upstream-drift: no imported revision found in ${upstreamDoc}.`,
+      "The imported-revisions table needs a full 40-character commit in its second column.",
+    ]);
+  }
+  const commit = rows[rows.length - 1][1];
+  if (!gitSucceeds("cat-file", "-e", `${commit}^{commit}`)) {
+    fail([
+      `upstream-drift: upstream commit ${commit} is not in this clone.`,
+      "Fetch the full history (git fetch --unshallow) and run again.",
+    ]);
+  }
+  return commit;
+}
+
+function readSeams(problems) {
+  const seams = new Map();
+  if (!fs.existsSync(seamsFile)) {
+    problems.push(`${seamsFile}: missing`);
+    return seams;
+  }
+  const lines = fs.readFileSync(seamsFile, "utf8").split("\n");
+  lines.forEach((raw, index) => {
+    const line = raw.trim();
+    if (line === "" || line.startsWith("#")) {
+      return;
+    }
+    const match = /^(\S+)\s+(\S.*)$/.exec(line);
+    if (!match) {
+      problems.push(
+        `${seamsFile}:${index + 1}: needs a path, then a reason on the same line`,
+      );
+      return;
+    }
+    if (seams.has(match[1])) {
+      problems.push(`${seamsFile}:${index + 1}: ${match[1]} is listed twice`);
+      return;
+    }
+    seams.set(match[1], match[2]);
+  });
+  return seams;
+}
+
+function nulSeparated(output) {
+  return output.split("\0").filter(entry => entry !== "");
+}
+
+function changedFromUpstream(base) {
+  const fields = nulSeparated(
+    git("diff", "--name-status", "--no-renames", "-z", base),
+  );
+  const changed = [];
+  for (let i = 0; i + 1 < fields.length; i += 2) {
+    if (fields[i] !== "A") {
+      changed.push(fields[i + 1]);
+    }
+  }
+  return changed;
+}
+
+function scriptText(file, text) {
+  if (!file.endsWith(".svelte") && !file.endsWith(".md")) {
+    return text;
+  }
+  return [...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
+    .map(match => match[1])
+    .join("\n");
+}
+
+function resolveSpecifier(file, specifier) {
+  const bare = specifier.split("?")[0];
+  for (const [alias, directory] of Object.entries(aliases)) {
+    if (bare === alias) {
+      return directory;
+    }
+    if (bare.startsWith(`${alias}/`)) {
+      return path.posix.normalize(
+        `${directory}/${bare.slice(alias.length + 1)}`,
+      );
+    }
+  }
+  if (bare.startsWith(".")) {
+    return path.posix.normalize(
+      path.posix.join(path.posix.dirname(file), bare),
+    );
+  }
+  return undefined;
+}
+
+function importProblems() {
+  const problems = [];
+  const files = nulSeparated(
+    git(
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard",
+      "--",
+      ...weforgeCode,
+    ),
+  );
+  for (const file of new Set(files)) {
+    if (
+      file === adapter ||
+      !scannedExtensions.some(extension => file.endsWith(extension)) ||
+      !fs.existsSync(file)
+    ) {
+      continue;
+    }
+    const text = scriptText(file, fs.readFileSync(file, "utf8"));
+    const specifiers = text.matchAll(
+      /\b(?:from|import)\s*\(?\s*["']([^"'\n]+)["']/g,
+    );
+    for (const [, specifier] of specifiers) {
+      const target = resolveSpecifier(file, specifier);
+      if (
+        target === undefined ||
+        target.endsWith(".svelte") ||
+        isUnder(`${target}/`, weforgeCode)
+      ) {
+        continue;
+      }
+      problems.push(
+        `${file}: imports "${specifier}" from upstream code; import it from @app/weforge/upstream instead`,
+      );
+    }
+  }
+  return problems;
+}
+
+function check() {
+  const base = lastImport();
+  const problems = [];
+  const seams = readSeams(problems);
+  const changed = changedFromUpstream(base).filter(
+    file => !isUnder(file, takenOver),
+  );
+
+  for (const file of changed) {
+    if (!seams.has(file)) {
+      problems.push(
+        `${file}: differs from upstream but is not listed in ${seamsFile}`,
+      );
+    }
+  }
+  for (const file of seams.keys()) {
+    if (!changed.includes(file)) {
+      problems.push(
+        isUnder(file, takenOver)
+          ? `${file}: listed in ${seamsFile} but lies in a taken-over directory; remove the entry`
+          : `${file}: listed in ${seamsFile} but no longer differs from upstream; remove the entry`,
+      );
+    }
+  }
+  problems.push(...importProblems());
+
+  if (problems.length > 0) {
+    fail([
+      `upstream-drift: ${problems.length} problem(s) against upstream ${base.slice(0, 12)}:`,
+      ...problems.map(problem => `  ${problem}`),
+    ]);
+  }
+  console.log(
+    `Upstream drift check passed: ${seams.size} seams against upstream ${base.slice(0, 12)}.`,
+  );
+}
+
+function incoming() {
+  const base = lastImport();
+  if (
+    !gitSucceeds("rev-parse", "--verify", "--quiet", `${upstreamRef}^{commit}`)
+  ) {
+    fail([
+      `upstream-drift: ${upstreamRef} is not available.`,
+      "Add the upstream remote and run git fetch upstream.",
+    ]);
+  }
+  const seams = readSeams([]);
+  const files = nulSeparated(
+    git("diff", "--name-only", "--no-renames", "-z", base, upstreamRef),
+  );
+  const listed = files.filter(
+    file => seams.has(file) || isUnder(file, takenOver),
+  );
+  const target = git("rev-parse", upstreamRef).trim().slice(0, 12);
+  if (listed.length === 0) {
+    console.log(
+      `Upstream changed no seam and no taken-over file between ${base.slice(0, 12)} and ${target}.`,
+    );
+    return;
+  }
+  console.log(
+    `Upstream changes between ${base.slice(0, 12)} and ${target} to review:`,
+  );
+  for (const file of listed) {
+    console.log(`  ${seams.has(file) ? "seam " : "owned"}  ${file}`);
+  }
+}
+
+process.chdir(git("rev-parse", "--show-toplevel").trim());
+
+const args = process.argv.slice(2);
+if (args.length === 0) {
+  check();
+} else if (args.length === 1 && args[0] === "--incoming") {
+  incoming();
+} else {
+  console.error("Usage: scripts/upstream-drift [--incoming]");
+  process.exit(2);
+}
