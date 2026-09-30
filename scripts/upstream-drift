@@ -51,18 +51,22 @@ function lastImport() {
   if (!fs.existsSync(upstreamDoc)) {
     fail([`upstream-drift: ${upstreamDoc} is missing.`]);
   }
-  const rows = [
-    ...fs
+  const section =
+    fs
       .readFileSync(upstreamDoc, "utf8")
-      .matchAll(/^\|[^|\n]*\|\s*`([0-9a-f]{40})`\s*\|/gm),
-  ];
-  if (rows.length === 0) {
+      .split(/^## Imported revisions$/m)[1]
+      ?.split(/^## /m)[0] ?? "";
+  const rows = section.split("\n").filter(line => line.startsWith("|"));
+  const match = /^\|[^|]*\|\s*`([0-9a-f]{40})`\s*\|/.exec(
+    rows[rows.length - 1] ?? "",
+  );
+  if (!match) {
     fail([
       `upstream-drift: no imported revision found in ${upstreamDoc}.`,
-      "The imported-revisions table needs a full 40-character commit in its second column.",
+      "The last row of the imported-revisions table needs a full 40-character commit in its second column.",
     ]);
   }
-  const commit = rows[rows.length - 1][1];
+  const commit = match[1];
   if (!gitSucceeds("cat-file", "-e", `${commit}^{commit}`)) {
     fail([
       `upstream-drift: upstream commit ${commit} is not in this clone.`,
