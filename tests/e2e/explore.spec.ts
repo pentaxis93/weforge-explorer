@@ -58,11 +58,11 @@ test("seed picker lives in the settings dropdown on explore", async ({
     0,
   );
 
-  // It's reached through the settings dropdown as the "Explore seed" setting.
+  // It's reached through the settings dropdown as the "Search seed" setting.
   await page.getByRole("button", { name: "Settings" }).click();
-  await expect(page.getByText("Explore seed")).toBeVisible();
+  await expect(page.getByText("Search seed")).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Seed selector" }),
+    page.getByRole("button", { name: "Search seed selector" }),
   ).toContainText("localhost");
 });
 

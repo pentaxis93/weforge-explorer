@@ -16,7 +16,7 @@
   import { activeRouteStore, homeRoute } from "@app/lib/router";
   import config from "@app/lib/config";
   import { isMobile } from "@app/lib/media";
-  import { determineSeed, selectedSeed } from "@app/views/nodes/SeedSelector";
+  import { determineSeed, searchSeed } from "@app/views/nodes/SeedSelector";
   import {
     aboutRoute,
     exploreRoute,
@@ -54,29 +54,29 @@
 
   // Seed selection lives in Settings now, so the header no longer shows a
   // general seed picker. It's kept only on error routes as an escape hatch to
-  // a working seed, using the route's seed when known and otherwise falling
-  // back to the currently selected one. (The notFound view renders its own
-  // inline picker, so it's excluded here.)
+  // a working node, using the route's node when known and otherwise falling
+  // back to the currently selected seed, so the picker never disappears and
+  // strand the page. (The notFound view renders its own inline picker, so it's
+  // excluded here.)
   $: seedPickerBaseUrl =
     $activeRouteStore.resource === "error"
       ? ($activeRouteStore.params.baseUrl ?? determineSeed())
       : undefined;
 
-  // Search always queries the selected explore seed, regardless of which seed
-  // the current page (e.g. a repo view) was served from.
-  $: searchSeed = $selectedSeed ?? determineSeed();
+  // Search always queries the stored search seed, regardless of which seed the
+  // current page (e.g. a repo view) was served from.
 
   // The explore routes already resolved /info during load; reuse it, but only
   // when it describes the same seed we're about to search.
   $: routeSearchAvailable =
     ($activeRouteStore.resource === "explore" ||
       $activeRouteStore.resource === "explore.repos") &&
-    seedKey($activeRouteStore.params.baseUrl) === seedKey(searchSeed)
+    seedKey($activeRouteStore.params.baseUrl) === seedKey($searchSeed)
       ? $activeRouteStore.params.searchAvailable
       : undefined;
 
   let searchAvailable = false;
-  $: void resolveSearchAvailable(searchSeed, routeSearchAvailable);
+  $: void resolveSearchAvailable($searchSeed, routeSearchAvailable);
 
   async function resolveSearchAvailable(
     seed: BaseUrl,
@@ -100,7 +100,7 @@
       // Older nodes without /info (or an unreachable seed) have no search.
       searchAvailableCache[key] = false;
     }
-    if (seedKey(searchSeed) === key) {
+    if (seedKey($searchSeed) === key) {
       searchAvailable = searchAvailableCache[key];
     }
   }
@@ -252,16 +252,16 @@
 
     {#if showSearch && !collapsedSearch}
       <div class="header-search">
-        <RepoSearch baseUrl={searchSeed} />
+        <RepoSearch baseUrl={$searchSeed} />
       </div>
     {/if}
 
     <div class="right-section">
       {#if showSearch && collapsedSearch}
-        <HeaderSearch baseUrl={searchSeed} />
+        <HeaderSearch baseUrl={$searchSeed} />
       {/if}
       {#if seedPickerBaseUrl}
-        <SeedPicker baseUrl={seedPickerBaseUrl} />
+        <SeedPicker baseUrl={seedPickerBaseUrl} mode="node" />
       {/if}
       <Popover
         popoverPositionTop="2.5rem"

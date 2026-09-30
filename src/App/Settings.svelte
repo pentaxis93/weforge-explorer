@@ -9,7 +9,7 @@
     followSystemTheme,
     loadTheme,
   } from "@app/lib/appearance";
-  import { determineSeed, selectedSeed } from "@app/views/nodes/SeedSelector";
+  import { searchSeed } from "@app/views/nodes/SeedSelector";
 
   import Button from "@app/components/Button.svelte";
   import Icon from "@app/components/Icon.svelte";
@@ -19,22 +19,20 @@
     return `${seed.scheme}://${seed.hostname}:${seed.port}`;
   }
 
-  $: searchSeed = $selectedSeed ?? determineSeed();
-
   // Whether the selected seed exposes the search backend (drives the callout).
   let seedSearchAvailable: boolean | undefined = undefined;
-  $: void checkSeedSearch(searchSeed);
+  $: void checkSeedSearch($searchSeed);
 
   async function checkSeedSearch(seed: BaseUrl) {
     const key = seedKey(seed);
     seedSearchAvailable = undefined;
     try {
       const info = await new HttpdClient(seed).getInfo();
-      if (seedKey(searchSeed) === key) {
+      if (seedKey($searchSeed) === key) {
         seedSearchAvailable = info.httpd.searchAvailable;
       }
     } catch {
-      if (seedKey(searchSeed) === key) {
+      if (seedKey($searchSeed) === key) {
         seedSearchAvailable = false;
       }
     }
@@ -101,9 +99,14 @@
 <div class="settings">
   <div class="seed-setting">
     <div class="seed-setting-row">
-      <div>Explore seed</div>
+      <div>Search seed</div>
       <div class="right">
-        <SeedPicker baseUrl={searchSeed} navigateOnApply={false} />
+        <SeedPicker
+          baseUrl={$searchSeed}
+          mode="search"
+          variant="panel"
+          ariaLabel="Search seed selector"
+          title="Switch the seed used for search and explore" />
       </div>
     </div>
     <div class="description">

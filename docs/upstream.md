@@ -20,6 +20,7 @@ rewritten. At import, the built bundle was identical to the one the deployed ser
 | Date | Upstream commit | Seam conflicts | Adapter fixes | Ported or declined | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 2026-09-10 | `fb11e4d9c2c758468b9dca5c615f2392fb011c6e` | none | none | none | initial import; matches the deployed service |
+| 2026-09-30 | `00f079d0d9fb4828e570bc568ffde1dcd43ebb25` | 1 (`src/components/Header.svelte`) | 1 (`currentSeed` follows upstream's `searchSeed`) | 1 ported (the landing carousel's `searchSeed`, through the adapter), 3 declined (Arch install instructions in deleted marketing pages) | backend 0.29.0; removed the six deleted marketing routes from two new exhaustive switches in `src/lib/router.ts` |
 
 Append a row for each update. `scripts/upstream-drift` reads the commit in the last row, so write all 40 characters.
 
