@@ -17,30 +17,98 @@ rewritten. At import, the built bundle was identical to the one the deployed ser
 
 ## Imported revisions
 
-| Date | Upstream commit | Notes |
-| --- | --- | --- |
-| 2026-09-10 | `fb11e4d9c2c758468b9dca5c615f2392fb011c6e` | initial import; matches the deployed service |
+| Date | Upstream commit | Seam conflicts | Adapter fixes | Ported or declined | Notes |
+| --- | --- | --- | --- | --- | --- |
+| 2026-09-10 | `fb11e4d9c2c758468b9dca5c615f2392fb011c6e` | none | none | none | initial import; matches the deployed service |
 
-Append a row for each subsequent update.
+Append a row for each update. `scripts/upstream-drift` reads the commit in the last row, so write all 40 characters.
+
+- **Seam conflicts:** how many seams conflicted in the merge, and which.
+- **Adapter fixes:** how many changes `src/weforge/upstream.ts` needed.
+- **Ported or declined:** upstream changes to files we replaced or took over, and what we did with each.
+
+These counts are the evidence for [changing the relationship](#changing-the-relationship).
+
+## Zones
+
+Every path belongs to one of three zones.
+The zone says who may change the path and how a merge conflict in it resolves.
+
+**WeForge-owned.** A file that exists only in our tree, plus two directories we have taken over completely: `src/marketing/` and `public/marketing/`.
+New interactive features go in `src/weforge/`.
+We change these freely.
+
+**Seams.** An upstream file that we modify or delete outside the taken-over directories.
+Each seam is listed in [upstream-seams.txt](upstream-seams.txt) with a one-line reason.
+Adding a seam is a deliberate act in the patch that creates it.
+Real merge conflicts are expected here and nowhere else.
+
+**Upstream-owned.** Everything else, including all of `crates/` and `http-client/`.
+We do not edit these files.
+A bug found in one is fixed upstream, or carried as a new listed seam until upstream has it.
+
+Three rules keep the seam list short and the merges quiet:
+
+1. **Replace, don't rewrite.** When an upstream component needs more than a small edit, copy it into `src/weforge/` and repoint its importers. This pays off when the component has few importers.
+2. **A seam edit is a deletion or a one-line hook.** Logic lives in WeForge-owned code. The upstream file only calls into it.
+3. **WeForge code reaches upstream through one adapter.** Files under `src/marketing/` and `src/weforge/` import upstream stores, functions and types only from `src/weforge/upstream.ts`, which re-exports them. When upstream renames something, one file changes. Svelte components are exempt and are imported directly.
+
+## The drift check
+
+`scripts/upstream-drift` enforces the zones, and `scripts/weforge-check` runs it.
+It compares the working tree with the last imported upstream commit and fails when:
+
+- a file is modified or deleted relative to upstream, lies outside `src/marketing/` and `public/marketing/`, and is not in `upstream-seams.txt`;
+- a listed seam no longer differs from upstream, so its entry is stale;
+- a file under `src/marketing/` or `src/weforge/`, other than the adapter, imports a module from outside those two directories that is not a Svelte component. Markdown pages with script blocks count.
+
+When it fails on a file you meant to change, either move the change into WeForge-owned code or add the seam with its reason.
+When it fails on an import, re-export the name from `src/weforge/upstream.ts` and import it from there.
+
+`scripts/upstream-drift --incoming` needs the `upstream` remote.
+It lists every seam and every file in a taken-over directory that upstream has changed since the last import.
 
 ## Updating
 
-Use merges for upstream updates. Never rebase published WeForge history.
-This policy applies even where upstream contribution guidance suggests rebasing.
-Keep upstream updates in their own patch, separate from feature work.
+Merge `upstream/master`. Never rebase published WeForge history, even where upstream contribution guidance suggests rebasing.
+Each update is its own patch and contains nothing else.
+
+Two events call for an update:
+
+- an upstream backend release, so our frontend stays inside the compatibility window of the released backend;
+- any WeForge patch that will touch a seam, so we alter upstream's current code and not a stale copy.
+
+No more than about a month should pass without an update.
+A person or a session starts it. Nothing watches upstream automatically.
 
 1. Fetch the canonical remote with `git fetch upstream`.
-2. Create a branch from the current WeForge integration branch for the update.
+2. Create a branch from `main` for the update.
 3. Merge with `git merge upstream/master`.
-4. Resolve conflicts only in WeForge-owned paths. Keep our changes in these paths and review relevant upstream changes rather than accepting either side wholesale:
-   - Patches 0 and 1: `README.md`, `.gitignore`, `docs/` (including `docs/configuration.md`), `scripts/weforge-check`, `config/custom-environment-variables.json`, `examples/config.json`, `tests/unit/configEnvironment.test.ts`, and `tests/e2e/config.spec.ts`.
-   - Patch 2 assets and styles: `public/fonts/Anybody-SemiBold.woff2`, `public/fonts/RecursiveSans-*.woff2`, `public/fonts/FiraCode-*.woff2`, `public/fonts/OFL-*.txt`, `public/images/`, `public/favicon.svg`, `public/favicon.png`, `public/app.webmanifest`, `public/typography.css`, `public/colors.css`, `public/index.css`, `public/prettylights.css`, and `index.html`.
-   - Patch 2 application and tests: `src/components/Logo.svelte` (deleted and replaced by `src/components/Wordmark.svelte`), `src/components/Header.svelte`, `src/lib/appearance.ts`, `src/lib/router.ts`, `src/views/explore/router.ts`, `tests/e2e/theme.spec.ts`, and `tests/e2e/router.spec.ts`.
-   - Patch 3 site: `src/marketing/` and `public/marketing/` are WeForge-owned. Keep ours, and keep our deletions when upstream modifies a file we deleted. The same applies to `public/agents.md`, `public/fonts/BricolageGrotesque-Latin.woff2`, `public/fonts/OFL-BricolageGrotesque.txt`, `src/components/Mark.svelte`, `config/weforge-landing.json`, the `start:landing` script in `package.json`, `src/App.svelte`, `src/env.d.ts`, `src/lib/router/definitions.ts`, and `tests/e2e/marketing.spec.ts`. Keep the deletions of `public/fonts/Booton-*`, `public/fonts/JetBrainsMono-*`, and `public/radicle.svg`.
-   - Explorer links: `src/components/ErrorMessage.svelte`, `src/modals/ErrorModal.svelte`, `src/views/repos/Header/CloneButton.svelte`, `src/views/repos/Header/SeedButton.svelte`, `src/views/repos/Release/DownloadButton.svelte`, `src/views/users/View.svelte`, and `tests/e2e/repo.spec.ts` carry WeForge wording and links. Keep ours and review upstream changes to them. Keep the deletion of `src/App/Footer.svelte`.
-5. Run `scripts/weforge-check` from a clean checkout of the candidate.
-6. Append the import date, full upstream commit, and notes to the table.
-7. Open a Radicle patch against the WeForge repository for review.
+4. Resolve each conflict by its zone:
+
+   | Conflict in | Resolution |
+   | --- | --- |
+   | Upstream-owned file | Take upstream's side, then find out how we came to differ: the drift check should have caught it. |
+   | WeForge-owned file | Keep ours. Keep our deletion when upstream edits a file we removed. |
+   | Seam | Reapply our deletion or hook on top of upstream's new version. |
+
+5. Run `npm run check`. When upstream renamed or moved something we use, fix it in `src/weforge/upstream.ts` and nowhere else.
+6. Run `scripts/upstream-drift --incoming` before touching the table. A merge says nothing when upstream improves a file we replaced or took over, so for each file listed, read upstream's change and decide whether to port it into our version.
+7. Append a row to the imported-revisions table with the merged upstream commit and the three counts. From here the drift check compares against the new commit.
+8. Commit the merge, then run `scripts/weforge-check` from a clean checkout of the candidate and the e2e suite with `npm run test:e2e -- --project chromium`. An upstream merge is the change most likely to break a flow we do not own.
+9. Open a Radicle patch against the WeForge repository for review.
 
 The `.github/` workflows belong to upstream and are not run here. Checks run locally.
 Publication through the WeForge seed and release activation remain operator tasks.
+
+## Changing the relationship
+
+Three relationships with upstream are possible. We are in the first.
+
+| Relationship | What changes | Move when |
+| --- | --- | --- |
+| Track the whole UI (now) | Nothing. | |
+| Fixes and compatibility only | Stop merging `upstream/master`. Cherry-pick fixes. Take `crates/` and `http-client/` whole at each backend release. | We decline or undo most of upstream's UI changes for several merges in a row, or seam conflicts keep rising. |
+| Own app | `src/weforge/` becomes the app. Upstream views become our code or are dropped, one at a time. | A WeForge feature must change how the repo, patch or issue views work inside, or the seams under `src/` pass about 40. |
+
+The steps go one way: once we stop merging the UI, rejoining upstream means redoing the divergence.
