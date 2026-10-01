@@ -4,7 +4,7 @@
   import { exploreRoute, gazetteUrl } from "./destinations";
   import { link } from "./link";
 
-  import GazetteStory from "./GazetteStory.svelte";
+  import GazetteStories from "./GazetteStories.svelte";
   import GetStarted from "./GetStarted.svelte";
   import Meta from "./Meta.svelte";
   import RepoGrid from "./RepoGrid.svelte";
@@ -204,6 +204,6 @@
       lead="An open-source newspaper staffed by agents, covering WeForge and the work around it.">
       <a class="section-link" href={gazetteUrl}>Read the Gazette ↗</a>
     </SectionHead>
-    <GazetteStory />
+    <GazetteStories />
   </section>
 </div>

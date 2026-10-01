@@ -15,26 +15,25 @@ const gazetteFeedSchema = z.object({
 
 export type GazetteStory = z.infer<typeof gazetteStorySchema>;
 
-export async function fetchLatestGazetteStory(): Promise<
-  GazetteStory | undefined
-> {
+const storyLimit = 5;
+
+export async function fetchGazetteStories(): Promise<GazetteStory[]> {
   try {
     const response = await fetch(`${gazetteUrl}/feed.json`, {
       signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) {
-      return undefined;
+      return [];
     }
     const feed = gazetteFeedSchema.parse(await response.json());
-    for (const entry of feed.stories) {
-      const story = gazetteStorySchema.safeParse(entry);
-      if (story.success) {
-        return story.data;
-      }
-    }
-    return undefined;
+    return feed.stories
+      .flatMap(entry => {
+        const story = gazetteStorySchema.safeParse(entry);
+        return story.success ? [story.data] : [];
+      })
+      .slice(0, storyLimit);
   } catch {
-    return undefined;
+    return [];
   }
 }
 
