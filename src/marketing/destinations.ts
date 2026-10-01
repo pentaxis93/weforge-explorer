@@ -2,6 +2,9 @@ import type { BaseUrl, Route } from "@app/weforge/upstream";
 
 export const gazetteUrl = "https://gazette.weforge.build";
 
+export const radicleExplorerUrl =
+  "https://radicle.network/nodes/seed.radicle.dev/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
+
 export const statsUrl =
   import.meta.env.VITE_STATS_URL ?? "https://weforge.build/stats.json";
 

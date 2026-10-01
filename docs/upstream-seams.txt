@@ -34,12 +34,12 @@ src/lib/router.ts  WeForge page titles, and marketing routes reduced to about an
 src/lib/router/definitions.ts  drops the route types of the deleted marketing pages
 src/modals/ErrorModal.svelte  shows the support address without its mailto: prefix
 src/views/explore/router.ts  Explore titles leave the site name to the router
-src/views/nodes/View.svelte  removes the Learn more about Radicle link and drops the node switcher
+src/views/nodes/View.svelte  replaces the Learn more about Radicle link with the Built on Radicle Explorer line and drops the node switcher
 src/views/repos/Header/CloneButton.svelte  points to Set up WeForge instead of radicle.dev
 src/views/repos/Header/SeedButton.svelte  points to Set up WeForge instead of radicle.dev
-src/views/repos/Layout.svelte  drops the node switcher
+src/views/repos/Layout.svelte  adds the Built on Radicle Explorer line and drops the node switcher
 src/views/repos/Release/DownloadButton.svelte  drops the link to the Radicle Artifact CLI repository
-src/views/users/View.svelte  points to Set up WeForge instead of radicle.dev and drops the node switcher
+src/views/users/View.svelte  points to Set up WeForge instead of radicle.dev, adds the Built on Radicle Explorer line and drops the node switcher
 tests/e2e/explore.spec.ts  finds the breadcrumb link among two named Explore now that the site navigation shows on every route
 tests/e2e/marketing.spec.ts  tests the WeForge marketing pages
 tests/e2e/node.spec.ts  drops the tests of the removed node switcher

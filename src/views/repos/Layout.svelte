@@ -8,6 +8,7 @@
   import Link from "@app/components/Link.svelte";
   import MobileFooter from "@app/App/MobileFooter.svelte";
   import RepoHeader from "./Header.svelte";
+  import BuiltOn from "@app/weforge/BuiltOn.svelte";
 
   export let activeTab: ActiveTab | undefined = undefined;
   export let baseUrl: BaseUrl;
@@ -112,6 +113,7 @@
     <slot name="header" />
     <slot name="subheader" />
     <slot />
+    <BuiltOn inset />
   </div>
 
   <div class="mobile-footer">

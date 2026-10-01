@@ -11,6 +11,7 @@
   import Layout from "@app/components/Layout.svelte";
   import Link from "@app/components/Link.svelte";
   import Popover from "@app/components/Popover.svelte";
+  import BuiltOn from "@app/weforge/BuiltOn.svelte";
   import UserAddress from "@app/views/users/UserAddress.svelte";
   import UserAvatar from "@app/components/UserAvatar.svelte";
   import UserReposView from "./UserReposView.svelte";
@@ -179,6 +180,7 @@
           </div>
         </div>
       </div>
+      <BuiltOn />
     </div>
   </div>
 

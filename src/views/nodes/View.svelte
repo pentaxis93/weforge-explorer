@@ -10,6 +10,7 @@
   import Layout from "@app/components/Layout.svelte";
   import Popover from "@app/components/Popover.svelte";
   import ReposView from "./ReposView.svelte";
+  import BuiltOn from "@app/weforge/BuiltOn.svelte";
   import UserAvatar from "@app/components/UserAvatar.svelte";
 
   import PolicyExplainer from "./PolicyExplainer.svelte";
@@ -153,6 +154,7 @@
           {/if}
         </div>
       </div>
+      <BuiltOn />
     </div>
   </div>
 
