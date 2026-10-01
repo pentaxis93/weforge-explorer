@@ -4,7 +4,7 @@
   import { HttpdClient } from "@http-client";
 
   // Cache of `searchAvailable` per seed so navigating within a seed (which
-  // remounts the Header) doesn't refetch /info and flicker the search bar.
+  // remounts the Header) doesn't refetch /info and flicker the search button.
   const searchAvailableCache: Record<string, boolean> = {};
 
   function seedKey(baseUrl: BaseUrl): string {
@@ -15,7 +15,6 @@
 <script lang="ts">
   import { activeRouteStore, homeRoute } from "@app/lib/router";
   import config from "@app/lib/config";
-  import { isMobile } from "@app/lib/media";
   import { determineSeed, searchSeed } from "@app/views/nodes/SeedSelector";
   import {
     aboutRoute,
@@ -34,7 +33,6 @@
   import Popover from "@app/components/Popover.svelte";
   import HeaderSearch from "@app/views/explore/HeaderSearch.svelte";
   import MobileNav from "@app/marketing/MobileNav.svelte";
-  import RepoSearch from "@app/views/explore/RepoSearch.svelte";
   import SeedPicker from "@app/views/explore/SeedPicker.svelte";
 
   const isNodeHomepage = config.nodes.homepage === "node";
@@ -48,8 +46,8 @@
     $activeRouteStore.resource === "landing" ||
     $activeRouteStore.resource === "docs";
   // The explore and marketing routes both use the narrow, centered header
-  // layout (fixed, constrained width, inline search) instead of the full-width
-  // header used on repo and node views.
+  // layout (fixed, constrained width) instead of the full-width header used on
+  // repo and node views.
   $: isConstrainedHeader = isExplore || isMarketingRoute;
 
   // Seed selection lives in Settings now, so the header no longer shows a
@@ -105,10 +103,6 @@
     }
   }
 
-  // Inline bar only on the explore/marketing routes at desktop widths;
-  // everywhere else (mobile, or a repo/node route) the search collapses into a
-  // button.
-  $: collapsedSearch = $isMobile || !isConstrainedHeader;
   // Search is offered on every route whose seed exposes the search backend;
   // `booting` renders no header at all, so it needs no explicit exclusion.
   $: showSearch = searchAvailable;
@@ -184,21 +178,14 @@
     align-items: center;
     view-transition-name: header-settings;
   }
-  .header-search {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    display: flex;
-    align-items: center;
-    width: clamp(18rem, 30vw, 34rem);
-  }
 
   .marketing-nav {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
-    margin-left: 1rem;
+    gap: 1.75rem;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     font: var(--txt-body);
   }
   .marketing-nav :global(a) {
@@ -250,14 +237,8 @@
       <slot name="breadcrumbs" />
     </div>
 
-    {#if showSearch && !collapsedSearch}
-      <div class="header-search">
-        <RepoSearch baseUrl={$searchSeed} />
-      </div>
-    {/if}
-
     <div class="right-section">
-      {#if showSearch && collapsedSearch}
+      {#if showSearch}
         <HeaderSearch baseUrl={$searchSeed} />
       {/if}
       {#if seedPickerBaseUrl}

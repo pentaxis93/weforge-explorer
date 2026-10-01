@@ -26,7 +26,7 @@ public/typography.css  WeForge font faces and type tokens
 src/App.svelte  sends only the landing and docs routes to the marketing site
 src/App/Footer.svelte  deleted: unused, and it linked to Radicle
 src/components/ErrorMessage.svelte  shows the support address without its mailto: prefix
-src/components/Header.svelte  WeForge mark, wordmark and site navigation in place of the Radicle logo and Get started button
+src/components/Header.svelte  WeForge mark, wordmark and centred site navigation in place of the Radicle logo, Get started button and inline search
 src/components/Logo.svelte  deleted: replaced by Mark.svelte and Wordmark.svelte
 src/env.d.ts  declares VITE_STATS_URL
 src/lib/appearance.ts  the bundled code font is Fira Code, not JetBrains Mono
@@ -42,4 +42,5 @@ src/views/users/View.svelte  points to Set up WeForge instead of radicle.dev
 tests/e2e/marketing.spec.ts  tests the WeForge marketing pages
 tests/e2e/repo.spec.ts  expects the Set up WeForge wording
 tests/e2e/router.spec.ts  expects WeForge page titles
+tests/e2e/search.spec.ts  opens the search from its header button, since the site navigation holds the centre of the header
 tests/e2e/theme.spec.ts  expects the WeForge palette and Fira Code

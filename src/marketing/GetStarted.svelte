@@ -47,6 +47,26 @@
     scroll-margin-top: calc(var(--global-header-height) + 2rem);
   }
 
+  .invite {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 0.25rem;
+    color: var(--color-text-quaternary);
+    font: var(--txt-eyebrow);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .invite::before,
+  .invite::after {
+    flex: 1;
+    height: 1px;
+    background: var(--color-border-mid);
+    content: "";
+  }
+
   .card {
     display: flex;
     flex-direction: column;
@@ -54,7 +74,7 @@
     padding: 1.625rem 1.5rem;
     border: 1px solid var(--color-border-mid);
     border-radius: 0.75rem;
-    background: var(--color-surface-canvas);
+    background: var(--marketing-card-surface);
     text-align: left;
   }
 
@@ -144,6 +164,7 @@
 
   .more {
     align-self: flex-start;
+    margin-top: auto;
     color: var(--color-text-quaternary);
     font-weight: 400;
   }
@@ -171,6 +192,7 @@
 </style>
 
 <div id="get-started" class="get-started">
+  <p class="invite">Get started</p>
   <section class="card" aria-labelledby="for-humans">
     <h2 id="for-humans" class="txt-title-m">For humans</h2>
     <div class="tabs" role="tablist" aria-label="How to set up WeForge">

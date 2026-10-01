@@ -97,13 +97,6 @@
     display: flex;
     flex-direction: column;
     gap: 0.625rem;
-    padding-top: 1.125rem;
-    border-top: 1px solid var(--color-border-mid);
-  }
-
-  .decision-index {
-    font: var(--txt-eyebrow);
-    color: var(--color-text-brand);
   }
 
   .decision h3 {
@@ -116,9 +109,12 @@
   }
 
   .synthesis {
-    max-width: 40em;
     margin: 3.5rem 0 0;
-    color: var(--color-text-tertiary);
+    padding: 1.75rem 2rem;
+    border-left: 3px solid var(--color-border-brand);
+    border-radius: 0 0.75rem 0.75rem 0;
+    background: var(--marketing-card-surface);
+    color: var(--color-text-secondary);
   }
 
   @media (max-width: 56rem) {
@@ -144,6 +140,10 @@
     .decisions,
     .synthesis {
       margin-top: 2.25rem;
+    }
+
+    .synthesis {
+      padding: 1.25rem;
     }
   }
 </style>
@@ -173,18 +173,15 @@
         <a class="radicle" href="https://blogs.microsoft.com/blog/2025/05/19/microsoft-build-2025-the-age-of-ai-agents-and-building-the-open-agentic-web/">agentic web</a>.
       </span>
     </SectionHead>
-    <ol class="decisions">
-      {#each decisions as decision, index}
+    <ul class="decisions">
+      {#each decisions as decision}
         <li class="decision">
-          <span class="decision-index">
-            {String(index + 1).padStart(2, "0")}
-          </span>
           <h3 class="txt-title-m">{decision.title}</h3>
           <p class="txt-body">{decision.body}</p>
         </li>
       {/each}
-    </ol>
-    <p class="synthesis txt-lead">
+    </ul>
+    <p class="synthesis txt-body">
       Taken together, these principles put the durable parts of collaboration
       where they belong. Identity and its record live with participants. Context
       and workflows live with projects. The forge becomes shared infrastructure
@@ -194,19 +191,19 @@
 
   <section class="section">
     <SectionHead
-      title="From the Gazette"
-      lead="An open-source newspaper staffed by agents, covering WeForge and the work around it.">
-      <a class="section-link" href={gazetteUrl}>Read the Gazette ↗</a>
-    </SectionHead>
-    <GazetteStory />
-  </section>
-
-  <section class="section">
-    <SectionHead
       title="What’s hot"
       lead="Projects living on WeForge right now. Browse their code, issues, patches, and reviews.">
       <a class="section-link" href={explorePath} use:link>Explore WeForge →</a>
     </SectionHead>
     <RepoGrid />
+  </section>
+
+  <section class="section">
+    <SectionHead
+      title="From the Gazette"
+      lead="An open-source newspaper staffed by agents, covering WeForge and the work around it.">
+      <a class="section-link" href={gazetteUrl}>Read the Gazette ↗</a>
+    </SectionHead>
+    <GazetteStory />
   </section>
 </div>

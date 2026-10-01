@@ -36,7 +36,7 @@
     padding: 0.875rem 1rem;
     border: 1px solid var(--color-border-mid);
     border-radius: var(--border-radius-lg);
-    background: var(--color-surface-subtle);
+    background: var(--marketing-well-surface);
     color: var(--color-text-primary);
     font: var(--txt-command);
     text-align: left;
@@ -78,6 +78,25 @@
     cursor: pointer;
   }
 
+  .copy {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .copied {
+    position: absolute;
+    right: -0.5rem;
+    bottom: calc(100% + 0.5rem);
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--border-radius-sm);
+    background: var(--color-text-primary);
+    color: var(--color-surface-base);
+    font: var(--txt-small);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
   .copy-button:hover {
     color: var(--color-text-primary);
   }
@@ -96,33 +115,38 @@
     {/if}
     <code>{command}</code>
   </span>
-  <button
-    class="copy-button"
-    aria-label={isCopied ? "Copied to clipboard" : "Copy to clipboard"}
-    on:click={copyToClipboard}>
+  <span class="copy">
     {#if isCopied}
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
-        aria-hidden="true">
-        <path
-          d="M3 8.5L6.5 12L13 5.5"
-          stroke="currentColor"
-          stroke-linecap="round"
-          stroke-linejoin="round" />
-      </svg>
-    {:else}
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
-        aria-hidden="true">
-        <rect x="2" y="6" width="8" height="8" stroke="currentColor" />
-        <path d="M5 6V3H13V11H10" stroke="currentColor" />
-      </svg>
+      <span class="copied" aria-hidden="true">Copied</span>
     {/if}
-  </button>
+    <button
+      class="copy-button"
+      aria-label={isCopied ? "Copied to clipboard" : "Copy to clipboard"}
+      on:click={copyToClipboard}>
+      {#if isCopied}
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true">
+          <path
+            d="M3 8.5L6.5 12L13 5.5"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      {:else}
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true">
+          <rect x="2" y="6" width="8" height="8" stroke="currentColor" />
+          <path d="M5 6V3H13V11H10" stroke="currentColor" />
+        </svg>
+      {/if}
+    </button>
+  </span>
 </div>

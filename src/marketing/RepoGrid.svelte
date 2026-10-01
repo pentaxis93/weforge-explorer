@@ -9,6 +9,8 @@
   } from "@app/weforge/upstream";
 
   import { link } from "./link";
+
+  import CopyCommand from "./CopyCommand.svelte";
   import { formatCount } from "./stats";
 
   type HotRepo = {
@@ -23,6 +25,7 @@
   const maxRepos = 5;
 
   let repos: HotRepo[] = [];
+  let loaded = false;
   let loadToken = 0;
 
   $: void loadRepos($currentSeed);
@@ -30,11 +33,12 @@
   async function loadRepos(seed: BaseUrl) {
     const token = ++loadToken;
     repos = [];
+    loaded = false;
     try {
-      const list = await new HttpdClient(seed).repo.getAll({
-        show: "all",
-        perPage: maxRepos,
-      });
+      const list = await new HttpdClient(seed).repo.getAll(
+        { show: "all", perPage: maxRepos },
+        { abort: AbortSignal.timeout(5000) },
+      );
       if (token !== loadToken) {
         return;
       }
@@ -58,6 +62,10 @@
       if (token === loadToken) {
         repos = [];
       }
+    } finally {
+      if (token === loadToken) {
+        loaded = true;
+      }
     }
   }
 
@@ -69,7 +77,7 @@
 <style>
   .grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
     gap: 1.25rem;
     margin: 3rem 0 0;
     padding: 0;
@@ -84,14 +92,31 @@
     padding: 1.375rem;
     border: 1px solid var(--color-border-mid);
     border-radius: 0.75rem;
-    background: var(--color-surface-canvas);
+    background: var(--marketing-card-surface);
     color: var(--color-text-primary);
     font-weight: 400;
+    transition: border-color 0.15s ease;
   }
 
   .card:hover {
     border-color: var(--color-border-strong);
     color: var(--color-text-primary);
+  }
+
+  .card:hover h3 {
+    color: var(--color-text-brand);
+  }
+
+  .arrow {
+    flex-shrink: 0;
+    margin-left: auto;
+    align-self: flex-start;
+    color: var(--color-text-quaternary);
+    transition: transform 0.15s ease;
+  }
+
+  .card:hover .arrow {
+    transform: translateX(0.25rem);
   }
 
   .identity {
@@ -118,6 +143,7 @@
 
   h3 {
     overflow-wrap: anywhere;
+    transition: color 0.15s ease;
   }
 
   .rid,
@@ -154,15 +180,6 @@
     color: var(--color-text-secondary);
   }
 
-  .next-command {
-    font: var(--txt-command);
-    color: var(--color-text-quaternary);
-  }
-
-  .prompt {
-    color: var(--color-text-brand);
-  }
-
   @media (max-width: 56rem) {
     .grid {
       grid-template-columns: 1fr;
@@ -176,32 +193,37 @@
   }
 </style>
 
-<ul class="grid">
-  {#each repos as repo (repo.rid)}
-    <li>
-      <a class="card" href={repo.path} use:link>
-        <div class="identity">
-          <img class="avatar" src={repo.avatar} alt="" width="40" height="40" />
-          <div class="names">
-            <h3 class="txt-title-m">{repo.name}</h3>
-            <span class="rid">{shortenRid(repo.rid)}</span>
+{#if loaded}
+  <ul class="grid" style:--columns={Math.min(repos.length + 1, 3)}>
+    {#each repos as repo (repo.rid)}
+      <li>
+        <a class="card" href={repo.path} use:link>
+          <div class="identity">
+            <img
+              class="avatar"
+              src={repo.avatar}
+              alt=""
+              width="40"
+              height="40" />
+            <div class="names">
+              <h3 class="txt-title-m">{repo.name}</h3>
+              <span class="rid">{shortenRid(repo.rid)}</span>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
           </div>
-        </div>
-        {#if repo.description}
-          <p class="description txt-small">{repo.description}</p>
-        {/if}
-        <span class="meta">
-          {formatCount(repo.mergedPatches)}
-          {repo.mergedPatches === 1 ? "patch" : "patches"} merged
-        </span>
-      </a>
+          {#if repo.description}
+            <p class="description txt-small">{repo.description}</p>
+          {/if}
+          <span class="meta">
+            {formatCount(repo.mergedPatches)}
+            {repo.mergedPatches === 1 ? "patch" : "patches"} merged
+          </span>
+        </a>
+      </li>
+    {/each}
+    <li class="next">
+      <span class="next-title txt-title-m">Your project next</span>
+      <CopyCommand command="weforge new my-project" prompt />
     </li>
-  {/each}
-  <li class="next">
-    <span class="next-title txt-title-m">Your project next</span>
-    <code class="next-command">
-      <span class="prompt">$</span>
-      weforge new my-project
-    </code>
-  </li>
-</ul>
+  </ul>
+{/if}

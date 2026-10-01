@@ -1,11 +1,20 @@
 <script lang="ts">
-  import { routeToPath } from "@app/weforge/upstream";
+  import { currentSeed, routeToPath } from "@app/weforge/upstream";
   import { link } from "@app/marketing/link";
 
   import Mark from "@app/components/Mark.svelte";
   import Wordmark from "@app/components/Wordmark.svelte";
 
-  import { aboutRoute, gazetteUrl, termsRoute } from "./destinations";
+  import {
+    aboutRoute,
+    exploreRoute,
+    gazetteUrl,
+    termsRoute,
+  } from "./destinations";
+
+  let explorePath: string;
+
+  $: explorePath = routeToPath(exploreRoute($currentSeed));
 </script>
 
 <style>
@@ -33,7 +42,7 @@
   }
 
   .footer .footer-links a {
-    color: var(--color-text-quaternary);
+    color: var(--color-text-secondary);
     font-weight: 500;
   }
 
@@ -59,6 +68,7 @@
   <span class="brand"><Mark size={20} /><Wordmark /></span>
   <nav class="footer-links txt-small" aria-label="Footer">
     <a href={routeToPath(aboutRoute)} use:link>About</a>
+    <a href={explorePath} use:link>Explore</a>
     <a href={routeToPath(termsRoute)} use:link>Terms</a>
     <a class="agents" href="/agents.md">agents.md</a>
     <a href={gazetteUrl}>Gazette</a>

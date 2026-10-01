@@ -16,6 +16,11 @@
      footer, so they align regardless of which page is shown. */
   --marketing-inline-gap: 3rem;
 
+  /* Raised surfaces for cards and the command wells inside them. Dark mode
+     lifts both a step so they separate from the page. */
+  --marketing-card-surface: var(--color-surface-canvas);
+  --marketing-well-surface: var(--color-surface-subtle);
+
   line-height: 1.5;
   color: var(--color-text-primary);
 }
@@ -136,6 +141,11 @@
   font: var(--txt-eyebrow);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+:root[data-theme="dark"] .marketing {
+  --marketing-card-surface: var(--color-neutrals-opaque-dark-100);
+  --marketing-well-surface: var(--color-neutrals-opaque-dark-150);
 }
 
 @media (max-width: 44rem) {

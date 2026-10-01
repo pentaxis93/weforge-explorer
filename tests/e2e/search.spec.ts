@@ -21,6 +21,7 @@ test("selecting a search result with Enter navigates to the repo", async ({
 }) => {
   await enableSearch(page);
   await page.goto("/explore");
+  await page.getByRole("button", { name: "Search repositories" }).click();
 
   const input = page.getByRole("textbox", { name: "Search repositories" });
   await expect(input).toBeVisible();
@@ -41,6 +42,7 @@ test("selecting a search result with Enter navigates to the repo", async ({
 test("clicking a search result navigates to the repo", async ({ page }) => {
   await enableSearch(page);
   await page.goto("/explore");
+  await page.getByRole("button", { name: "Search repositories" }).click();
 
   const input = page.getByRole("textbox", { name: "Search repositories" });
   await expect(input).toBeVisible();

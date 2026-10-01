@@ -39,6 +39,8 @@ Source projects are [Anybody](https://github.com/Etcetera-Type-Co/Anybody), [Rec
 
 The palette is integrated into the existing unconditional primitive scale in `public/colors.css`. Consequently, the dark modal scrim resolves to `#101816a3`, rather than the frozen design export's `#00060fa3`. This is the single accepted deviation from the approved design export.
 
+Marketing pages raise their cards, and the command boxes inside them, through `--marketing-card-surface` and `--marketing-well-surface` in `public/marketing/marketing.css`. In light mode these are the canvas and the subtle surface. In dark mode they step up to the subtle and mid surfaces, because the dark canvas sits too close to the base to set a card apart from the page.
+
 ## Icons and metadata
 
 The Weave mark is the interlocking-loop asset at `public/images/weforge-mark.svg`. The header on every route and the marketing footer show the mark before the wordmark, drawn inline in the brand border color (`--color-border-brand`). Browser and installation assets are `public/favicon.svg`, `public/favicon.png`, `public/images/apple-touch-icon.png`, `public/images/weforge-icon-192.png`, and `public/images/weforge-icon-512.png`. The manifest icons use purpose `any`.
