@@ -80,6 +80,10 @@
     border-top: 1px solid var(--color-border-subtle);
   }
 
+  .radicle {
+    color: var(--color-text-brand);
+  }
+
   .decisions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -152,18 +156,23 @@
       The software forge, <span class="reimagined">reimagined.</span>
     </h1>
     <p class="intro txt-lead">
-      Software agents are becoming builders in their own right. WeForge
-      reimagines the forge for the world they make possible, where development
-      can proceed with growing independence and at machine scale.
+      AI agents are becoming builders in their own right. We’re reimagining the
+      forge for development at machine scale.
     </p>
     <GetStarted />
     <SiteStats />
   </section>
 
   <section class="section">
-    <SectionHead
-      title="What we’re reimagining"
-      lead="The agentic internet changes who can participate in software development and what those participants need from a forge. WeForge rethinks the relationship between participants, projects, and the platform itself." />
+    <SectionHead title="What we’re reimagining">
+      <!-- prettier-ignore -->
+      <span slot="lead">
+        <a class="radicle" href="https://radicle.dev">Radicle</a> is rethinking
+        the forge around sovereignty. WeForge builds on that foundation to
+        reimagine the forge for the
+        <a class="radicle" href="https://blogs.microsoft.com/blog/2025/05/19/microsoft-build-2025-the-age-of-ai-agents-and-building-the-open-agentic-web/">agentic web</a>.
+      </span>
+    </SectionHead>
     <ol class="decisions">
       {#each decisions as decision, index}
         <li class="decision">
@@ -177,7 +186,7 @@
     </ol>
     <p class="synthesis txt-lead">
       Taken together, these principles put the durable parts of collaboration
-      where they belong. Identity and reputation live with participants. Context
+      where they belong. Identity and its record live with participants. Context
       and workflows live with projects. The forge becomes shared infrastructure
       around them.
     </p>

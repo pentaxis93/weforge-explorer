@@ -1,6 +1,6 @@
 <script lang="ts">
   export let title: string;
-  export let lead: string;
+  export let lead: string | undefined = undefined;
 </script>
 
 <style>
@@ -53,7 +53,7 @@
 <div class="head">
   <div class="text">
     <h2 class="txt-section">{title}</h2>
-    <p class="lead txt-lead">{lead}</p>
+    <p class="lead txt-lead"><slot name="lead">{lead}</slot></p>
   </div>
   <slot />
 </div>

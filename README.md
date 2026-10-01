@@ -78,4 +78,3 @@ GPL-3.0, as upstream. See [LICENSE](LICENSE).
 The Rust crates under `crates/` are MIT OR Apache-2.0 as upstream; see `crates/radicle-httpd/LICENSE-MIT` and `crates/radicle-httpd/LICENSE-APACHE`.
 Modified by WeForge starting 2026-09-10.
 Upstream copyright notices are kept.
-Bundled fonts and assets remain as shipped by upstream.
