@@ -150,6 +150,17 @@
     align-items: center;
     gap: 0.75rem;
     height: 100%;
+    min-width: 0;
+    max-width: calc(50% - 10rem);
+    overflow: hidden;
+  }
+  .left-section :global(.breadcrumbs) {
+    flex-wrap: nowrap;
+  }
+  @media (max-width: 56rem) {
+    .left-section {
+      max-width: none;
+    }
   }
   .left-divider {
     width: 1px;
@@ -224,17 +235,15 @@
           <span class="header-logo"><Mark /><Wordmark /></span>
         </Link>
       {/if}
-      {#if isMarketingRoute}
-        <nav class="marketing-nav" aria-label="Site">
-          <Link route={aboutRoute}>About</Link>
-          <Link route={explore}>Explore</Link>
-          <a href={gazetteUrl}>Gazette</a>
-        </nav>
-      {/if}
       {#if $$slots.breadcrumbs && !hideLogo}
         <div class="left-divider"></div>
       {/if}
       <slot name="breadcrumbs" />
+      <nav class="marketing-nav" aria-label="Site">
+        <Link route={aboutRoute}>About</Link>
+        <Link route={explore}>Explore</Link>
+        <a href={gazetteUrl}>Gazette</a>
+      </nav>
     </div>
 
     <div class="right-section">
@@ -268,9 +277,7 @@
           <Help />
         </div>
       </Popover>
-      {#if isMarketingRoute}
-        <MobileNav />
-      {/if}
+      <MobileNav />
     </div>
   </div>
 </div>

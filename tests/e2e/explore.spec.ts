@@ -13,7 +13,8 @@ test("explore repos page lists all repos and hides sort without a search backend
 
   // Breadcrumb and subtitle. Without a search backend the listing is forced
   // to "All repos" (rid order).
-  await expect(page.getByRole("link", { name: "Explore" })).toBeVisible();
+  const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
+  await expect(breadcrumb.getByRole("link", { name: "Explore" })).toBeVisible();
   await expect(page.getByText("All repos")).toBeVisible();
 
   // The repo grid renders the seeded repos.
@@ -25,7 +26,7 @@ test("explore repos page lists all repos and hides sort without a search backend
   await expect(page.getByRole("button", { name: "Sort" })).toHaveCount(0);
 
   // The breadcrumb navigates back to the explore landing page.
-  await page.getByRole("link", { name: "Explore" }).click();
+  await breadcrumb.getByRole("link", { name: "Explore" }).click();
   await expect(page).toHaveURL("/explore");
 });
 

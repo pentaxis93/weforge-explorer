@@ -8,16 +8,15 @@
   import Link from "@app/components/Link.svelte";
   import MobileFooter from "@app/App/MobileFooter.svelte";
   import RepoHeader from "./Header.svelte";
-  import SeedPicker from "@app/views/explore/SeedPicker.svelte";
-  import Separator from "./Separator.svelte";
-  import NodeAvatar from "@app/components/NodeAvatar.svelte";
 
   export let activeTab: ActiveTab | undefined = undefined;
   export let baseUrl: BaseUrl;
   export let repo: Repo;
   export let repoId: string;
   export let stylePaddingBottom: string = "2.5rem";
+  // svelte-ignore export_let_unused
   export let nodeId: string;
+  // svelte-ignore export_let_unused
   export let nodeAvatarUrl: string | undefined;
 </script>
 
@@ -80,21 +79,6 @@
     <Header>
       <svelte:fragment slot="breadcrumbs">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <span class="breadcrumb">
-            <SeedPicker
-              {baseUrl}
-              mode="node"
-              variant="breadcrumb"
-              ariaLabel="Current node selector"
-              title="Switch the node serving this page">
-              <svelte:fragment slot="icon">
-                <NodeAvatar {nodeId} avatarUrl={nodeAvatarUrl} />
-              </svelte:fragment>
-            </SeedPicker>
-          </span>
-
-          <Separator />
-
           <span class="breadcrumb" title={repo.rid}>
             <Link
               route={{

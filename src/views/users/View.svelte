@@ -11,9 +11,6 @@
   import Layout from "@app/components/Layout.svelte";
   import Link from "@app/components/Link.svelte";
   import Popover from "@app/components/Popover.svelte";
-  import NodeAvatar from "@app/components/NodeAvatar.svelte";
-  import SeedPicker from "@app/views/explore/SeedPicker.svelte";
-  import Separator from "@app/views/repos/Separator.svelte";
   import UserAddress from "@app/views/users/UserAddress.svelte";
   import UserAvatar from "@app/components/UserAvatar.svelte";
   import UserReposView from "./UserReposView.svelte";
@@ -21,7 +18,9 @@
   export let baseUrl: BaseUrl;
   export let node: NodeIdentity;
   export let did: { prefix: string; pubkey: string };
+  // svelte-ignore export_let_unused
   export let nodeId: string;
+  // svelte-ignore export_let_unused
   export let nodeAvatarUrl: string | undefined;
   export let stats: NodeStats;
 </script>
@@ -85,21 +84,6 @@
 <Layout>
   <svelte:fragment slot="breadcrumbs">
     <div class="breadcrumbs">
-      <span class="breadcrumb">
-        <SeedPicker
-          {baseUrl}
-          mode="node"
-          variant="breadcrumb"
-          ariaLabel="Current node selector"
-          title="Switch the node serving this page">
-          <svelte:fragment slot="icon">
-            <NodeAvatar {nodeId} avatarUrl={nodeAvatarUrl} />
-          </svelte:fragment>
-        </SeedPicker>
-      </span>
-
-      <Separator />
-
       <span class="breadcrumb">
         <Link
           ariaLabel="Home"
