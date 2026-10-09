@@ -241,8 +241,8 @@
             Start a project
           </p>
           <p class="option txt-small">New repository</p>
-          <CopyCommand command="weforge new my-project" prompt />
-          <p class="option txt-small">Existing repository</p>
+          <CopyCommand command="weforge init my-project" prompt />
+          <p class="option txt-small">Existing repository with a commit</p>
           <CopyCommand command="weforge init" prompt />
         </li>
       </ol>

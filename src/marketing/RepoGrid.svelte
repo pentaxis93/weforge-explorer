@@ -223,7 +223,7 @@
     {/each}
     <li class="next">
       <span class="next-title txt-title-m">Your project next</span>
-      <CopyCommand command="weforge new my-project" prompt />
+      <CopyCommand command="weforge init my-project" prompt />
     </li>
   </ul>
 {/if}
