@@ -67,8 +67,7 @@ test("runtime public explorer config preserves share links and local routing", a
     route.fulfill({
       json: {
         nodes: {
-          fallbackPublicExplorer:
-            "https://seed.weforge.build/nodes/$host/$rid$path",
+          fallbackPublicExplorer: "https://weforge.build/nodes/$host/$rid$path",
         },
         preferredSeeds: [{ hostname: "localhost", port: 8081, scheme: "http" }],
       },
@@ -84,7 +83,7 @@ test("runtime public explorer config preserves share links and local routing", a
       .first()
       .click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      `https://seed.weforge.build${sourceBrowsingUrl}`,
+      `https://weforge.build${sourceBrowsingUrl}`,
     );
 
     await page.goto(`${cobUrl}/issues`);
@@ -96,7 +95,7 @@ test("runtime public explorer config preserves share links and local routing", a
     ).toHaveCount(1);
     await page.getByRole("button", { name: "Copy link", exact: true }).click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      `https://seed.weforge.build${detailPath}`,
+      `https://weforge.build${detailPath}`,
     );
 
     await page.goto(detailPath);

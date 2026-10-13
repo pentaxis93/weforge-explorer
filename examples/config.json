@@ -1,7 +1,7 @@
 {
   "nodes": {
     "homepage": "node",
-    "fallbackPublicExplorer": "https://seed.weforge.build/nodes/$host/$rid$path"
+    "fallbackPublicExplorer": "https://weforge.build/nodes/$host/$rid$path"
   },
   "supportWebsite": "mailto:contact@weforge.build",
   "preferredSeeds": [
