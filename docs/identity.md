@@ -49,4 +49,4 @@ The exact HTML and manifest description is: “Browse Radicle repositories, issu
 
 ## Reference screenshots
 
-The screenshots in `docs/identity/` were captured from a Node 24 production build served by `npm run serve -- --strictPort --port 3001`. A one-off Playwright script used the repository's e2e fixture httpd on localhost:8081 and waited for network and font loading. It captured the node route and the source-browsing fixture's `src/true.c` source route in explicit light and dark themes at 1440x900 and 375x812 CSS pixels. The capture script was not committed.
+The screenshots in `docs/identity/` were captured on 2026-10-13 through the e2e harness: a production build with `nodes.homepage` set to `landing`, as on the live site after go-live, served by `npm run serve -- --strictPort --port 3001` against the e2e fixture httpd on localhost:8081. A one-off Playwright spec waited for network and font loading, then captured the node route and the source-browsing fixture's `src/true.c` source route in light and dark color schemes at 1440x900 and 375x812 CSS pixels. The spec was not committed.
