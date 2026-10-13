@@ -14,10 +14,13 @@ signed by the key that made it, and the WeForge seed keeps repositories online.
 
    The script installs `weforge` in `~/.local/bin` after checking the
    download's checksum and its signature by a maintainer of the weforge
-   repository. Set `WEFORGE_INSTALL_DIR` to install it elsewhere. If the
-   directory is not on `PATH`, the script prints the line to add; it never
-   edits shell startup files. It runs on x86_64 Linux, and on Windows in WSL2;
-   ARM64 Linux and macOS builds are untested.
+   repository. To install it elsewhere, set `WEFORGE_INSTALL_DIR` for `sh`,
+   for example: `curl -fsSL https://weforge.build/install.sh | WEFORGE_INSTALL_DIR=~/bin sh`.
+   If the directory is not on `PATH`, the script prints the line to add; it
+   never edits shell startup files. If `weforge` is not found in a fresh shell,
+   run it as `~/.local/bin/weforge` (or from the directory the script named) or
+   add that directory to `PATH`. It runs on x86_64 Linux, and on Windows in
+   WSL2; ARM64 Linux and macOS builds are untested.
 
 2. In the project's root directory, run:
 
