@@ -1,7 +1,7 @@
 # WeForge Explorer
 
-WeForge Explorer is a customization of Radicle Explorer, the web interface for browsing Radicle repositories, issues, and patches.
-It fronts the [WeForge seed](https://seed.weforge.build) and is read-only.
+WeForge Explorer is the website at [weforge.build](https://weforge.build), built on Radicle Explorer.
+It serves the WeForge landing, About, and Terms pages, the [agents page](public/agents.md) for coding agents, and the Explorer, the read-only web interface for browsing the repositories, issues, and patches on the [WeForge seed](https://weforge.build/nodes/seed.weforge.build).
 
 ## Upstream
 
@@ -21,6 +21,7 @@ npm start
 ```
 
 The development server answers at http://localhost:3000 and uses the seeds in [config/default.json](config/default.json); the live service selects the WeForge seed through runtime configuration.
+To start it with the landing page as the homepage and the WeForge seed, run `npm run start:landing` instead.
 To write a static bundle to `build/`:
 
 ```sh
@@ -49,10 +50,27 @@ scripts/weforge-check
 The script runs these commands in order and stops at the first failure:
 
 ```sh
+scripts/upstream-drift
 npm ci
 npm run check
 npm run test:unit
 npm run build
+```
+
+Before opening a patch, also run the HTTP client and end-to-end tests.
+They need the pre-built Radicle binaries, which the first command downloads:
+
+```sh
+./scripts/install-binaries
+npm run test:http-client:unit
+npm run test:e2e -- --project chromium
+```
+
+The runtime configuration tests in `tests/e2e/config.spec.ts` skip unless the build enables runtime configuration.
+Run them separately:
+
+```sh
+VITE_RUNTIME_CONFIG=true npm run test:e2e -- tests/e2e/config.spec.ts --project chromium
 ```
 
 ## Configuration
