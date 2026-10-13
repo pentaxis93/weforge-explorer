@@ -83,3 +83,22 @@ test("marketing routes are not found without landing mode", async ({
   await page.goto("/about", { waitUntil: "networkidle" });
   await expect(page.getByText("Page not found")).toBeVisible();
 });
+
+test("landing page gives the install command", async ({ page }) => {
+  await enableLandingMode(page);
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  await page.getByRole("tab", { name: "Do it yourself" }).click();
+  const panel = page.getByRole("tabpanel", { name: "Do it yourself" });
+  await expect(
+    panel.getByText("curl -fsSL https://weforge.build/install.sh | sh"),
+  ).toBeVisible();
+  await expect(
+    panel.getByText(
+      "Runs on x86_64 Linux, and on Windows in WSL2. ARM64 Linux and macOS builds are untested.",
+    ),
+  ).toBeVisible();
+  await expect(
+    panel.getByRole("link", { name: "View install script →" }),
+  ).toHaveAttribute("href", "/install.sh");
+});

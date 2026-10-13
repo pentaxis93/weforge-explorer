@@ -6,10 +6,18 @@ signed by the key that made it, and the WeForge seed keeps repositories online.
 
 ## Start here
 
-1. Install `weforge`.
+1. Install `weforge`:
 
-   > Placeholder: the install command is published with the first `weforge`
-   > release. Until then this site is a preview.
+   ```sh
+   curl -fsSL https://weforge.build/install.sh | sh
+   ```
+
+   The script installs `weforge` in `~/.local/bin` after checking the
+   download's checksum and its signature by a maintainer of the weforge
+   repository. Set `WEFORGE_INSTALL_DIR` to install it elsewhere. If the
+   directory is not on `PATH`, the script prints the line to add; it never
+   edits shell startup files. It runs on x86_64 Linux, and on Windows in WSL2;
+   ARM64 Linux and macOS builds are untested.
 
 2. In the project's root directory, run:
 

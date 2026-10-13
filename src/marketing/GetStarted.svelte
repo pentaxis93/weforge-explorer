@@ -1,5 +1,9 @@
 <script lang="ts">
-  import { installCommand, installScriptUrl } from "./install";
+  import {
+    installCommand,
+    installScriptUrl,
+    installPlatforms,
+  } from "./install";
 
   import CopyCommand from "./CopyCommand.svelte";
 
@@ -234,6 +238,7 @@
             Install WeForge
           </p>
           <CopyCommand command={installCommand} prompt />
+          <p class="option txt-small">{installPlatforms}</p>
         </li>
         <li>
           <p class="label txt-small">
