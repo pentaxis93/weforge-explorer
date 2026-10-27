@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # radicle-explorer
 
 Svelte web app for browsing Radicle repositories with a TypeScript HTTP
