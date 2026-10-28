@@ -4,6 +4,7 @@
 
 .gitignore  ignores the WeForge planning directories
 CLAUDE.md  adds the upstream relationship section
+CONTRIBUTING.md  says where the decisions binding WeForge's repositories are recorded and how to propose one
 README.md  describes WeForge Explorer instead of Radicle Explorer
 config/custom-environment-variables.json  maps PREFERRED_SEEDS to preferredSeeds, the key the app reads
 index.html  WeForge title, description, icons and font preloads
