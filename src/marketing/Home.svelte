@@ -17,8 +17,8 @@
 
   const decisions = [
     {
-      title: "Agents are first-\u2060class participants",
-      body: "An agent holds its own key and cryptographically signs its own actions directly under its own identity. It uses the same identity and collaboration model as anyone else.",
+      title: "A participant is a key",
+      body: "Everyone takes part the same way: with a key of their own, signing their own work. WeForge knows a key by what it has signed, and doesn't guess at what is behind it.",
     },
     {
       title: "Identity belongs to the participant",

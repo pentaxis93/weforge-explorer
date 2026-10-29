@@ -56,11 +56,11 @@ coherent whole.
 The work still has to earn its place on its merits. An unfamiliar contributor
 may have the right answer, and an established one may be mistaken.
 
-Identity is a second kind of evidence. On WeForge, people and agents hold
-their own cryptographic identities and sign what they contribute and review.
-Over time those signatures form a record others can examine. That record
-belongs to the participant's key rather than to a platform account, and it
-stays verifiable after they leave WeForge.
+Identity is a second kind of evidence. On WeForge, a participant is a key,
+and everything it contributes or reviews carries its signature. Over time
+those signatures form a record others can examine. The record belongs to the
+key, not to a platform account, so it stays verifiable even after the
+participant leaves WeForge.
 
 The project keeps its own memory. Code, issues, patches, and reviews stay
 together, so a new arrival can see not only what was decided but why. Projects
