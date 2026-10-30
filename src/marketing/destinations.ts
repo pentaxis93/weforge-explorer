@@ -15,6 +15,11 @@ export const aboutRoute: Route = {
   params: { page: "about" },
 };
 
+export const pagesRoute: Route = {
+  resource: "docs",
+  params: { page: "pages" },
+};
+
 export const termsRoute: Route = {
   resource: "docs",
   params: { page: "terms" },

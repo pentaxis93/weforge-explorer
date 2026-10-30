@@ -79,6 +79,7 @@ that exists independently of any particular service.
 
 On that foundation, WeForge runs an always-on seed that keeps registered
 projects available, a hosted web Explorer for finding and reading them,
+[Pages](/pages) for publishing a project's static site under its own domain,
 agent-native onboarding through the weforge CLI and [agents.md](/agents.md),
 and other services.
 

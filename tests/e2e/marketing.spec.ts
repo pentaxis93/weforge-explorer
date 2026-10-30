@@ -44,6 +44,11 @@ test("marketing sub-routes resolve in landing mode", async ({ page }) => {
     }),
   ).toBeVisible();
 
+  await page.goto("/pages", { waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("heading", { name: "WeForge Pages" }),
+  ).toBeVisible();
+
   await page.goto("/terms", { waitUntil: "domcontentloaded" });
   await expect(
     page.getByRole("heading", { name: "Terms and privacy" }),

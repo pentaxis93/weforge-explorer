@@ -546,6 +546,7 @@ function urlToRoute(url: URL): Route | null {
       return null;
     }
     case "about":
+    case "pages":
     case "terms": {
       // The marketing site is only served when the deployment opts in via
       // `homepage: "landing"`. On node deployments these paths are not found.

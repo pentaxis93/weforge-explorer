@@ -5,9 +5,9 @@ export interface LandingRoute {
   params: undefined;
 }
 
-export type DocsPage = "about" | "terms";
+export type DocsPage = "about" | "pages" | "terms";
 
-const docsPages: DocsPage[] = ["about", "terms"];
+const docsPages: DocsPage[] = ["about", "pages", "terms"];
 
 export function isDocsPage(page: string): page is DocsPage {
   return (docsPages as string[]).includes(page);

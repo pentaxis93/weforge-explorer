@@ -15,6 +15,7 @@
     exploreRoute,
     gazetteUrl,
     landingRoute,
+    pagesRoute,
   } from "./destinations";
 
   $: explore = exploreRoute($currentSeed);
@@ -148,6 +149,11 @@
     color: #0b0d12;
   }
 
+  .mobile-nav-main .mobile-nav-card.pages {
+    background: var(--color-accent-cyan-500);
+    color: #0b0d12;
+  }
+
   .mobile-nav-main .mobile-nav-card.about {
     background: var(--color-accent-purple-500);
     color: #ffffff;
@@ -249,6 +255,20 @@
                 <span class="mobile-nav-title">Explore</span>
                 <span class="mobile-nav-description">
                   Browse the projects living on WeForge.
+                </span>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a
+              href={routeToPath(pagesRoute)}
+              class="mobile-nav-card pages"
+              on:click={e => onNav(e, pagesRoute)}>
+              <div class="mobile-nav-text">
+                <span class="mobile-nav-title">Pages</span>
+                <span class="mobile-nav-description">
+                  Publish a static site from a repository under your domain.
                 </span>
               </div>
             </a>

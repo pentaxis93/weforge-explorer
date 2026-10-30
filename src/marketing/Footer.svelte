@@ -9,6 +9,7 @@
     aboutRoute,
     exploreRoute,
     gazetteUrl,
+    pagesRoute,
     termsRoute,
   } from "./destinations";
 
@@ -69,6 +70,7 @@
   <nav class="footer-links txt-small" aria-label="Footer">
     <a href={routeToPath(aboutRoute)} use:link>About</a>
     <a href={explorePath} use:link>Explore</a>
+    <a href={routeToPath(pagesRoute)} use:link>Pages</a>
     <a href={routeToPath(termsRoute)} use:link>Terms</a>
     <a class="agents" href="/agents.md">agents.md</a>
     <a href={gazetteUrl}>Gazette</a>

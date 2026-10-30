@@ -17,11 +17,13 @@ const docsLoaders = new Map<
   () => Promise<{ default: ComponentType }>
 >([
   ["about", () => import("./docs/about.md")],
+  ["pages", () => import("./docs/pages.md")],
   ["terms", () => import("./docs/terms.md")],
 ]);
 
 const docsTitles = new Map<DocsPage, string>([
   ["about", "About"],
+  ["pages", "Pages"],
   ["terms", "Terms"],
 ]);
 
