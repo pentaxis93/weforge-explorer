@@ -220,6 +220,7 @@
 
 /* Shared markdown/prose styles */
 .marketing .markdown-content {
+  width: 100%;
   max-width: calc(42rem + 2 * var(--marketing-inline-gap));
   margin: 0 auto;
   position: relative;
@@ -427,6 +428,15 @@
   border-collapse: collapse;
   margin-bottom: 1rem;
   width: 100%;
+}
+
+/* A wide table scrolls inside its own box on a narrow screen, as code blocks
+   do, rather than widening the page. */
+@media (max-width: 44rem) {
+  .marketing .markdown-content table {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
 .marketing .markdown-content th,
