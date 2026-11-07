@@ -1,6 +1,6 @@
 # The homepage rewrite: weforge.build says what WeForge is now
 
-Date: 2026-11-07. Status: draft for the operator's review. Home:
+Date: 2026-11-07. Status: approved by the operator, 7 November 2026. Home:
 `weforge-explorer`. Slug: `homepage-rewrite`.
 
 ## Intent
