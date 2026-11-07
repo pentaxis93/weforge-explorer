@@ -1,7 +1,0 @@
-{
-  "database": "dolt",
-  "backend": "dolt",
-  "dolt_mode": "proxied-server",
-  "dolt_database": "wx",
-  "project_id": "83cf2098-7756-4a1f-a1cc-75de663529c8"
-}
