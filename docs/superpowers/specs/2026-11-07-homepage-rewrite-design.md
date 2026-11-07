@@ -53,7 +53,8 @@ repository, how the site deploys, and what completes the change.
 ## Decisions taken in the brainstorm
 
 1. **Headline and lead.** Product and outcome in the h1, two lines of four
-   words; the lead credits the foundations and makes the promise.
+   words; the lead names the foundations, each with its role, and makes
+   the promise.
 2. **Audience.** "You" throughout. The page never says "human" or "agent"
    outside the Get started cards. Agents are an audience, not a feature,
    and their surface is `agents.md`.
@@ -86,12 +87,14 @@ Text in quotation marks is the copy, exactly.
 
 ### Hero
 
-- h1, two lines on wide screens, the break forced after the comma:
-  "An opinionated software factory," / "from idea to delivery." The second
-  line is in the brand colour. On small screens the line breaks naturally.
-- Lead: "WeForge is built on Gas City and Radicle. We bring the tools and
-  the workflow together so you can take a project from the first idea to
-  verified delivery."
+- h1, one sentence in two lines on wide screens: "An opinionated software
+  factory," / "from idea to delivery." The second line is in the brand
+  colour. The heading's text, read whole, is "An opinionated software
+  factory, from idea to delivery."; the layout below says how the break is
+  made. On small screens the lines break naturally.
+- Lead: "WeForge is built on Gas City, which runs the work, and Radicle,
+  the forge that holds it. We bring the tools and the workflow together so
+  you can take a project from the first idea to verified delivery."
 - Get started: the `GetStarted` component, unchanged in copy and place.
 - The seed's statistics: the `SiteStats` component, unchanged.
 
@@ -103,16 +106,22 @@ Text in quotation marks is the copy, exactly.
   each is there to read."
 - The stages, numbered 01 to 05:
   1. "Decide" — "A brainstorm turns the idea into a design, and the
-     approved design is the decision. Nothing after it waits for a
-     sign-off."
-  2. "Plan" — "The design becomes a plan: tasks small enough to hand to a
-     session, in the order they depend on each other."
-  3. "Build" — "Sessions work the plan, each in its own worktree. Every
-     task is claimed, done and closed in the open."
+     approved design is the decision. It is the only approval the change
+     needs; the rest is work and checks."
+  2. "Plan" — "The design becomes a plan: tasks small enough for one
+     session to finish, in the order they depend on each other."
+  3. "Build" — "Sessions work the plan side by side, each in its own
+     worktree. Every task is claimed, done and closed in the open."
   4. "Verify" — "Every patch gets an independent review and the
      repository's own checks before it can merge."
   5. "Deliver" — "One door merges. Deploys, releases and the published
      record follow as steps of the same work, not as afterthoughts."
+- Link, under the last stage: "Read this site's own record →" to the
+  patches of this repository on the Explorer,
+  `/nodes/seed.weforge.build/rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy/patches`,
+  so the lead's "there to read" is one click away. The repository is
+  registered with the seed and its merged patches are the record of every
+  change to this site.
 
 ### One maintained whole
 
@@ -120,10 +129,9 @@ Text in quotation marks is the copy, exactly.
 - Lead: "Independently made parts, chosen and kept working together, so
   that the effort you spend goes into your project."
 - Three claims:
-  - "Integrated" — "Gas City runs the work and Radicle is the forge; the
-    methodology, the coding harnesses, the checks and the publishing fill
-    the space between. Every part is chosen, pinned and maintained with
-    the rest, so the whole behaves as one."
+  - "Integrated" — "Between Gas City and Radicle sit the methodology, the
+    coding harnesses, the checks and the publishing. Every part is chosen,
+    pinned and maintained with the rest, so the whole behaves as one."
   - "Yours" — "Your keys, your repositories, your machines. The factory
     runs where you run it, and nothing signs on your behalf. Your project
     lives in its own replicated repository; WeForge keeps it available
@@ -178,11 +186,21 @@ border colours, `--marketing-card-surface`) and the existing section rhythm
 below 44rem). Nothing new enters the design system.
 
 **The hero type.** Today's hero token (108px on wide screens) is larger
-than the page needs and larger than the new headline's first line allows
-in the 62.5rem measure. The wide-screen `--txt-hero` comes down to the size
-at which "An opinionated software factory," fits on one line of that
-measure, a little above the section heading's 56px; the builder settles the
-pixel on the rendered line. The small-screen size (50px) stays.
+than the page needs and larger than the new headline's first line allows.
+The wide-screen `--txt-hero` comes down to between 64px and 72px, and the
+h1's measure widens from 62.5rem to 72rem so that "An opinionated software
+factory," fits on one line at that size. The section heading keeps its
+56px, so the hero leads it by a clear step rather than meeting it; the
+builder settles the pixel inside that range on the rendered line. The
+small-screen size (50px) stays.
+
+**The hero markup.** The heading is one text node and one span, with the
+space before the span kept: `An opinionated software factory,
+<span>from idea to delivery.</span>`. Above the small-screen breakpoint
+the span is `display: block` and in the brand colour, which makes the
+second line; below it the span is inline and the lines break naturally.
+No `<br>` is used, so the heading's text is the one sentence on every
+screen and the e2e assertion reads it whole.
 
 **From idea to delivery.** Two columns on wide screens. The left column
 holds the section head (title and lead) and is sticky below the global
@@ -193,13 +211,17 @@ title in `--txt-title-m` beside it, and the body in `--txt-body` in the
 tertiary text colour under the title. A thin vertical rule in the subtle
 border colour joins the numerals from the first stage to the last, so the
 section reads as an order rather than a list of features. Rows are
-separated by the subtle border, as the statistics are. Below 56rem the head
-sits above the stages and the sequence runs full width; the rule stays.
+separated by vertical space, not by borders, so the rule is the only line
+in the sequence and nothing crosses it. The link "Read this site's own
+record →" closes the sequence under the last stage, in the section-link
+style. Below 56rem the head sits above the stages and the sequence runs
+full width; the rule stays.
 
 **One maintained whole.** Three columns on wide screens, without card
 borders. Each claim opens with a short rule (about 2rem long, 2px thick) in
 the brand border colour, then the title in `--txt-title-m` and the body in
-`--txt-body` in the quaternary text colour. One column below 56rem.
+`--txt-body` in the tertiary text colour, the same as the stages' bodies,
+so the two sections read at one weight. One column below 56rem.
 
 **Why WeForge.** A centred closing statement with generous vertical room:
 the title in `--txt-section`; the first sentence in `--txt-title-l` in the
@@ -249,8 +271,11 @@ line, "Why WeForge exists and why it runs on Radicle.", stays.
 
 `public/agents.md` is rewritten whole. Its text follows. The "Start here"
 steps, "Publish a site" and "Trust and identity" are today's text, kept
-word for word, because they are correct; they are reproduced here so that
-the file is specified in full.
+word for word because they are correct, with two exceptions: step 2 names
+the `rid` field of the JSON report, and "Publish a site" writes the ID
+without `rad:` as `<bare-rid>`, since the file now uses `<rid>` for the
+ID with `rad:` throughout. They are reproduced here so that the file is
+specified in full.
 
 ````markdown
 # WeForge for agents
@@ -292,8 +317,8 @@ key on the machine you run on.
    Radicle identity `weforge` creates when this machine has none; a JSON run
    never prompts, so the alias must be given, and when an identity exists the
    option is ignored with a warning. `--json` writes the result as one line of
-   JSON: `status` is `ready` when the project is on WeForge, and otherwise
-   `status` and `error` say why it is not.
+   JSON: `status` is `ready` when the project is on WeForge and `rid` is its
+   repository ID; otherwise `status` and `error` say why it is not.
 
    Radicle needs a commit. In a directory that is not yet a Git repository, or
    a repository with no commit, the run makes it a Git repository where needed
@@ -324,12 +349,15 @@ key on the machine you run on.
 ## What WeForge does for a registered repository
 
 When `weforge init` registers a repository, these apply to it. All of them
-are free. `<rid>` is the repository ID, `rad:` included, in its exact case.
+are free. `<rid>` is the repository ID as `rad` prints it, `rad:` included,
+in its exact case, for example `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy`.
+`<bare-rid>` is the same ID without `rad:`, for example
+`zfDzx7HXQQjT1x9ue1iMyHsjydQy`; Git over HTTPS and Pages take that form.
 
 - **The seed.** `seed.weforge.build` replicates the repository and keeps
   it, its issues and its patches online while you are offline. Push and
   pull with `rad sync`. Anyone can clone it with `rad clone <rid>` or from
-  `https://seed.weforge.build/<rid without rad:>.git`.
+  `https://seed.weforge.build/<bare-rid>.git`.
 - **The registry.** The seed's discovery document,
   `https://seed.weforge.build/registry`, lists WeForge's services and their
   addresses. `https://seed.weforge.build/registry/v1/repositories/<rid>`
@@ -357,8 +385,8 @@ comment is signed by the key that made it.
 
 WeForge Pages serves a repository's canonical `pages` branch as a static site
 under a domain the project controls, authorized by a DNS record, and redeploys
-within about five minutes of each push. `<rid>` is the repository ID without
-`rad:`, in its exact case; `<domain>` is the site's domain.
+within about five minutes of each push. `<bare-rid>` is the repository ID
+without `rad:`, as above; `<domain>` is the site's domain.
 
 1. In the repository, make `pages` canonical and push it; with several
    delegates, push after they accept the update with `rad id accept`. Include
@@ -368,20 +396,20 @@ within about five minutes of each push. `<rid>` is the repository ID without
    rules='{"refs/heads/pages": {"allow": "delegates", "threshold": 1}}'
    rad id update --title "Configure pages canonical branch" --payload xyz.radicle.crefs rules "$rules"
    git push rad pages
-   git ls-remote https://seed.weforge.build/<rid>.git refs/heads/pages
+   git ls-remote https://seed.weforge.build/<bare-rid>.git refs/heads/pages
    ```
 
    The last command must list `refs/heads/pages`.
 
 2. DNS: TXT `_git-pages-repository.<domain>` with the value
-   `https://seed.weforge.build/<rid>.git`; for an apex, A `65.109.66.251` and
+   `https://seed.weforge.build/<bare-rid>.git`; for an apex, A `65.109.66.251` and
    AAAA `2a01:4f9:5a:434a::10`; for a subdomain, CNAME `pages.weforge.build`.
 
 3. Once the records resolve, the first request goes over plain HTTP and
    answers 200:
 
    ```sh
-   curl --fail-with-body -X PUT -H 'Content-Type: application/x-www-form-urlencoded' --data 'https://seed.weforge.build/<rid>.git' http://<domain>/
+   curl --fail-with-body -X PUT -H 'Content-Type: application/x-www-form-urlencoded' --data 'https://seed.weforge.build/<bare-rid>.git' http://<domain>/
    ```
 
 Later pushes to the canonical `pages` branch deploy on their own; the same
@@ -424,8 +452,13 @@ The change has two parts, in order.
   font preloads"; "WeForge name, description and icons") stay true.
 - `tests/e2e/marketing.spec.ts`: the landing test asserts the new
   headline, "An opinionated software factory, from idea to delivery.", in
-  place of "The software forge, reimagined." The About heading it asserts
-  does not change. The test is a listed seam.
+  place of "The software forge, reimagined." Since the suite runs once for
+  the change, it also asserts the rest of what Completion names: the
+  description tag on `/` and `/about`, the section titles "From idea to
+  delivery", "One maintained whole" and "Why WeForge", and that
+  `/agents.md` answers 200 with a body beginning "# WeForge for agents".
+  The About heading it asserts does not change. The test is a listed seam
+  whose reason line, "tests the WeForge marketing pages", stays true.
 - `AGENTS.md`: a `Checks:` line, which the repository lacks and the pack's
   publish preflight reads: `Checks: scripts/weforge-check`. That script runs
   `scripts/upstream-drift`, `npm ci`, `npm run check`, `npm run test:unit`
