@@ -19,6 +19,9 @@
 
 <style>
   .claims {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
     margin: 3.5rem 0 0;
     padding: 0;
     list-style: none;
@@ -28,7 +31,13 @@
     display: flex;
     flex-direction: column;
     gap: 0.625rem;
-    margin: 0 0 2.5rem;
+  }
+
+  .claim::before {
+    content: "";
+    width: 2rem;
+    margin-bottom: 0.875rem;
+    border-top: 2px solid var(--color-border-brand);
   }
 
   .claim h3 {
@@ -38,6 +47,13 @@
   .claim p {
     margin: 0;
     color: var(--color-text-tertiary);
+  }
+
+  @media (max-width: 56rem) {
+    .claims {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+    }
   }
 </style>
 
