@@ -35,7 +35,7 @@ trace:
 
 ## Summary
 
-One part, `weforge-explorer: the site (homepage-rewrite)` (PART_ID), of 4 dispatched tasks in order and one task by hand after the merge.
+One part, `weforge-explorer: the site (homepage-rewrite)` (wx-cpi), of 4 dispatched tasks in order and one task by hand after the merge.
 
 ## Selected Downstream Formulas
 
@@ -43,17 +43,17 @@ One part, `weforge-explorer: the site (homepage-rewrite)` (PART_ID), of 4 dispat
 
 ## Implementation Convoy
 
-The part's convoy holds TASK_1_1, TASK_1_2, TASK_1_3, TASK_1_4, in that order. TASK_1_5, labelled `by-hand`, is outside the convoy: a hand the Mayor starts runs it on the merged commit.
+The part's convoy holds wx-cpi.1, wx-cpi.2, wx-cpi.3, wx-cpi.4, in that order. wx-cpi.5, labelled `by-hand`, is outside the convoy: a hand the Mayor starts runs it on the merged commit.
 
 ## Work Items
 
 | ID | Status | Bead | Work |
 | --- | --- | --- | --- |
-| R1 | covered | TASK_1_1 | The e2e assertions and the runtime-configuration test's headline. |
-| R2 | covered | TASK_1_2 | The homepage's copy, the three components and the hero. |
-| R3 | covered | TASK_1_3 | The description, About, the mobile menu, `agents.md` and `docs/identity.md`. |
-| R4 | covered | TASK_1_4 | The layout of the three sections. |
-| R5 | covered | TASK_1_4 | The full suite on the assembled tree. |
-| R5 | covered | TASK_1_5 | The full suite on the merged commit. |
-| R6 | covered | TASK_1_2 | Only the named files; imports through the adapter. |
-| R6 | covered | TASK_1_3 | Only the named files; the seams' reasons hold. |
+| R1 | covered | wx-cpi.1 | The e2e assertions and the runtime-configuration test's headline. |
+| R2 | covered | wx-cpi.2 | The homepage's copy, the three components and the hero. |
+| R3 | covered | wx-cpi.3 | The description, About, the mobile menu, `agents.md` and `docs/identity.md`. |
+| R4 | covered | wx-cpi.4 | The layout of the three sections. |
+| R5 | covered | wx-cpi.4 | The full suite on the assembled tree. |
+| R5 | covered | wx-cpi.5 | The full suite on the merged commit. |
+| R6 | covered | wx-cpi.2 | Only the named files; imports through the adapter. |
+| R6 | covered | wx-cpi.3 | Only the named files; the seams' reasons hold. |

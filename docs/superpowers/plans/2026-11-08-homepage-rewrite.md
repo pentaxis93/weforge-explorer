@@ -668,7 +668,9 @@ layout", says under "From idea to delivery", "One maintained whole" and
 border colours) and breakpoints (56rem, 44rem); nothing new enters the
 design system, and no word changes. Task 1.2 made the components and their
 markup; this task changes their styles, and their markup only where a
-wrapper is needed for the columns.
+wrapper is needed for the columns. The plan,
+`docs/superpowers/plans/2026-11-08-homepage-rewrite.md`, gives in its Global
+Constraints the checks, the e2e preparation and the screenshots.
 
 - **Path:** two columns above 56rem, the head (`SectionHead`) in the left,
   sticky below the global header (`position: sticky`, `top` from
