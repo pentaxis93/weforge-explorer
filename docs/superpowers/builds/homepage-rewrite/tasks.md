@@ -14,8 +14,8 @@ status: approved
 trace:
   upstream:
     - path: requirements.md
-      hash: sha256:a7072e24fa8c1bf1bf4938e7fd4d06cca64c387c10965d202717f7e215b4f763
-      ids: [R1, R2, R3, R4, R5, R6]
+      hash: sha256:78dfd861a3074155f5c3b94cf1b888d46cbac324397d8290d46a306cb8ddd7f5
+      ids: [R1, R2, R3, R4, R5, R6, R7]
   coverage:
     - id: R1
       status: covered
@@ -28,6 +28,8 @@ trace:
     - id: R5
       status: covered
     - id: R6
+      status: covered
+    - id: R7
       status: covered
 ---
 
@@ -57,3 +59,5 @@ The part's convoy holds wx-cpi.1, wx-cpi.2, wx-cpi.3, wx-cpi.4, in that order. w
 | R5 | covered | wx-cpi.5 | The full suite on the merged commit. |
 | R6 | covered | wx-cpi.2 | Only the named files; imports through the adapter. |
 | R6 | covered | wx-cpi.3 | Only the named files; the seams' reasons hold. |
+| R7 | covered | wx-cpi.3 | The `/pages` page, to the declared contract. |
+| R7 | covered | wx-cpi.1 | The `/pages` assertion. |

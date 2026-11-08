@@ -1,7 +1,8 @@
 # The homepage rewrite: implementation plan
 
 Date: 2026-11-08. Status: planned by the Mayor's session on 2026-11-08,
-awaiting the Mayor's approval. Slug: `homepage-rewrite`. Home:
+revised the same day for the spec's Pages revision (the declared contract
+and the `/pages` page), awaiting the Mayor's approval. Slug: `homepage-rewrite`. Home:
 `weforge-explorer`. Spec:
 `docs/superpowers/specs/2026-11-07-homepage-rewrite-design.md` in this
 repository, approved by the operator on 7 November 2026 and on `main` since
@@ -161,9 +162,10 @@ line's guard is in the task that owns it.
    fits by its size alone (Task 1.2; the spike, (d)).
 6. **What a pin move deploys.** The Explorer pin moves from `7c180d8` to the
    merged commit, which also deploys `30961f24` ("Document WeForge Pages")
-   and `4362604b`, on `main` and not yet served. Together with the spec's
-   `agents.md` they publish the `PUT` contract that weforge-infra's
-   declared-Pages design retired (Left to the Mayor).
+   and `4362604b`, on `main` and not yet served. Task 1.3 rewrites the
+   `/pages` page `30961f24` added, to the declared contract as the revised
+   spec gives it, so the pin publishes no word of the retired `PUT` (Left
+   to the Mayor, resolved).
 7. **The record's link.** "Read this site’s own record →" is a same-origin
    path; it goes through the `link` action so that it navigates in place,
    and it names the seed by its hostname as the spec writes it (Task 1.2).
@@ -263,8 +265,12 @@ file, and the deploy path was read from weforge-infra's documents and
   `.weforge/pages.toml`, and its declared-Pages design says "Pages accepts no
   public write request. The plain-HTTP first `PUT`, the immediate `PUT` and
   the credential refusals of the Pages design are gone." The mobile menu's
-  WeForge card still says "The software forge, reimagined.", which the spec
-  does not change. Both are under Left to the Mayor.
+  WeForge card still said "The software forge, reimagined.". The operator
+  resolved both by the spec's revision of 8 November 2026 (Left to the
+  Mayor). The revised `/pages` assertion was tried as the others were: on
+  `main` it failed alone, and with the spec's `pages.md` in place the
+  marketing spec passed whole; the checks passed over the new page, and a
+  screenshot at 1440px showed it rendered in order.
 
 ## Decisions this plan makes
 
@@ -300,6 +306,9 @@ brief can carry them.
   `/pages` and "agents.md" to `/agents.md`, as the paragraph it replaces
   does; the words are the spec's.
 - **The e2e assertions** are fixed in Task 1.1, in the form the spike tried.
+  The `/pages` page keeps its title, "WeForge Pages", so its assertion
+  reads the level-2 heading only the new page has, "Choose a label", as the
+  revised spec says.
 - **The browsers.** The suite runs on Babbie's Nix-built Chrome under both of
   Playwright's names, since neither Playwright's download nor the Nix
   headless shell renders the page. The environment changes, not the
@@ -374,9 +383,9 @@ and Decisions ("The e2e assertions"), both in this repository. The
 `Checks:` line is already in `AGENTS.md`, under "Delivery".
 
 In `tests/e2e/marketing.spec.ts`, make exactly these changes, so that the
-landing test asserts the new headline and three tests assert the rest of
+landing test asserts the new headline and four tests assert the rest of
 the spec's completion (the description on `/` and `/about`, the three
-section titles, and `/agents.md`):
+section titles, `/agents.md`, and `/pages`'s new text):
 
 ```diff
 @@ -1,5 +1,10 @@
@@ -401,7 +410,7 @@ section titles, and `/agents.md`):
    ).toBeVisible();
    const siteNav = page.getByRole("navigation", { name: "Site" });
    await expect(siteNav.getByRole("link", { name: "Explore" })).toHaveAttribute(
-@@ -33,6 +40,42 @@ test("landing page is served from / in landing mode", async ({ page }) => {
+@@ -33,6 +40,55 @@ test("landing page is served from / in landing mode", async ({ page }) => {
    );
  });
  
@@ -441,6 +450,19 @@ section titles, and `/agents.md`):
 +  expect(await response.text()).toMatch(/^# WeForge for agents\n/);
 +});
 +
++test("pages page states the declared contract", async ({ page }) => {
++  await enableLandingMode(page);
++  await page.goto("/pages", { waitUntil: "networkidle" });
++
++  await expect(
++    page.getByRole("heading", {
++      level: 2,
++      name: "Choose a label",
++      exact: true,
++    }),
++  ).toBeVisible();
++});
++
  test("marketing sub-routes resolve in landing mode", async ({ page }) => {
    test.setTimeout(20_000);
    await enableLandingMode(page);
@@ -469,9 +491,10 @@ Verify: the checks as the Global Constraints say, ending `WeForge checks
 passed.`; then the e2e preparation and the marketing spec alone, detached,
 its log `/var/mnt/scratch/homepage-rewrite/e2e-task-1.1.log`:
 `PLAYWRIGHT_BROWSERS_PATH=/var/mnt/scratch/homepage-rewrite/pw-browsers npm run test:e2e -- tests/e2e/marketing.spec.ts --project chromium`.
-Expected: 8 tests, 3 failed (the landing test on the headline, "landing
+Expected: 9 tests, 4 failed (the landing test on the headline, "landing
 page carries the description and its sections" on the description, "about
-page carries its description"), 5 passed, "agents.md is served whole" among
+page carries its description", "pages page states the declared contract"),
+5 passed, "agents.md is served whole" among
 them. Then the runtime-configuration spec, detached, log
 `/var/mnt/scratch/homepage-rewrite/e2e-task-1.1-config.log`:
 `VITE_RUNTIME_CONFIG=true PLAYWRIGHT_BROWSERS_PATH=/var/mnt/scratch/homepage-rewrite/pw-browsers npm run test:e2e -- tests/e2e/config.spec.ts --project chromium`.
@@ -483,7 +506,7 @@ Commit: subject `Assert the new homepage in the e2e suite`.
 
 - [ ] **Step 1: write the test changes.**
 - [ ] **Step 2: run the checks**; expected: `WeForge checks passed.`
-- [ ] **Step 3: run the marketing spec**; expected: 3 failed, 5 passed, as
+- [ ] **Step 3: run the marketing spec**; expected: 4 failed, 5 passed, as
       above.
 - [ ] **Step 4: run the runtime-configuration spec**; expected: 1 failed,
       4 passed.
@@ -578,10 +601,10 @@ notes.
 Verify: the checks; the screenshots at 1440 and 390 (Global Constraints),
 read, against the criterion and the spec's order of sections; then the
 marketing spec alone, detached, log
-`/var/mnt/scratch/homepage-rewrite/e2e-task-1.2.log`. Expected: 2 failed
+`/var/mnt/scratch/homepage-rewrite/e2e-task-1.2.log`. Expected: 3 failed
 ("landing page carries the description and its sections", on the
-description, and "about page carries its description"), 6 passed, the
-landing test among them.
+description, "about page carries its description" and "pages page states
+the declared contract"), 6 passed, the landing test among them.
 
 Commit: subject `Rewrite the homepage to say what WeForge is`.
 
@@ -589,24 +612,25 @@ Commit: subject `Rewrite the homepage to say what WeForge is`.
 - [ ] **Step 2: rewrite `Home.svelte` and the hero token.**
 - [ ] **Step 3: format the five files and run the checks.**
 - [ ] **Step 4: take and read the two screenshots.**
-- [ ] **Step 5: run the marketing spec**; expected: 2 failed, 6 passed.
+- [ ] **Step 5: run the marketing spec**; expected: 3 failed, 6 passed.
 - [ ] **Step 6: commit.**
 
-#### Task 1.3: the description, About, the mobile menu and agents.md
+#### Task 1.3: the description, About, the mobile menu, agents.md and /pages
 
 Blocked on Task 1.2. Blocks Task 1.4.
 
 **Files:**
 - Modify: `src/marketing/Meta.svelte`, `index.html`,
   `public/app.webmanifest`, `src/marketing/docs/about.md`,
-  `src/marketing/MobileNav.svelte`, `public/agents.md`, `docs/identity.md`
+  `src/marketing/MobileNav.svelte`, `public/agents.md`,
+  `src/marketing/docs/pages.md`, `docs/identity.md`
 
 **Brief:**
 
 Carry the homepage's words to the rest of the site, from the spec
 `docs/superpowers/specs/2026-11-07-homepage-rewrite-design.md`: "The
-description every page carries", "The About page", "The mobile menu" and
-"agents.md". The spec is the text, word for word. The plan is
+description every page carries", "The About page", "The mobile menu",
+"agents.md" and "The Pages page". The spec is the text, word for word. The plan is
 `docs/superpowers/plans/2026-11-08-homepage-rewrite.md` (Decisions, "About
 keeps its two links").
 
@@ -627,27 +651,36 @@ keeps its two links").
   paragraph, with "Pages" linked as `[Pages](/pages)` and "agents.md" as
   `[agents.md](/agents.md)`, as the old paragraph links them. The heading,
   the essay, the Gazette paragraph and the closing bet stay.
-- `src/marketing/MobileNav.svelte`: the Gazette card's line becomes the
-  spec's; the About card's line and every other card stay.
-- `public/agents.md`: replaced whole by the text inside the spec's
-  ```` ````markdown ```` fence under "agents.md", with a final newline.
+- `src/marketing/MobileNav.svelte`: the WeForge card's line and the
+  Gazette card's line become the spec's; the About card's line and every
+  other card stay.
+- `public/agents.md`: replaced whole by the text inside the spec's first
+  ```` ````markdown ```` fence, under "agents.md", with a final newline.
+- `src/marketing/docs/pages.md`: replaced whole by the text inside the
+  spec's second ```` ````markdown ```` fence, under "The Pages page", with a
+  final newline.
 
-Verify: `agents.md` is the spec's to the byte:
+Verify: both files are the spec's to the byte; each command prints nothing:
 
 ```sh
-sed -n '/^````markdown$/,/^````$/p' docs/superpowers/specs/2026-11-07-homepage-rewrite-design.md | sed '1d;$d' | diff - public/agents.md
+spec=docs/superpowers/specs/2026-11-07-homepage-rewrite-design.md
+awk '/^````markdown$/{n++; on=1; next} /^````$/{on=0} on && n==1' "$spec" | diff - public/agents.md
+awk '/^````markdown$/{n++; on=1; next} /^````$/{on=0} on && n==2' "$spec" | diff - src/marketing/docs/pages.md
 ```
 
-prints nothing. Then the checks; then the marketing spec alone, detached,
-log `/var/mnt/scratch/homepage-rewrite/e2e-task-1.3.log`. Expected: 8
-passed.
+Then the checks; then a screenshot of `/pages` at 1440, as the Global
+Constraints take the homepage's (the URL `http://localhost:4173/pages`),
+read for a page that renders whole; then the marketing spec alone,
+detached, log `/var/mnt/scratch/homepage-rewrite/e2e-task-1.3.log`.
+Expected: 9 passed.
 
-Commit: subject `Carry the new words to About and agents.md`.
+Commit: subject `Carry the new words to About, agents.md and Pages`.
 
-- [ ] **Step 1: change the seven files.**
-- [ ] **Step 2: the `diff` of `agents.md`**; expected: no output.
+- [ ] **Step 1: change the eight files.**
+- [ ] **Step 2: the two `diff`s**; expected: no output.
 - [ ] **Step 3: format the Svelte, HTML and JSON files and run the checks.**
-- [ ] **Step 4: run the marketing spec**; expected: 8 passed.
+- [ ] **Step 4: take and read the screenshot of `/pages`.**
+- [ ] **Step 5: run the marketing spec**; expected: 9 passed.
 - [ ] **Step 5: commit.**
 
 #### Task 1.4: the layout and the suite
@@ -700,7 +733,7 @@ Verify: the checks; screenshots at 1440 and 390, full page, read against
 the spec's layout. Commit. Then, on that commit, the full e2e suite,
 detached, log `/var/mnt/scratch/homepage-rewrite/e2e-task-1.4.log`:
 `PLAYWRIGHT_BROWSERS_PATH=/var/mnt/scratch/homepage-rewrite/pw-browsers npm run test:e2e -- --project chromium`
-(about four minutes). Expected: 104 tests, 90 passed and 14 skipped, no
+(about four minutes). Expected: 105 tests, 91 passed and 14 skipped, no
 failure. Then the runtime-configuration spec, detached, log
 `/var/mnt/scratch/homepage-rewrite/e2e-task-1.4-config.log`:
 `VITE_RUNTIME_CONFIG=true PLAYWRIGHT_BROWSERS_PATH=/var/mnt/scratch/homepage-rewrite/pw-browsers npm run test:e2e -- tests/e2e/config.spec.ts --project chromium`.
@@ -712,7 +745,7 @@ by its test title and not worked around. When both pass, append to the
 task's notes, with the commit the runs tested:
 
 ```sh
-gc --city /var/home/pentaxis93/cities/weforge bd --rig weforge-explorer update <this task> --append-notes "e2e chromium on <commit>: 90 passed, 14 skipped, 0 failed; config.spec.ts with runtime configuration: 5 passed"
+gc --city /var/home/pentaxis93/cities/weforge bd --rig weforge-explorer update <this task> --append-notes "e2e chromium on <commit>: 91 passed, 14 skipped, 0 failed; config.spec.ts with runtime configuration: 5 passed"
 ```
 
 and nothing of the logs.
@@ -723,7 +756,7 @@ Commit: subject `Lay out the path, the claims and the why`.
 - [ ] **Step 2: format and run the checks.**
 - [ ] **Step 3: take and read the screenshots.**
 - [ ] **Step 4: commit.**
-- [ ] **Step 5: run the full suite**; expected: 90 passed, 14 skipped.
+- [ ] **Step 5: run the full suite**; expected: 91 passed, 14 skipped.
 - [ ] **Step 6: run the runtime-configuration spec**; expected: 5 passed.
 - [ ] **Step 7: append the line to the notes.**
 
@@ -925,6 +958,8 @@ first message:
 >    grep -c 'An opinionated software factory,' main.js
 >    about=$(grep -o 'about-[A-Za-z0-9_-]*\.js' main.js | head -n 1)
 >    curl -fsS "https://weforge.build/assets/$about" | grep -c 'The homepage says what it does'
+>    pages=$(grep -o 'pages-[A-Za-z0-9_-]*\.js' main.js | head -n 1)
+>    curl -fsS "https://weforge.build/assets/$pages" | grep -c 'Choose a label'
 >    curl -fsS https://weforge.build/agents.md | head -n 3
 >    ```
 >
@@ -937,7 +972,7 @@ first message:
 >    from this commit, as `docs/bootstrap.md`, "Keep recovery tools
 >    available", says for the controller, one command at a time. Append
 >    `Recovery outputs rebuilt on Babbie from <commit>` to the notes.
-> 7. **Close.** `gc --city /var/home/pentaxis93/cities/weforge bd --rig weforge-infra close <task> --reason "Deployed <commit> to metal-1 from Babbie at <UTC time>, confirmed with no rollback; the seed's checks passed; weforge.build serves the homepage-rewrite headline, description, About and agents.md"`,
+> 7. **Close.** `gc --city /var/home/pentaxis93/cities/weforge bd --rig weforge-infra close <task> --reason "Deployed <commit> to metal-1 from Babbie at <UTC time>, confirmed with no rollback; the seed's checks passed; weforge.build serves the homepage-rewrite headline, description, About, agents.md and /pages"`,
 >    and mail the Mayor the same with `--notify`. Then stop and wait.
 
 **If the guard refuses** (Babbie would restart), the deploy becomes the
@@ -1011,7 +1046,7 @@ notes there.
 | Condition | Evidence |
 | --- | --- |
 | <https://weforge.build/> serves the headline "An opinionated software factory, from idea to delivery." | Task 2.2's close: the headline in the script the live page loads (step 5) |
-| `/about` and `/agents.md` with their new text | Task 2.2's close: About's chunk and `agents.md`'s first lines, live (step 5) |
+| `/about`, `/agents.md` and `/pages` with their new text | Task 2.2's close: About's and Pages' chunks and `agents.md`'s first lines, live (step 5); the `/pages` e2e test (Tasks 1.4 and 1.5) |
 | The description tag as specified | Task 2.2's close: the live `index.html` (step 5); the e2e test on `/` and `/about` (Tasks 1.4 and 1.5) |
 | The e2e marketing test passes on the merged commit | Task 1.5's close |
 | Part 1 merged with `scripts/weforge-check` passing | publish's record of part 1 (the `Checks:` line at preflight), in its final report under the root |
@@ -1045,30 +1080,31 @@ Points the spec cannot be planned around as written, planned around here:
   `node_modules` itself before installing. Should the Mayor prefer the
   spec's exact line, a lasting fix is `scripts/weforge-check` removing the
   directory, a change of its own.
-- **`agents.md` and `/pages` describe a retired publishing contract.** The
-  spec keeps `agents.md`'s "Publish a site" from `main` (`30961f24`) word
-  for word "because they are correct": a DNS TXT record and a first
-  plain-HTTP `PUT`. weforge-infra's operations guide describes publishing as
-  a commit of `.weforge/pages.toml`, and its declared-Pages design says the
-  public `PUT` is gone. That design's plan (its Task 12) amends `main`'s
-  `/pages` page and `agents.md`'s capability, and moves the Explorer pin
-  "never to a revision before it that carries the undeployed `/pages`".
-  Part 2 of this change moves the pin past `30961f24`, so it would publish
-  both. Declared Pages is live: `https://weforge.page/` answers "Publishing
-  is a commit: https://weforge.build/pages". Deploying the spec's steps would
-  publish a claim that is false today, against the spec's own convention
-  that the claims name only what exists. The plan builds the spec as
-  written, and recommends that the Mayor hold part 1's sling and propose to
-  the operator first: revise the spec's `agents.md`, its Pages service line
-  and "Publish a site", to the declarative contract, and decide `/pages`
-  (the declared-Pages amendment folded in, or landed before part 2) and the
-  mobile menu's WeForge line (below) in the same revision. The other way,
-  building as written and holding part 2's deploy until the amendment has
-  merged, leaves a merged `main` that states the retired contract.
-- **The mobile menu's WeForge card** keeps "The software forge,
-  reimagined.", the headline this change retires; the spec changes only the
-  Gazette card's line. The plan writes no copy, so it stays unless the spec
-  gives its line.
+- **The retired Pages contract, resolved.** The plan found the spec's
+  `agents.md` publishing by a TXT record and a plain-HTTP `PUT`, which
+  declared Pages retired on 30 October 2026, and `main`'s undeployed
+  `/pages` page (`30961f24`) saying the same, which the pin move would
+  have published. On the Mayor's finding the operator decided on
+  8 November 2026, and the spec was revised: `agents.md`'s Pages line and
+  "Publish a site", and the whole of `/pages`, which joins part 1 (Task
+  1.3), state the declared contract from weforge-infra's guide; the mobile
+  menu's WeForge card takes the headline; the e2e suite asserts the new
+  `/pages`. The change takes the city's task "The public parts for
+  declared Pages", which the Mayor has moved under its epic.
+- **What that task's epic names beyond the Explorer.** Its epic, "The
+  public parts for declared Pages", also names the weforge README's entry
+  for Pages, in another repository, and weforge-infra's declared-Pages plan
+  queued the operator's requirement that weforge.build's Terms name Pages,
+  "in the same change or before it". The spec keeps the Terms unchanged
+  and touches no other repository, so neither is in this change: the
+  README entry stays with weforge's own task ("weforge: name WeForge Pages
+  in What WeForge runs"), and the Terms are the Mayor's to place.
+- **Two Pages claims kept.** About's new paragraph ("Pages for a project's
+  site under its own domain") and the mobile menu's Pages card ("Publish a
+  static site from a repository under your domain.") name only the
+  publisher's own domain. Both are true under the declared contract, which
+  still serves a declared domain, so the plan keeps their words; a mention
+  of the `weforge.page` address would be a revision of its own.
 - **The hero's measure.** The marketing layout caps the column at 70rem, so
   the h1's box is at most 64rem and the spec's 72rem measure is never
   reached. Task 1.2 writes 72rem as the spec says, harmlessly, and the line
@@ -1152,3 +1188,52 @@ fallback to 64px if the rendered line disagrees.
 The build inputs' `status: approved` stands, since the Mayor's merge of the
 branches is the approval, and their trace hashes were recomputed after this
 round's edits.
+
+## The revision's round
+
+On 8 November 2026 the operator decided the plan's first recommendation: the
+spec was revised so that every Pages claim states the declared contract, and
+the `/pages` page joined part 1 (spec commit "Revise the Pages text to the
+declared contract"). The plan followed: Task 1.1 asserts the new `/pages`,
+Task 1.3 rewrites `src/marketing/docs/pages.md` and the mobile menu's WeForge
+line and compares both Markdown files with the spec's fences, the expected
+counts moved (9 marketing tests; 105 in the full suite, 91 passed), Task 2.2
+reads the live `/pages`, and the inputs gained R7 (part 1) and R5 (part 2).
+
+A fresh session, given only weforge-infra's `docs/operations.md` "WeForge
+Pages", the declared-Pages design and the spec's revised `agents.md` and
+`pages.md`, checked every claim, command, path and address. It found no
+retired mechanism stated as working and every value (addresses, DNS records,
+files, keys, rules, numbers) matching the guide.
+
+Taken, and applied in the spec's revision:
+
+- `/pages` no longer overstates `__Host-` cookies: a derived address suits a
+  site that can lose its cookies, since another site can push them out.
+- `agents.md`'s Pages line names the whole switch (`config.toml` and
+  `pages.toml` with `enabled = true` on the default branch), its label rule
+  points at `/pages` for the full rule, its domains need exactly one seed
+  URL each, its delegate-namespace caveat is restored, and "no write
+  request" reads "no public write request or publishing credential".
+- Timing reads "allow one poll and the update's own time", and `/pages`
+  names the status `git-pages is still updating`.
+- Both documents say how to get `weforge status` (the `0.2.0-rc.1`
+  installer) and what a missing status document means, and how a
+  `pages.toml` without `enabled`, unparsable or with a non-boolean
+  `enabled` turns the site off.
+- `/pages` adds the screening of domains (the first four entries count;
+  IDNA names), links under a label, certificates only once deployed and 405
+  for other methods; "serves the tree as it is" became "serves the files at
+  the root of the `pages` branch", and "the delegates' merge declares" became
+  "the delegates' canonical head declares".
+
+Declined: unifying the two documents' `<rid>` conventions. `agents.md` uses
+`<rid>` with `rad:` throughout, as the spec set it for every service, and
+`/pages` uses it without, as the page always has; each is defined where it
+is used, and the status URL is right in both. The `rad id update` command
+the reviewer could not verify from the two sources is today's text on
+`main` (`30961f24`), which the spec kept before the revision, and stays.
+
+The revised `pages.md` was built, rendered and tested in a scratch clone:
+the `/pages` test passed with it and failed without it, and the checks
+passed. The trace hashes were recomputed after the round.
