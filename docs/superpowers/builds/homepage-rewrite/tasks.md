@@ -14,7 +14,7 @@ status: approved
 trace:
   upstream:
     - path: requirements.md
-      hash: sha256:6a7d1b611baeab8c699730b589684841ae274452bed53a8935a4621717e26c24
+      hash: sha256:a7072e24fa8c1bf1bf4938e7fd4d06cca64c387c10965d202717f7e215b4f763
       ids: [R1, R2, R3, R4, R5, R6]
   coverage:
     - id: R1
@@ -49,9 +49,9 @@ The part's convoy holds TASK_1_1, TASK_1_2, TASK_1_3, TASK_1_4, in that order. T
 
 | ID | Status | Bead | Work |
 | --- | --- | --- | --- |
-| R1 | covered | TASK_1_1 | The e2e assertions. |
+| R1 | covered | TASK_1_1 | The e2e assertions and the runtime-configuration test's headline. |
 | R2 | covered | TASK_1_2 | The homepage's copy, the three components and the hero. |
-| R3 | covered | TASK_1_3 | The description, About, the mobile menu and `agents.md`. |
+| R3 | covered | TASK_1_3 | The description, About, the mobile menu, `agents.md` and `docs/identity.md`. |
 | R4 | covered | TASK_1_4 | The layout of the three sections. |
 | R5 | covered | TASK_1_4 | The full suite on the assembled tree. |
 | R5 | covered | TASK_1_5 | The full suite on the merged commit. |

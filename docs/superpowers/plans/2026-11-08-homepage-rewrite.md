@@ -43,10 +43,10 @@ Every task's brief includes these.
 
 - **The spec is the text.** The copy of every element is in the spec's
   sections, which each brief names; copy it word for word and add, drop or
-  reword nothing. Apostrophes follow the file they land in: the Svelte
-  markup of `src/marketing/` writes the typographic `’`, as "What’s hot"
-  does today, and Markdown, `index.html`, the manifest and attribute values
-  write the spec's `'`. The spec's arrows (`→`, `↗`) are written as they
+  reword nothing. Apostrophes follow the file they land in: every string in
+  a `.svelte` file (markup, attribute values and script strings) writes the
+  typographic `’`, as "What’s hot" does today; `.md` files, `index.html`
+  and the manifest write the spec's `'`. The spec's arrows (`→`, `↗`) are written as they
   stand.
 - **The conventions are `CLAUDE.md`'s:** Svelte 5 in its legacy syntax
   (`export let`, `$:`, stores; no runes), scoped styles from the existing
@@ -88,9 +88,11 @@ Every task's brief includes these.
   }
   chrome=$(ls -d "$nix_browsers"/chromium-[0-9]* | head -n 1)
   ffmpeg=$(ls -d "$nix_browsers"/ffmpeg-[0-9]* | head -n 1)
-  mkdir -p "$pw/chromium_headless_shell-$(revision chromium-headless-shell)/chrome-headless-shell-linux64"
+  shell=$pw/chromium_headless_shell-$(revision chromium-headless-shell)
+  if [ -L "$shell" ]; then rm "$shell"; fi
+  mkdir -p "$shell/chrome-headless-shell-linux64"
   ln -sfn "$chrome" "$pw/chromium-$(revision chromium)"
-  ln -sfn "$chrome/chrome-linux64/chrome" "$pw/chromium_headless_shell-$(revision chromium-headless-shell)/chrome-headless-shell-linux64/chrome-headless-shell"
+  ln -sfn "$chrome/chrome-linux64/chrome" "$shell/chrome-headless-shell-linux64/chrome-headless-shell"
   ln -sfn "$ffmpeg" "$pw/ffmpeg-$(revision ffmpeg)"
   EOF
   ```
@@ -135,10 +137,11 @@ line's guard is in the task that owns it.
 1. **`npm ci` on virtiofs.** A second `npm ci` over an existing
    `node_modules` failed with `EAGAIN` four times in five tries on
    `/var/mnt/scratch` and `/var/mnt/worktrees`. Publish runs the `Checks:`
-   line in a fresh delivery worktree at `push` and again in the same
-   worktree at `open-pr`, so `scripts/weforge-check` alone would fail the
-   second run. The line removes the directory first (this plan's branch;
-   Left to the Mayor).
+   line in a fresh delivery worktree at `push`, and runs it again in that
+   worktree when the tree changed or a step restarts, so
+   `scripts/weforge-check` alone would fail such a rerun and park the part.
+   The line removes the directory first (this plan's branch; Left to the
+   Mayor).
 2. **Two description tags.** `index.html`'s static
    `<meta name="description">` stays in the head, and `Meta.svelte` appends
    its own, so every page carries two: on `/` both read the new description,
@@ -164,6 +167,11 @@ line's guard is in the task that owns it.
 7. **The record's link.** "Read this site’s own record →" is a same-origin
    path; it goes through the `link` action so that it navigates in place,
    and it names the seed by its hostname as the spec writes it (Task 1.2).
+8. **The runtime-configured build.** `tests/e2e/config.spec.ts` asserts the
+   headline too, and skips unless `VITE_RUNTIME_CONFIG=true`, which is how
+   the seed builds the site: the ordinary suite never runs it. Task 1.1
+   changes its headline and Tasks 1.1, 1.4 and 1.5 run it with the variable
+   set; on `main` it passed, five tests in 1:15.
 
 ---
 
@@ -352,7 +360,7 @@ line on `main`.
 Blocks Task 1.2.
 
 **Files:**
-- Modify: `tests/e2e/marketing.spec.ts`
+- Modify: `tests/e2e/marketing.spec.ts`, `tests/e2e/config.spec.ts`
 
 **Brief (the bead's description):**
 
@@ -442,6 +450,21 @@ Every page carries two description tags, `index.html`'s and `Meta`'s, so
 `/` checks both and `/about` the last, which is `Meta`'s. Change nothing
 else in the file.
 
+`tests/e2e/config.spec.ts` asserts the old headline too, in its first test,
+which runs only against a build with runtime configuration, as the seed
+builds the site. Make the same change to its headline, and nothing else:
+
+```diff
+   await page.goto("/");
+   await expect(
+-    page.getByRole("heading", { name: "The software forge, reimagined." }),
++    page.getByRole("heading", {
++      name: "An opinionated software factory, from idea to delivery.",
++    }),
+   ).toBeVisible();
+   expect(requests).toBe(1);
+```
+
 Verify: the checks as the Global Constraints say, ending `WeForge checks
 passed.`; then the e2e preparation and the marketing spec alone, detached,
 its log `/var/mnt/scratch/homepage-rewrite/e2e-task-1.1.log`:
@@ -449,7 +472,12 @@ its log `/var/mnt/scratch/homepage-rewrite/e2e-task-1.1.log`:
 Expected: 8 tests, 3 failed (the landing test on the headline, "landing
 page carries the description and its sections" on the description, "about
 page carries its description"), 5 passed, "agents.md is served whole" among
-them. Any other failure is a fault to fix before the commit.
+them. Then the runtime-configuration spec, detached, log
+`/var/mnt/scratch/homepage-rewrite/e2e-task-1.1-config.log`:
+`VITE_RUNTIME_CONFIG=true PLAYWRIGHT_BROWSERS_PATH=/var/mnt/scratch/homepage-rewrite/pw-browsers npm run test:e2e -- tests/e2e/config.spec.ts --project chromium`.
+Expected: 5 tests, 1 failed ("runtime JSON overrides the bundled homepage",
+on the headline), 4 passed. Any other failure is a fault to fix before the
+commit.
 
 Commit: subject `Assert the new homepage in the e2e suite`.
 
@@ -457,7 +485,9 @@ Commit: subject `Assert the new homepage in the e2e suite`.
 - [ ] **Step 2: run the checks**; expected: `WeForge checks passed.`
 - [ ] **Step 3: run the marketing spec**; expected: 3 failed, 5 passed, as
       above.
-- [ ] **Step 4: commit.**
+- [ ] **Step 4: run the runtime-configuration spec**; expected: 1 failed,
+      4 passed.
+- [ ] **Step 5: commit.**
 
 #### Task 1.2: the home page
 
@@ -522,6 +552,10 @@ with the spec's label, `link` from `./link`.
 class="claims">` of three `<li class="claim">`, from an array of `{ title,
 body }`, each `<h3 class="txt-title-m">` and `<p class="txt-body">`.
 
+Both lists drop their markers and indentation (`list-style: none`,
+`margin: 0`, `padding: 0`), so that the stacked content reads cleanly until
+Task 1.4 lays it out.
+
 `Why.svelte`: `<h2 class="txt-section">` with the spec's title; `<p
 class="first txt-title-l">` with the first sentence; `<p class="rest
 txt-lead">` with the remaining two; `<a class="section-link"
@@ -565,7 +599,7 @@ Blocked on Task 1.2. Blocks Task 1.4.
 **Files:**
 - Modify: `src/marketing/Meta.svelte`, `index.html`,
   `public/app.webmanifest`, `src/marketing/docs/about.md`,
-  `src/marketing/MobileNav.svelte`, `public/agents.md`
+  `src/marketing/MobileNav.svelte`, `public/agents.md`, `docs/identity.md`
 
 **Brief:**
 
@@ -581,6 +615,11 @@ keeps its two links").
 - `index.html`: the `content` of `<meta name="description">` becomes the
   same text. Nothing else in the file changes (it is a listed seam).
 - `public/app.webmanifest`: `description` becomes the same text.
+- `docs/identity.md`, "Icons and metadata": the sentence "The exact HTML
+  and manifest description is: “Browse Radicle repositories, issues, and
+  patches.”" names the new description inside the same quotation marks;
+  the rest of the sentence and the file stay. It records the description
+  the two files carry, and would otherwise be false.
 - `src/marketing/docs/about.md`: the `Meta` tag's `description` becomes
   the spec's About description; the `<p class="lead">` holds the spec's new
   lead; in "Built on Radicle", the paragraph that begins "On that
@@ -605,7 +644,7 @@ passed.
 
 Commit: subject `Carry the new words to About and agents.md`.
 
-- [ ] **Step 1: change the six files.**
+- [ ] **Step 1: change the seven files.**
 - [ ] **Step 2: the `diff` of `agents.md`**; expected: no output.
 - [ ] **Step 3: format the Svelte, HTML and JSON files and run the checks.**
 - [ ] **Step 4: run the marketing spec**; expected: 8 passed.
@@ -656,13 +695,25 @@ wrapper is needed for the columns.
 Where the rule starts and ends and the sticky offset are yours.
 
 Verify: the checks; screenshots at 1440 and 390, full page, read against
-the spec's layout; then the full e2e suite on this tree, detached, log
-`/var/mnt/scratch/homepage-rewrite/e2e-task-1.4.log`:
+the spec's layout. Commit. Then, on that commit, the full e2e suite,
+detached, log `/var/mnt/scratch/homepage-rewrite/e2e-task-1.4.log`:
 `PLAYWRIGHT_BROWSERS_PATH=/var/mnt/scratch/homepage-rewrite/pw-browsers npm run test:e2e -- --project chromium`
 (about four minutes). Expected: 104 tests, 90 passed and 14 skipped, no
-failure. Append to the task's notes the line `e2e chromium: 90 passed, 14
-skipped, 0 failed on <commit>` with the commit you made, and nothing of the
-log.
+failure. Then the runtime-configuration spec, detached, log
+`/var/mnt/scratch/homepage-rewrite/e2e-task-1.4-config.log`:
+`VITE_RUNTIME_CONFIG=true PLAYWRIGHT_BROWSERS_PATH=/var/mnt/scratch/homepage-rewrite/pw-browsers npm run test:e2e -- tests/e2e/config.spec.ts --project chromium`.
+Expected: 5 passed. If a test fails, fix the cause in this task's files (or,
+if it lies in an earlier task's file of this change, there), commit the fix
+as a further commit of this task, and run both again from the start; a
+failure whose cause lies outside the change is reported in the task's notes
+by its test title and not worked around. When both pass, append to the
+task's notes, with the commit the runs tested:
+
+```sh
+gc --city /var/home/pentaxis93/cities/weforge bd --rig weforge-explorer update <this task> --append-notes "e2e chromium on <commit>: 90 passed, 14 skipped, 0 failed; config.spec.ts with runtime configuration: 5 passed"
+```
+
+and nothing of the logs.
 
 Commit: subject `Lay out the path, the claims and the why`.
 
@@ -670,8 +721,9 @@ Commit: subject `Lay out the path, the claims and the why`.
 - [ ] **Step 2: format and run the checks.**
 - [ ] **Step 3: take and read the screenshots.**
 - [ ] **Step 4: commit.**
-- [ ] **Step 5: run the full suite**; expected: 90 passed, 14 skipped;
-      append the line to the notes.
+- [ ] **Step 5: run the full suite**; expected: 90 passed, 14 skipped.
+- [ ] **Step 6: run the runtime-configuration spec**; expected: 5 passed.
+- [ ] **Step 7: append the line to the notes.**
 
 #### Task 1.5: the suite on the merged commit
 
@@ -700,9 +752,12 @@ and sends the charge as its first message:
 > `git rev-parse HEAD` is it. Run the checks as the Global Constraints say,
 > then the e2e preparation, then the full suite, detached, its log
 > `/var/mnt/scratch/homepage-rewrite/e2e-merged.log`:
-> `PLAYWRIGHT_BROWSERS_PATH=/var/mnt/scratch/homepage-rewrite/pw-browsers npm run test:e2e -- --project chromium`.
-> When it ends with no failure, close the task with
-> `gc --city /var/home/pentaxis93/cities/weforge bd --rig weforge-explorer close <task> --reason "e2e chromium on <commit>: <n> passed, <m> skipped, 0 failed; scripts/weforge-check passed"`
+> `PLAYWRIGHT_BROWSERS_PATH=/var/mnt/scratch/homepage-rewrite/pw-browsers npm run test:e2e -- --project chromium`,
+> then the runtime-configuration spec, detached, its log
+> `/var/mnt/scratch/homepage-rewrite/e2e-merged-config.log`:
+> `VITE_RUNTIME_CONFIG=true PLAYWRIGHT_BROWSERS_PATH=/var/mnt/scratch/homepage-rewrite/pw-browsers npm run test:e2e -- tests/e2e/config.spec.ts --project chromium`.
+> When both end with no failure, close the task with
+> `gc --city /var/home/pentaxis93/cities/weforge bd --rig weforge-explorer close <task> --reason "e2e chromium on <commit>: <n> passed, <m> skipped, 0 failed; config.spec.ts with runtime configuration: 5 passed; scripts/weforge-check passed"`
 > and mail the Mayor the same line with `--notify`. If a test fails, append
 > its title alone to the task's notes, leave the task open and mail the
 > Mayor the same. Change nothing and commit nothing. Then stop and wait.
@@ -814,8 +869,14 @@ first message:
 >    `gc --city /var/home/pentaxis93/cities/weforge bd --rig weforge-infra update <task> --append-notes "…"`.
 >    If a step fails, append the failing step's name alone, mail the Mayor
 >    the same, and stop.
-> 3. **The deploy,** from this worktree, detached so that the session's
->    tool limit cannot end it:
+> 3. **The deploy,** from this worktree. First, Gazette's day: a deploy of
+>    `metal-1` applies everything on `main`, and one that changes the
+>    `gazette` guest ends a running day (operations, "Gazette's day"). In
+>    the `gazette` guest, reached as `docs/recovery.md` reaches a guest (its
+>    tailnet name, the operator key, the committed host-key pin, strict
+>    checking), `systemctl is-active gazette-day`; while it prints `active`,
+>    wait and ask again every thirty minutes. Then the deploy, detached so
+>    that the session's tool limit cannot end it:
 >
 >    ```sh
 >    systemd-run --user --unit weforge-deploy-homepage-rewrite --collect \
@@ -833,19 +894,25 @@ first message:
 >    the deployment back`; a rollback is a failed deploy to report, not to
 >    retry. Note which `microvm@` units it restarted; expected: the seed's
 >    alone.
-> 4. **Deploy the seed**, as operations says. In the guest, reached as
->    `docs/recovery.md` reaches it (the seed's tailnet name, the operator
->    key, the committed host-key pin, strict checking): `registry
+> 4. **Deploy the seed**, as operations says. In the `seed` guest, reached
+>    the same way: `registry
 >    --version` and `observatory --version` name the release in
 >    `os/guest/seed/tools.nix`; `sudo systemctl start
 >    weforge-seed-observatory@stats.service` exits 0 and
 >    `/var/lib/weforge-seed/observatory/stats.json` is newer than the deploy.
->    Then, in Babbie's weforge checkout `~/src/weforge`, with the tags
->    fetched (`git fetch --tags https://seed.weforge.build/zyT4ocmuv2yx1aT2B9CQVwtVoFzr.git`),
->    run `cargo xtask check-seed` without `--expect`, since the seed's pin
->    carries no tag, and compare the version and commit
+>    Then the seed's check from a checkout at the seed's pin: fetch the
+>    tags into Babbie's weforge checkout
+>    (`git -C ~/src/weforge fetch --tags https://seed.weforge.build/zyT4ocmuv2yx1aT2B9CQVwtVoFzr.git`),
+>    make a detached worktree of it at the `rev` of the `release` set in
+>    `os/guest/seed/tools.nix`
+>    (`git -C ~/src/weforge worktree add --detach /var/mnt/scratch/homepage-rewrite/weforge-check-seed <rev>`),
+>    and run there, with
+>    `CARGO_TARGET_DIR=/var/mnt/scratch/homepage-rewrite/target`,
+>    `cargo xtask check-seed` without `--expect`, since the seed's pin
+>    carries no tag; compare the version and commit
 >    `https://seed.weforge.build/registry` reports with the pin. Record the
->    summary line.
+>    summary line, then remove the worktree with `git -C ~/src/weforge
+>    worktree remove` and the target directory.
 > 5. **The live page.** In a fresh `mktemp -d` directory:
 >
 >    ```sh
@@ -863,7 +930,12 @@ first message:
 >    followed by "WeForge is an opinionated software factory built on Gas
 >    City and Radicle." The headline is rendered by the page's script, so
 >    it is read from the script the page loads.
-> 6. **Close.** `gc --city /var/home/pentaxis93/cities/weforge bd --rig weforge-infra close <task> --reason "Deployed <commit> to metal-1 from Babbie at <UTC time>, confirmed with no rollback; the seed's checks passed; weforge.build serves the homepage-rewrite headline, description, About and agents.md"`,
+> 6. **The recovery outputs.** The merge changed one of the four recovery
+>    outputs (the Explorer's source), so rebuild and root them on Babbie
+>    from this commit, as `docs/bootstrap.md`, "Keep recovery tools
+>    available", says for the controller, one command at a time. Append
+>    `Recovery outputs rebuilt on Babbie from <commit>` to the notes.
+> 7. **Close.** `gc --city /var/home/pentaxis93/cities/weforge bd --rig weforge-infra close <task> --reason "Deployed <commit> to metal-1 from Babbie at <UTC time>, confirmed with no rollback; the seed's checks passed; weforge.build serves the homepage-rewrite headline, description, About and agents.md"`,
 >    and mail the Mayor the same with `--notify`. Then stop and wait.
 
 **If the guard refuses** (Babbie would restart), the deploy becomes the
@@ -887,10 +959,12 @@ journalctl --user -u weforge-deploy-homepage-rewrite -f
 
 with the same verdicts as step 3, then `systemctl --user start
 weforge-mirror.timer`. When Babbie and the city are back, the Mayor starts
-the hand again for steps 4 to 6, the close naming Oreb.
+the hand again for steps 4 to 7, the close naming Oreb.
 
-The Mayor closes the part when this task closes, then checks the epic's
-completion against the parts' evidence.
+The workstations' recovery outputs, Mani's and Oreb's, are rebuilt from
+the same commit by the operator as bootstrap says; the Mayor names it in its
+next briefing. The Mayor closes the part when this task closes, then checks
+the epic's completion against the parts' evidence.
 
 ## What each rig part needs before the sling
 
@@ -962,8 +1036,9 @@ Points the spec cannot be planned around as written, planned around here:
   plan's branch so that it is on `main` before the sling (Decisions). On
   Babbie's virtiofs shares `npm ci` fails to remove an existing
   `node_modules` (`EAGAIN`; four failures in five tries, none after `rm -rf`),
-  and publish runs the line twice in one delivery worktree, at `push` and at
-  `open-pr`, so the spec's line would fail the second run and park the part.
+  and publish runs the line in its delivery worktree at `push` and again in
+  the same worktree when the tree changed or a step restarts, so the spec's
+  line would fail such a rerun and park the part.
   The command the line runs is the same check: `npm ci` removes
   `node_modules` itself before installing. Should the Mayor prefer the
   spec's exact line, a lasting fix is `scripts/weforge-check` removing the
@@ -977,11 +1052,17 @@ Points the spec cannot be planned around as written, planned around here:
   `/pages` page and `agents.md`'s capability, and moves the Explorer pin
   "never to a revision before it that carries the undeployed `/pages`".
   Part 2 of this change moves the pin past `30961f24`, so it would publish
-  both. The plan builds the spec as written. The Mayor's choice before part
-  1's sling, a proposal to the operator: revise the spec's "Publish a site"
-  (and fold in the amendment of `/pages`) before the build; or build as
-  written and hold part 2 until the declared-Pages amendment has merged; or
-  deploy as written, knowingly.
+  both. Declared Pages is live: `https://weforge.page/` answers "Publishing
+  is a commit: https://weforge.build/pages". Deploying the spec's steps would
+  publish a claim that is false today, against the spec's own convention
+  that the claims name only what exists. The plan builds the spec as
+  written, and recommends that the Mayor hold part 1's sling and propose to
+  the operator first: revise the spec's `agents.md`, its Pages service line
+  and "Publish a site", to the declarative contract, and decide `/pages`
+  (the declared-Pages amendment folded in, or landed before part 2) and the
+  mobile menu's WeForge line (below) in the same revision. The other way,
+  building as written and holding part 2's deploy until the amendment has
+  merged, leaves a merged `main` that states the retired contract.
 - **The mobile menu's WeForge card** keeps "The software forge,
   reimagined.", the headline this change retires; the spec changes only the
   Gazette card's line. The plan writes no copy, so it stays unless the spec
@@ -1003,6 +1084,69 @@ Points the spec cannot be planned around as written, planned around here:
 - **The seed's check from Babbie.** Operations runs `cargo xtask
   check-seed` from Mani; Task 2.2 runs it from Babbie (Decisions). If the
   Mayor holds to Mani, it is a line in the escalation to the operator.
+- **Two files the spec's list omits.** `tests/e2e/config.spec.ts`, which
+  exists only in this repository, asserts the old headline in a test that
+  runs against a runtime-configured build, the way the seed builds the
+  site; Task 1.1 changes its headline and Tasks 1.4 and 1.5 run it.
+  `docs/identity.md` states the old description as "the exact HTML and
+  manifest description"; Task 1.3 names the new one there. Both keep the
+  repository's own statements true and change no copy of the page.
+- **An addition to `AGENTS.md`.** Beside the `Checks:` line, its section
+  says why `node_modules` is removed and that the e2e suite runs before a
+  change to the site merges, as `README.md`'s Checks section already asks.
+- **Store IDs in public `tasks.md`.** Each root's `tasks.md` names its
+  beads by ID, since `build-from-convoy` reads the convoy's items from it,
+  in this public repository against the spec's convention that store IDs
+  stay in the store, as the previous change's public roots did
+  (weforge-method's `mayor-channel-program/tasks.md`).
 - **The build bead.** The change's epic holds its brainstorm and plan beads;
   should the arc's graph want a build bead under the epic, the Mayor creates
   it at the plan's approval.
+
+## The review's round
+
+A fresh session, given only the spec, the Mayor's fragment, the previous
+change's plan, this plan and its six build inputs, reviewed them on
+2026-11-08 and answered "approve with changes". It found the coverage
+complete, the copy pointed at rather than restated (the test constants and
+the live greps match the spec), Task 1.1's diff applying cleanly and
+prettier-clean, the test counts consistent, the inputs in the previous
+change's form with both trace hashes correct, the deploy rightly placed and
+the public text clean. Three of its claims were checked before the round:
+`tests/e2e/config.spec.ts` asserts the old headline and exists only in this
+repository (and passed on `main` with runtime configuration, five tests);
+`docs/identity.md` states the old description; and `https://weforge.page/`
+answers "Publishing is a commit".
+
+Taken, and applied above:
+
+- The retired Pages contract is the plan's first recommendation to the
+  Mayor, before part 1's sling, and the option of deploying the spec's
+  steps knowingly is gone (Left to the Mayor).
+- `tests/e2e/config.spec.ts` takes the new headline in Task 1.1 and runs,
+  with `VITE_RUNTIME_CONFIG=true`, in Tasks 1.1, 1.4 and 1.5; listed with
+  `docs/identity.md`, which Task 1.3 brings up to date, as the two files the
+  spec's list omits.
+- The apostrophe rule is by file: `’` in every string of a `.svelte` file,
+  `'` in `.md`, `index.html` and the manifest.
+- Task 2.2 waits while Gazette's day runs before a deploy, since a deploy of
+  `metal-1` applies all of `main`; runs `check-seed` from a detached
+  worktree at the seed's pinned commit with its own `CARGO_TARGET_DIR`; and
+  rebuilds the controller's recovery outputs, the workstations' named in the
+  Mayor's briefing.
+- The `Checks:` line's reason is corrected: publish reruns the line in the
+  same worktree when the tree changed or a step restarts, not always.
+- Smaller: R2 allows 64px where the 1440px line breaks at 68px; Task 1.4
+  commits before the suite, says how a failure is handled and gives the
+  notes command; Task 1.2 drops the lists' markers; the `AGENTS.md`
+  sentence on the e2e suite and the public store IDs in `tasks.md` are
+  listed under Left to the Mayor, the latter with the previous change's
+  precedent.
+
+Declined: none of the findings. One kept as it is: the hero stays at 68px,
+the spike's measure, rather than 64px by default; the brief keeps the
+fallback to 64px if the rendered line disagrees.
+
+The build inputs' `status: approved` stands, since the Mayor's merge of the
+branches is the approval, and their trace hashes were recomputed after this
+round's edits.
