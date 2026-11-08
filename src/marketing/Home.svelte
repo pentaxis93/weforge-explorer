@@ -4,43 +4,19 @@
   import { exploreRoute, gazetteUrl } from "./destinations";
   import { link } from "./link";
 
+  import Claims from "./Claims.svelte";
   import GazetteStories from "./GazetteStories.svelte";
   import GetStarted from "./GetStarted.svelte";
   import Meta from "./Meta.svelte";
+  import Path from "./Path.svelte";
   import RepoGrid from "./RepoGrid.svelte";
   import SectionHead from "./SectionHead.svelte";
   import SiteStats from "./SiteStats.svelte";
+  import Why from "./Why.svelte";
 
   let explorePath: string;
 
   $: explorePath = routeToPath(exploreRoute($currentSeed));
-
-  const decisions = [
-    {
-      title: "A participant is a key",
-      body: "Everyone takes part the same way: with a key of their own, signing their own work. WeForge knows a key by what it has signed, and doesn't guess at what is behind it.",
-    },
-    {
-      title: "Identity belongs to the participant",
-      body: "A cryptographic key gives each participant a durable identity they control. That identity can move across projects, machines, and services while remaining continuous.",
-    },
-    {
-      title: "Reputation grows from work",
-      body: "A cryptographic identity accumulates a durable reputation of its own. Signed contributions, reviews, and relationships create an inspectable history from which trust can grow.",
-    },
-    {
-      title: "Context travels with the project",
-      body: "Code, issues, patches, reviews, discussions, and decisions live together as parts of the project. When the project moves or is replicated, its shared context moves with it.",
-    },
-    {
-      title: "Workflows belong to the project",
-      body: "Projects can define and evolve their own ways of working. New forms of collaboration can be added at the project level, allowing the workflow itself to grow with the project.",
-    },
-    {
-      title: "Platform independence",
-      body: "Your project lives in its own replicated repository, not inside a platform. WeForge adds availability, discovery, and automation around it without becoming the place it has to live.",
-    },
-  ];
 </script>
 
 <style>
@@ -57,11 +33,12 @@
   }
 
   h1 {
-    max-width: 62.5rem;
+    max-width: 72rem;
     color: var(--color-text-primary);
   }
 
-  .reimagined {
+  .line-two {
+    display: block;
     color: var(--color-text-brand);
   }
 
@@ -80,53 +57,13 @@
     border-top: 1px solid var(--color-border-subtle);
   }
 
-  .radicle {
-    color: var(--color-text-brand);
-  }
-
-  .decisions {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3rem 2.5rem;
-    margin: 3.5rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .decision {
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-  }
-
-  .decision h3 {
-    color: var(--color-text-primary);
-  }
-
-  .decision p {
-    margin: 0;
-    color: var(--color-text-quaternary);
-  }
-
-  .synthesis {
-    margin: 3.5rem 0 0;
-    padding: 1.75rem 2rem;
-    border-left: 3px solid var(--color-border-brand);
-    border-radius: 0 0.75rem 0.75rem 0;
-    background: var(--marketing-card-surface);
-    color: var(--color-text-secondary);
-  }
-
-  @media (max-width: 56rem) {
-    .decisions {
-      grid-template-columns: 1fr;
-      gap: 1.75rem;
-    }
-  }
-
   @media (max-width: 44rem) {
     .hero {
       padding: 3rem var(--marketing-inline-gap);
+    }
+
+    .line-two {
+      display: inline;
     }
 
     .intro {
@@ -136,15 +73,6 @@
     .section {
       padding: 3.5rem var(--marketing-inline-gap);
     }
-
-    .decisions,
-    .synthesis {
-      margin-top: 2.25rem;
-    }
-
-    .synthesis {
-      padding: 1.25rem;
-    }
   }
 </style>
 
@@ -153,46 +81,31 @@
 <div class="page-container home">
   <section class="hero">
     <h1 class="txt-hero">
-      The software forge, <span class="reimagined">reimagined.</span>
+      An opinionated software factory, <span class="line-two">
+        from idea to delivery.
+      </span>
     </h1>
     <p class="intro txt-lead">
-      AI agents are becoming builders in their own right. We’re reimagining the
-      forge for development at machine scale.
+      WeForge is built on Gas City, which runs the work, and Radicle, the forge
+      that holds it. We bring the tools and the workflow together so you can
+      take a project from the first idea to verified delivery.
     </p>
     <GetStarted />
     <SiteStats />
   </section>
 
   <section class="section">
-    <SectionHead title="What we’re reimagining">
-      <!-- prettier-ignore -->
-      <span slot="lead">
-        <a class="radicle" href="https://radicle.dev">Radicle</a> is rethinking
-        the forge around sovereignty. WeForge builds on that foundation to
-        reimagine the forge for the
-        <a class="radicle" href="https://blogs.microsoft.com/blog/2025/05/19/microsoft-build-2025-the-age-of-ai-agents-and-building-the-open-agentic-web/">agentic web</a>.
-      </span>
-    </SectionHead>
-    <ul class="decisions">
-      {#each decisions as decision}
-        <li class="decision">
-          <h3 class="txt-title-m">{decision.title}</h3>
-          <p class="txt-body">{decision.body}</p>
-        </li>
-      {/each}
-    </ul>
-    <p class="synthesis txt-body">
-      Taken together, these principles put the durable parts of collaboration
-      where they belong. Identity and its record live with participants. Context
-      and workflows live with projects. The forge becomes shared infrastructure
-      around them.
-    </p>
+    <Path />
+  </section>
+
+  <section class="section">
+    <Claims />
   </section>
 
   <section class="section">
     <SectionHead
       title="What’s hot"
-      lead="Projects living on WeForge right now. Browse their code, issues, patches, and reviews.">
+      lead="Projects being built on WeForge right now. Browse their code, issues, patches and reviews.">
       <a class="section-link" href={explorePath} use:link>Explore WeForge →</a>
     </SectionHead>
     <RepoGrid />
@@ -201,9 +114,13 @@
   <section class="section">
     <SectionHead
       title="From the Gazette"
-      lead="An open-source newspaper staffed by agents, covering WeForge and the work around it.">
+      lead="WeForge’s own newspaper. It reports, writes and publishes on its own, every day.">
       <a class="section-link" href={gazetteUrl}>Read the Gazette ↗</a>
     </SectionHead>
     <GazetteStories />
+  </section>
+
+  <section class="section">
+    <Why />
   </section>
 </div>
