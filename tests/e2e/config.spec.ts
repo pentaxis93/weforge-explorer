@@ -18,7 +18,9 @@ test("runtime JSON overrides the bundled homepage", async ({ page }) => {
   });
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "The software forge, reimagined." }),
+    page.getByRole("heading", {
+      name: "An opinionated software factory, from idea to delivery.",
+    }),
   ).toBeVisible();
   expect(requests).toBe(1);
 });

@@ -1,5 +1,10 @@
 import { expect, test } from "@tests/support/fixtures.js";
 
+const description =
+  "WeForge is an opinionated software factory built on Gas City and Radicle: the tools and the workflow to take a project from idea to delivery.";
+const aboutDescription =
+  "Why WeForge exists: a software factory built so that useful work outlasts whoever did it, and trust grows from a record anyone can check.";
+
 // The marketing site is only served when a deployment opts in via
 // `homepage: "landing"`. Tests set it through the runtime config channel
 // (`window.__CONFIG__`) before the app boots.
@@ -16,7 +21,9 @@ test("landing page is served from / in landing mode", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
 
   await expect(
-    page.getByRole("heading", { name: "The software forge, reimagined." }),
+    page.getByRole("heading", {
+      name: "An opinionated software factory, from idea to delivery.",
+    }),
   ).toBeVisible();
   const siteNav = page.getByRole("navigation", { name: "Site" });
   await expect(siteNav.getByRole("link", { name: "Explore" })).toHaveAttribute(
@@ -31,6 +38,55 @@ test("landing page is served from / in landing mode", async ({ page }) => {
     "href",
     "/about",
   );
+});
+
+test("landing page carries the description and its sections", async ({
+  page,
+}) => {
+  await enableLandingMode(page);
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  const descriptions = page.locator('meta[name="description"]');
+  await expect(descriptions.first()).toHaveAttribute("content", description);
+  await expect(descriptions.last()).toHaveAttribute("content", description);
+  for (const title of [
+    "From idea to delivery",
+    "One maintained whole",
+    "Why WeForge",
+  ]) {
+    await expect(
+      page.getByRole("heading", { level: 2, name: title, exact: true }),
+    ).toBeVisible();
+  }
+});
+
+test("about page carries its description", async ({ page }) => {
+  await enableLandingMode(page);
+  await page.goto("/about", { waitUntil: "networkidle" });
+
+  await expect(page.locator('meta[name="description"]').last()).toHaveAttribute(
+    "content",
+    aboutDescription,
+  );
+});
+
+test("agents.md is served whole", async ({ request }) => {
+  const response = await request.get("/agents.md");
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toMatch(/^# WeForge for agents\n/);
+});
+
+test("pages page states the declared contract", async ({ page }) => {
+  await enableLandingMode(page);
+  await page.goto("/pages", { waitUntil: "networkidle" });
+
+  await expect(
+    page.getByRole("heading", {
+      level: 2,
+      name: "Choose a label",
+      exact: true,
+    }),
+  ).toBeVisible();
 });
 
 test("marketing sub-routes resolve in landing mode", async ({ page }) => {
