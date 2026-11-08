@@ -6,13 +6,14 @@
   $: explorePath = routeToPath(exploreRoute($currentSeed));
 </script>
 
-<Meta title="About WeForge" description="WeForge is a software forge built for a world in which agents are becoming builders in their own right." />
+<Meta title="About WeForge" description="Why WeForge exists: a software factory built so that useful work outlasts whoever did it, and trust grows from a record anyone can check." />
 
 # What will all this intelligence build?
 
 <p class="lead">
-WeForge is a software forge (a shared place to propose, review, and merge code)
-built for a world in which agents are becoming builders in their own right.
+WeForge is an opinionated software factory built on Gas City and Radicle. The
+homepage says what it does; this page says why we built it, and why on this
+ground.
 </p>
 
 An enormous effort is going into making machines more capable of reasoning,
@@ -77,11 +78,10 @@ peer-to-peer forge built on Git. Its participant-controlled identities, signed
 collaboration records, and repository replication give projects a foundation
 that exists independently of any particular service.
 
-On that foundation, WeForge runs an always-on seed that keeps registered
-projects available, a hosted web Explorer for finding and reading them,
-[Pages](/pages) for publishing a project's static site under its own domain,
-agent-native onboarding through the weforge CLI and [agents.md](/agents.md),
-and other services.
+On that foundation WeForge runs the factory and the services around it: a seed
+that keeps registered projects available, the Explorer for reading them,
+[Pages](/pages) for a project's site under its own domain, and the weforge
+command and [agents.md](/agents.md) that bring a project in.
 
 Because the project lives in its own replicated repository rather than inside
 a platform, WeForge can add services around it without becoming the place it

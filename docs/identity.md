@@ -45,7 +45,7 @@ Marketing pages raise their cards, and the command boxes inside them, through `-
 
 The Weave mark is the interlocking-loop asset at `public/images/weforge-mark.svg`. The header on every route and the marketing footer show the mark before the wordmark, drawn inline in the brand border color (`--color-border-brand`). Browser and installation assets are `public/favicon.svg`, `public/favicon.png`, `public/images/apple-touch-icon.png`, `public/images/weforge-icon-192.png`, and `public/images/weforge-icon-512.png`. The manifest icons use purpose `any`.
 
-The exact HTML and manifest description is: “Browse Radicle repositories, issues, and patches.” The manifest id remains `radicle-explorer`, its start URL remains `/`, and its display mode remains `standalone`.
+The exact HTML and manifest description is: “WeForge is an opinionated software factory built on Gas City and Radicle: the tools and the workflow to take a project from idea to delivery.” The manifest id remains `radicle-explorer`, its start URL remains `/`, and its display mode remains `standalone`.
 
 ## Reference screenshots
 

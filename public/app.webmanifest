@@ -2,7 +2,7 @@
   "id": "radicle-explorer",
   "name": "WeForge",
   "short_name": "WeForge",
-  "description": "Browse Radicle repositories, issues, and patches.",
+  "description": "WeForge is an opinionated software factory built on Gas City and Radicle: the tools and the workflow to take a project from idea to delivery.",
   "start_url": "/",
   "icons": [
     {

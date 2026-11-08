@@ -1,6 +1,7 @@
 <script lang="ts">
   export let title: string;
-  export let description = "The software forge, reimagined.";
+  export let description =
+    "WeForge is an opinionated software factory built on Gas City and Radicle: the tools and the workflow to take a project from idea to delivery.";
 </script>
 
 <svelte:head>

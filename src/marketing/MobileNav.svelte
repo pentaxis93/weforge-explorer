@@ -226,7 +226,7 @@
               <div class="mobile-nav-text">
                 <span class="mobile-nav-title">WeForge</span>
                 <span class="mobile-nav-description">
-                  The software forge, reimagined.
+                  An opinionated software factory, from idea to delivery.
                 </span>
               </div>
             </a>
@@ -279,7 +279,8 @@
               <div class="mobile-nav-text">
                 <span class="mobile-nav-title">Gazette</span>
                 <span class="mobile-nav-description">
-                  An open-source newspaper staffed by agents.
+                  WeForge’s own newspaper. It reports, writes and publishes on
+                  its own, every day.
                 </span>
               </div>
             </a>
