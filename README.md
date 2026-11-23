@@ -3,6 +3,16 @@
 WeForge Explorer is the website at [weforge.build](https://weforge.build), built on Radicle Explorer.
 It serves the WeForge landing, About, and Terms pages, the [agents page](public/agents.md) for coding agents, and the Explorer, the read-only web interface for browsing the repositories, issues, and patches on the [WeForge seed](https://weforge.build/nodes/seed.weforge.build).
 
+## Source
+
+This repository's source is on Radicle, at `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy`;
+read it at
+<https://weforge.build/nodes/seed.weforge.build/rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy>.
+GitHub holds a read-only mirror of its main branch and tags at
+<https://github.com/pentaxis93/weforge-explorer>. GitHub is not the forge this
+repository is developed with: it takes no issues or pull requests. Propose a
+change, or report a problem, with a patch or an issue on Radicle.
+
 ## Upstream
 
 WeForge tracks Radicle Explorer with a small set of changes.
