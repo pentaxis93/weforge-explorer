@@ -80,7 +80,6 @@ Two events call for an update:
 - an upstream backend release, so our frontend stays inside the compatibility window of the released backend;
 - any WeForge patch that will touch a seam, so we alter upstream's current code and not a stale copy.
 
-No more than about a month should pass without an update.
 A person or a session starts it. Nothing watches upstream automatically.
 
 1. Fetch the canonical remote with `git fetch upstream`.

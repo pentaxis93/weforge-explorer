@@ -7,8 +7,8 @@ client (`http-client/`) and a Rust backend (`radicle-httpd/`).
 
 ## Plan mode
 
-- Propose the minimal MVP first — no tests, no docs, no speculative extras
-- Tests are added only when explicitly requested after MVP review
+- Propose the smallest change that serves the goal. Follow the test and
+  documentation guidance in `CONTRIBUTING.md` and `AGENTS.md`.
 - Keep plans concise: short bullet points listing what changes and where
 - Skip obvious details and boilerplate explanations
 
@@ -82,7 +82,8 @@ and fall back when they're absent.
 1. `npm run check`
 2. `npm run test:unit`
 3. `npm run test:http-client:unit`
-4. `npm run test:e2e -- --project chromium`
+4. For a change to the site, run `npm run test:e2e -- --project chromium`
+   before merge, as `AGENTS.md` directs.
 5. If Rust code changed: clippy, fmt, cargo test (see above),
    plus `:local` variants of e2e and http-client tests
 
@@ -126,8 +127,7 @@ WeForge-owned code imports upstream stores, functions and types only from
 ## Code conventions
 
 - Prefer `undefined` over `null`
-- Do not add comments unless explicitly asked. When writing comments,
-  use proper English sentences
+- Write comments in complete English sentences.
 - Ask before adding new dependencies
 
 ### Svelte components
