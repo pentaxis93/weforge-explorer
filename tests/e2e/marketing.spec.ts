@@ -40,6 +40,19 @@ test("landing page is served from / in landing mode", async ({ page }) => {
   );
 });
 
+test("landing page headline leads to the factory", async ({ page }) => {
+  await enableLandingMode(page);
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  const headline = page.getByRole("heading", { level: 1 });
+  await expect(
+    headline.getByRole("link", { name: "software factory" }),
+  ).toHaveAttribute(
+    "href",
+    "/nodes/seed.weforge.build/rad:z2LuffJQq988nTwt4xePkdaD8kpYE",
+  );
+});
+
 test("landing page carries the description and its sections", async ({
   page,
 }) => {

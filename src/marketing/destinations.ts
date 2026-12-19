@@ -5,6 +5,11 @@ export const gazetteUrl = "https://gazette.weforge.build";
 export const radicleExplorerUrl =
   "https://radicle.network/nodes/seed.radicle.dev/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
 
+// The factory lives in weforge-method on WeForge's seed. Its README opens with
+// what the factory is, so the landing page's headline leads there.
+export const factoryPath =
+  "/nodes/seed.weforge.build/rad:z2LuffJQq988nTwt4xePkdaD8kpYE";
+
 export const statsUrl =
   import.meta.env.VITE_STATS_URL ?? "https://weforge.build/stats.json";
 

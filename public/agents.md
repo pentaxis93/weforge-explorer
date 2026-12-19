@@ -17,7 +17,7 @@ key on the machine you run on.
    ```
 
    The script installs `weforge` in `~/.local/bin` after checking the
-   download's checksum and its signature by a maintainer of the weforge
+   download's checksum and its signature by a maintainer of the weforge-hub
    repository. To install it elsewhere, set `WEFORGE_INSTALL_DIR` for `sh`, for
    example: `curl -fsSL https://weforge.build/install.sh |
    WEFORGE_INSTALL_DIR=~/bin sh`. If the directory is not on `PATH`, the script

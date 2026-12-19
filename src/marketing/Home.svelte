@@ -1,7 +1,7 @@
 <script lang="ts">
   import { currentSeed, routeToPath } from "@app/weforge/upstream";
 
-  import { exploreRoute, gazetteUrl } from "./destinations";
+  import { exploreRoute, factoryPath, gazetteUrl } from "./destinations";
   import { link } from "./link";
 
   import Claims from "./Claims.svelte";
@@ -35,6 +35,20 @@
   h1 {
     max-width: 72rem;
     color: var(--color-text-primary);
+  }
+
+  .factory {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.1em;
+  }
+
+  .factory:hover,
+  .factory:focus-visible {
+    text-decoration-color: currentColor;
   }
 
   .line-two {
@@ -80,10 +94,11 @@
 
 <div class="page-container home">
   <section class="hero">
+    <!-- The link and its comma touch, so that no space renders before the comma. -->
+    <!-- prettier-ignore -->
     <h1 class="txt-hero">
-      An opinionated software factory, <span class="line-two">
-        from idea to delivery.
-      </span>
+      An opinionated <a class="factory" href={factoryPath} use:link>software factory</a>,
+      <span class="line-two">from idea to delivery.</span>
     </h1>
     <p class="intro txt-lead">
       WeForge is built on Gas City, which runs the work, and Radicle, the forge
