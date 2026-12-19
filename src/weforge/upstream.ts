@@ -9,5 +9,6 @@ export {
   routeToPath,
   useDefaultNavigation,
 } from "@app/lib/router";
+export { canonicalize } from "@app/lib/utils";
 export { renderRepoAvatar } from "@app/lib/avatar";
 export { searchSeed as currentSeed } from "@app/views/nodes/SeedSelector";

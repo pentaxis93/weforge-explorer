@@ -18,6 +18,7 @@ import { determineSeed } from "@app/views/nodes/SeedSelector";
 import { userRouteToPath, userTitle } from "@app/views/users/router";
 import { exploreReposPath, exploreTitle } from "@app/views/explore/router";
 import { docsTitle, marketingRoute } from "@app/marketing/router";
+import { fragmentTarget } from "@app/weforge/fragment";
 
 export { type Route };
 
@@ -220,7 +221,7 @@ async function navigate(
       return;
     }
     if (hash.length > 1) {
-      const el = document.querySelector(hash);
+      const el = fragmentTarget(hash);
       if (el) {
         const top =
           el.getBoundingClientRect().top +

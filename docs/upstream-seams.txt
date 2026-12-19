@@ -8,7 +8,8 @@ CONTRIBUTING.md  says where the decisions binding WeForge's repositories are rec
 README.md  describes WeForge Explorer instead of Radicle Explorer
 config/custom-environment-variables.json  maps PREFERRED_SEEDS to preferredSeeds, the key the app reads
 index.html  WeForge title, description, icons and font preloads
-package.json  adds the start:landing script
+package-lock.json  records github-slugger as a dependency of the app
+package.json  adds the start:landing script, and github-slugger for README heading ids
 public/app.webmanifest  WeForge name, description and icons
 public/colors.css  WeForge palette
 public/favicon.png  WeForge icon
@@ -31,7 +32,8 @@ src/components/Header.svelte  WeForge mark, wordmark and centred site navigation
 src/components/Logo.svelte  deleted: replaced by Mark.svelte and Wordmark.svelte
 src/env.d.ts  declares VITE_STATS_URL
 src/lib/appearance.ts  the bundled code font is Fira Code, not JetBrains Mono
-src/lib/router.ts  WeForge page titles, and marketing routes reduced to about, pages and terms
+src/lib/markdown.ts  gives README headings GitHub's ids and keeps a relative link's fragment, through src/weforge/readmeLinks.ts
+src/lib/router.ts  WeForge page titles, marketing routes reduced to about, pages and terms, and a fragment found by id through src/weforge/fragment.ts
 src/lib/router/definitions.ts  drops the route types of the deleted marketing pages
 src/modals/ErrorModal.svelte  shows the support address without its mailto: prefix
 src/views/explore/router.ts  Explore titles leave the site name to the router

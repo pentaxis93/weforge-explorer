@@ -10,8 +10,8 @@ import { Marked, Renderer as BaseRenderer } from "marked";
 import { markedEmoji } from "marked-emoji";
 
 import emojis from "@app/lib/emojis";
-import { canonicalize, isUrl } from "@app/lib/utils";
-import { routeToPath } from "@app/lib/router";
+import { headingId, resolveRepoLink } from "@app/weforge/readmeLinks";
+import { isUrl } from "@app/lib/utils";
 
 /**
  * DOMPurify configuration for sanitizing markdown-derived HTML. Pass this as
@@ -93,16 +93,9 @@ export class Renderer extends BaseRenderer {
     this.#route = activeUnloadedRoute;
   }
   // Overwrites the rendering of heading tokens.
-  // Since there are possible non ASCII characters in headings,
-  // we escape them by replacing them with dashes and,
-  // trim eventual dashes on each side of the string.
   heading({ tokens, depth }: Tokens.Heading) {
     const text = this.parser.parseInline(tokens);
-    const escapedText = text
-      // By lowercasing we avoid casing mismatches, between headings and links.
-      .toLowerCase()
-      .replace(/[^\w]+/g, "-")
-      .replace(/^-|-$/g, "");
+    const escapedText = headingId(this, text);
 
     return `<h${depth} id="${escapedText}">${text}</h${depth}>`;
   }
@@ -113,11 +106,7 @@ export class Renderer extends BaseRenderer {
       // By lowercasing we avoid casing mismatches, between headings and links.
       href = href.toLowerCase();
     } else if (this.#route.resource === "repo.source" && !isUrl(href)) {
-      href = routeToPath({
-        ...this.#route,
-        path: canonicalize(href, this.#route.path || "README.md"),
-        route: undefined,
-      });
+      href = resolveRepoLink(href, this.#route);
     }
 
     const attrs = [`href="${escape(href)}"`];
