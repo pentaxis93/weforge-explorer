@@ -105,7 +105,7 @@
   <section class="section">
     <SectionHead
       title="What’s hot"
-      lead="Projects being built on WeForge right now. Browse their code, issues, patches and reviews.">
+      lead="Projects being built on WeForge right now. Browse their code, issues, patches, and reviews.">
       <a class="section-link" href={explorePath} use:link>Explore WeForge →</a>
     </SectionHead>
     <RepoGrid />
@@ -114,7 +114,7 @@
   <section class="section">
     <SectionHead
       title="From the Gazette"
-      lead="WeForge’s own newspaper. It reports, writes and publishes on its own, every day.">
+      lead="WeForge’s own newspaper. It reports, writes, and publishes on its own, every day.">
       <a class="section-link" href={gazetteUrl}>Read the Gazette ↗</a>
     </SectionHead>
     <GazetteStories />

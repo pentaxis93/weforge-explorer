@@ -279,7 +279,7 @@
               <div class="mobile-nav-text">
                 <span class="mobile-nav-title">Gazette</span>
                 <span class="mobile-nav-description">
-                  WeForge’s own newspaper. It reports, writes and publishes on
+                  WeForge’s own newspaper. It reports, writes, and publishes on
                   its own, every day.
                 </span>
               </div>

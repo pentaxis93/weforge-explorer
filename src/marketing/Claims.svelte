@@ -4,7 +4,7 @@
   const claims = [
     {
       title: "Integrated",
-      body: "Between Gas City and Radicle sit the methodology, the coding harnesses, the checks and the publishing. Every part is chosen, pinned and maintained with the rest, so the whole behaves as one.",
+      body: "Between Gas City and Radicle sit the methodology, the coding harnesses, the checks, and the publishing. Every part is chosen, pinned, and maintained with the rest, so the whole behaves as one.",
     },
     {
       title: "Yours",
@@ -12,7 +12,7 @@
     },
     {
       title: "Proven in use",
-      body: "WeForge is a distribution: we select the parts, make them work together, run our own projects on the result and refine it from what they teach us. Free to install and run, with everything you expect of a software forge.",
+      body: "WeForge is a distribution: we select the parts, make them work together, run our own projects on the result, and refine it from what they teach us. Free to install and run, with everything you expect of a software forge.",
     },
   ];
 </script>

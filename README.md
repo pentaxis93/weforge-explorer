@@ -7,9 +7,10 @@ It serves the WeForge landing, About, and Terms pages, the [agents page](public/
 
 This repository's source is on Radicle, at `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy`;
 read it at
-<https://weforge.build/nodes/seed.weforge.build/rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy>.
-GitHub holds a read-only mirror of its main branch and tags at
-<https://github.com/pentaxis93/weforge-explorer>. GitHub is not the forge this
+<https://weforge.build/nodes/seed.weforge.build/rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy>,
+or clone it without credentials from
+<https://seed.weforge.build/zfDzx7HXQQjT1x9ue1iMyHsjydQy.git>. GitHub holds a
+read-only mirror of its main branch and tags. GitHub is not the forge this
 repository is developed with: it takes no issues or pull requests. Propose a
 change, or report a problem, with a patch or an issue on Radicle.
 

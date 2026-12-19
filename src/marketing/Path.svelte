@@ -17,7 +17,7 @@
     {
       numeral: "03",
       title: "Build",
-      body: "Sessions work the plan side by side, each in its own worktree. Every task is claimed, done and closed in the open.",
+      body: "Sessions work the plan side by side, each in its own worktree. Every task is claimed, done, and closed in the open.",
     },
     {
       numeral: "04",
@@ -27,7 +27,7 @@
     {
       numeral: "05",
       title: "Deliver",
-      body: "One door merges. Deploys, releases and the published record follow as steps of the same work, not as afterthoughts.",
+      body: "One door merges. Deploys, releases, and the published record follow as steps of the same work, not as afterthoughts.",
     },
   ];
 </script>

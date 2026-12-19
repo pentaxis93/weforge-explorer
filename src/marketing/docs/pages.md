@@ -87,7 +87,7 @@ Relative links work under every name; an absolute link goes to the address you
 wrote. Keep the derived address as the permanent one: it stays with the
 repository when a label changes hands.
 
-A label is one to sixty-three lowercase ASCII letters, digits or hyphens,
+A label is one to sixty-three lowercase ASCII letters, digits, or hyphens,
 starts and ends with a letter or digit, contains no dot, and has no hyphens
 in both its third and fourth positions. Pages trims whitespace and
 lowercases it. Each repository may choose one label, and claiming a free
@@ -132,7 +132,7 @@ several declare it, the one the record names publishes there.
 
 Anyone can read a repository's Pages status at
 `https://pages.weforge.build/status/rad:<rid>.json`: each derived address,
-label and domain with its state, its `pages` commit and the reason for it.
+label, and domain with its state, its `pages` commit, and the reason for it.
 `weforge status` reads it; it ships only in the release candidate `0.2.0-rc.1`,
 installed with the `install.sh` at
 `https://weforge.build/releases/weforge/0.2.0-rc.1/`, and the release `0.1.0`
