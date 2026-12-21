@@ -52,14 +52,12 @@
 </style>
 
 <div class="why">
-  <h2 class="txt-section">Why WeForge</h2>
-  <p class="first txt-title-l">
-    Because we are strong when we can trust each other.
-  </p>
+  <h2 class="txt-section">Why Radicle</h2>
+  <p class="first txt-title-l">A repository that carries its own record.</p>
   <p class="rest txt-lead">
-    A forge where what is made is trust as much as code. Built on Radicle, so
-    that no server, ours included, has to be trusted with your code or your
-    reputation.
+    On Radicle, a repository holds its issues, patches, and reviews beside its
+    code, each signed by the key that made it. Any node can keep a copy and
+    check every signature, so the forge’s record does not depend on our server.
   </p>
   <a class="section-link" href={aboutPath} use:link>The longer story →</a>
 </div>

@@ -4,15 +4,14 @@
   import { exploreRoute, factoryPath, gazetteUrl } from "./destinations";
   import { link } from "./link";
 
-  import Claims from "./Claims.svelte";
+  import Credits from "./Credits.svelte";
   import GazetteStories from "./GazetteStories.svelte";
-  import GetStarted from "./GetStarted.svelte";
   import Meta from "./Meta.svelte";
   import Path from "./Path.svelte";
   import RepoGrid from "./RepoGrid.svelte";
   import SectionHead from "./SectionHead.svelte";
   import SiteStats from "./SiteStats.svelte";
-  import Why from "./Why.svelte";
+  import WhyRadicle from "./WhyRadicle.svelte";
 
   let explorePath: string;
 
@@ -66,6 +65,25 @@
     text-wrap: balance;
   }
 
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 2rem;
+  }
+
+  .hero-links a {
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--color-border-strong);
+    color: var(--color-text-primary);
+    font: var(--txt-body);
+    font-weight: 500;
+  }
+
+  .hero-links a:hover {
+    border-color: var(--color-text-primary);
+  }
+
   .section {
     padding: 6rem var(--marketing-inline-gap);
     border-top: 1px solid var(--color-border-subtle);
@@ -97,15 +115,18 @@
     <!-- The link and its comma touch, so that no space renders before the comma. -->
     <!-- prettier-ignore -->
     <h1 class="txt-hero">
-      An opinionated <a class="factory" href={factoryPath} use:link>software factory</a>,
-      <span class="line-two">from idea to delivery.</span>
+      Our own <a class="factory" href={factoryPath} use:link>software factory</a>,
+      <span class="line-two">and the forge where its work lives.</span>
     </h1>
     <p class="intro txt-lead">
-      WeForge is built on Gas City, which runs the work, and Radicle, the forge
-      that holds it. We bring the tools and the workflow together so you can
-      take a project from the first idea to verified delivery.
+      Coding agents on Gas City take each change from design to verified
+      delivery. Its code, issues, patches, and reviews are kept here in public,
+      on Radicle, and the Gazette reports on the work every day.
     </p>
-    <GetStarted />
+    <nav class="hero-links" aria-label="The forge">
+      <a href={explorePath} use:link>Explore the forge →</a>
+      <a href={gazetteUrl}>Read the Gazette ↗</a>
+    </nav>
     <SiteStats />
   </section>
 
@@ -114,14 +135,16 @@
   </section>
 
   <section class="section">
-    <Claims />
+    <Credits />
   </section>
 
   <section class="section">
     <SectionHead
-      title="What’s hot"
-      lead="Projects being built on WeForge right now. Browse their code, issues, patches, and reviews.">
-      <a class="section-link" href={explorePath} use:link>Explore WeForge →</a>
+      title="On the forge"
+      lead="Our repositories on Radicle. Read their code, issues, patches, and reviews.">
+      <a class="section-link" href={explorePath} use:link>
+        Explore the forge →
+      </a>
     </SectionHead>
     <RepoGrid />
   </section>
@@ -136,6 +159,6 @@
   </section>
 
   <section class="section">
-    <Why />
+    <WhyRadicle />
   </section>
 </div>

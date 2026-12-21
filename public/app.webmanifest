@@ -2,7 +2,7 @@
   "id": "radicle-explorer",
   "name": "WeForge",
   "short_name": "WeForge",
-  "description": "WeForge is an opinionated software factory built on Gas City and Radicle: the tools and the workflow to take a project from idea to delivery.",
+  "description": "WeForge is our own software factory, and the public forge on Radicle where its work lives.",
   "start_url": "/",
   "icons": [
     {

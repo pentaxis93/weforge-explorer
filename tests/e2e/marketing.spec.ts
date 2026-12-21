@@ -1,7 +1,7 @@
 import { expect, test } from "@tests/support/fixtures.js";
 
 const description =
-  "WeForge is an opinionated software factory built on Gas City and Radicle: the tools and the workflow to take a project from idea to delivery.";
+  "WeForge is our own software factory, and the public forge on Radicle where its work lives.";
 const aboutDescription =
   "Why WeForge exists: a software factory built so that useful work outlasts whoever did it, and trust grows from a record anyone can check.";
 
@@ -22,7 +22,7 @@ test("landing page is served from / in landing mode", async ({ page }) => {
 
   await expect(
     page.getByRole("heading", {
-      name: "An opinionated software factory, from idea to delivery.",
+      name: "Our own software factory, and the forge where its work lives.",
     }),
   ).toBeVisible();
   const siteNav = page.getByRole("navigation", { name: "Site" });
@@ -63,9 +63,9 @@ test("landing page carries the description and its sections", async ({
   await expect(descriptions.first()).toHaveAttribute("content", description);
   await expect(descriptions.last()).toHaveAttribute("content", description);
   for (const title of [
-    "From idea to delivery",
-    "One maintained whole",
-    "Why WeForge",
+    "How a change goes through",
+    "Built on independent work",
+    "Why Radicle",
   ]) {
     await expect(
       page.getByRole("heading", { level: 2, name: title, exact: true }),
@@ -158,21 +158,38 @@ test("marketing routes are not found without landing mode", async ({
   await expect(page.getByText("Page not found")).toBeVisible();
 });
 
-test("landing page gives the install command", async ({ page }) => {
+test("landing page invites no one in", async ({ page }) => {
   await enableLandingMode(page);
   await page.goto("/", { waitUntil: "networkidle" });
 
-  await page.getByRole("tab", { name: "Do it yourself" }).click();
-  const panel = page.getByRole("tabpanel", { name: "Do it yourself" });
   await expect(
-    panel.getByText("curl -fsSL https://weforge.build/install.sh | sh"),
+    page.getByRole("heading", { level: 2, name: "On the forge" }),
   ).toBeVisible();
-  await expect(
-    panel.getByText(
-      "Runs on x86_64 Linux, and on Windows in WSL2. ARM64 Linux and macOS builds are untested.",
-    ),
-  ).toBeVisible();
-  await expect(
-    panel.getByRole("link", { name: "View install script →" }),
-  ).toHaveAttribute("href", "/install.sh");
+  const body = page.locator("body");
+  for (const text of [
+    "Get started",
+    "weforge init",
+    "install.sh",
+    "Your project next",
+  ]) {
+    await expect(body).not.toContainText(text);
+  }
+  await expect(page.locator('a[href="/agents.md"]')).toHaveCount(0);
+});
+
+test("landing page credits the projects it is built on", async ({ page }) => {
+  await enableLandingMode(page);
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  for (const [name, href] of [
+    ["Gas City ↗", "https://github.com/gastownhall/gascity"],
+    ["Beads ↗", "https://github.com/gastownhall/beads"],
+    ["Superpowers ↗", "https://github.com/obra/superpowers"],
+    ["Radicle ↗", "https://radicle.dev"],
+  ]) {
+    await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute(
+      "href",
+      href,
+    );
+  }
 });

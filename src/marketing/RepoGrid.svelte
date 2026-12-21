@@ -10,7 +10,6 @@
 
   import { link } from "./link";
 
-  import CopyCommand from "./CopyCommand.svelte";
   import { formatCount } from "./stats";
 
   type HotRepo = {
@@ -22,7 +21,7 @@
     avatar: string;
   };
 
-  const maxRepos = 5;
+  const maxRepos = 6;
 
   let repos: HotRepo[] = [];
   let loaded = false;
@@ -166,20 +165,6 @@
     margin-top: auto;
   }
 
-  .next {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.75rem;
-    padding: 1.375rem;
-    border: 1px dashed var(--color-border-strong);
-    border-radius: 0.75rem;
-  }
-
-  .next-title {
-    color: var(--color-text-secondary);
-  }
-
   @media (max-width: 56rem) {
     .grid {
       grid-template-columns: 1fr;
@@ -194,7 +179,7 @@
 </style>
 
 {#if loaded}
-  <ul class="grid" style:--columns={Math.min(repos.length + 1, 3)}>
+  <ul class="grid" style:--columns={Math.min(repos.length, 3)}>
     {#each repos as repo (repo.rid)}
       <li>
         <a class="card" href={repo.path} use:link>
@@ -221,9 +206,5 @@
         </a>
       </li>
     {/each}
-    <li class="next">
-      <span class="next-title txt-title-m">Your project next</span>
-      <CopyCommand command="weforge init my-project" prompt />
-    </li>
   </ul>
 {/if}

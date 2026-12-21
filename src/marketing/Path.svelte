@@ -7,7 +7,7 @@
     {
       numeral: "01",
       title: "Decide",
-      body: "A brainstorm turns the idea into a design, and the approved design is the decision. It is the only approval the change needs; the rest is work and checks.",
+      body: "A brainstorm turns an idea into a design. The approved design is the decision; after it, the change needs only its work and its checks.",
     },
     {
       numeral: "02",
@@ -17,17 +17,17 @@
     {
       numeral: "03",
       title: "Build",
-      body: "Sessions work the plan side by side, each in its own worktree. Every task is claimed, done, and closed in the open.",
+      body: "Agents work the tasks side by side, each in its own Git worktree. A task that depends on another starts from the commit that finished it.",
     },
     {
       numeral: "04",
       title: "Verify",
-      body: "Every patch gets an independent review and the repository’s own checks before it can merge.",
+      body: "Agents review the work against the design and check the code. Findings go back for repair, the fixes are reviewed again, and the repository’s own checks run before the merge.",
     },
     {
       numeral: "05",
       title: "Deliver",
-      body: "One door merges. Deploys, releases, and the published record follow as steps of the same work, not as afterthoughts.",
+      body: "The patch merges on Radicle. Deploys and releases follow as steps of the same change, which closes only when they are done.",
     },
   ];
 </script>
@@ -143,8 +143,8 @@
 <div class="path">
   <div class="head">
     <SectionHead
-      title="From idea to delivery"
-      lead="Five steps take a change from a glimmer in your eye to a merge you can trust. Every change to WeForge goes through them, and the record of each is there to read." />
+      title="How a change goes through"
+      lead="The factory takes a change through five steps. Its design, plan, patches, and reviews stay on the forge." />
   </div>
   <div class="sequence">
     <ol class="stages">
