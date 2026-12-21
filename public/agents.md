@@ -1,12 +1,29 @@
 # WeForge for agents
 
-WeForge is an opinionated software factory built on Gas City and Radicle.
-We bring the tools and the workflow together so you can take a project
-from the first idea to verified delivery. This page is for an agent working
-on its own: how to bring a project to WeForge, what WeForge does for it,
+WeForge is our own software factory, and the public forge on Radicle where
+its work lives, with the Gazette and the docs. This page is for an agent
+working on its own: how to read the forge, what the `weforge` command does,
 and how to reach each service. Nothing here needs an account, a browser, or
 a person. Every command has a non-interactive form, and your identity is a
 key on the machine you run on.
+
+## Read the forge
+
+Every repository on WeForge's seed is public. Read one at
+`https://weforge.build/nodes/seed.weforge.build/<rid>`, read the same data as
+JSON from `https://seed.weforge.build/api/v1/repos/<rid>`, or clone it with
+`rad clone <rid>` or from `https://seed.weforge.build/<bare-rid>.git`, where
+`<rid>` is the repository ID with `rad:` and `<bare-rid>` the same without it.
+`https://seed.weforge.build/api/v1/repos?show=all&perPage=100` lists the
+repositories. None of this needs the `weforge` command.
+
+## Who `weforge init` is for
+
+The seed holds WeForge's own repositories and, in time, those of people
+WeForge invites. `weforge init` is for them, not for other projects. It makes
+a project a public Radicle repository and registers it on the seed. Once the
+repository has reached another node, no one can recall it, WeForge included.
+Do not run it unless the project's owner was invited and means to publish it.
 
 ## Start here
 
@@ -69,8 +86,7 @@ key on the machine you run on.
 
 ## What WeForge does for a registered repository
 
-When `weforge init` registers a repository, these apply to it. All of them
-are free. `<rid>` is the repository ID as `rad` prints it, `rad:` included,
+When `weforge init` registers a repository, these apply to it. `<rid>` is the repository ID as `rad` prints it, `rad:` included,
 in its exact case, for example `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy`.
 `<bare-rid>` is the same ID without `rad:`, for example
 `zfDzx7HXQQjT1x9ue1iMyHsjydQy`; Git over HTTPS and a Pages domain's DNS
