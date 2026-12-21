@@ -226,7 +226,7 @@
               <div class="mobile-nav-text">
                 <span class="mobile-nav-title">WeForge</span>
                 <span class="mobile-nav-description">
-                  An opinionated software factory, from idea to delivery.
+                  Our own software factory, and the forge where its work lives.
                 </span>
               </div>
             </a>
@@ -254,7 +254,7 @@
               <div class="mobile-nav-text">
                 <span class="mobile-nav-title">Explore</span>
                 <span class="mobile-nav-description">
-                  Browse the projects living on WeForge.
+                  Browse the repositories on the forge.
                 </span>
               </div>
             </a>
@@ -268,7 +268,7 @@
               <div class="mobile-nav-text">
                 <span class="mobile-nav-title">Pages</span>
                 <span class="mobile-nav-description">
-                  Publish a static site from a repository under your domain.
+                  How a repository’s static site is served under its own domain.
                 </span>
               </div>
             </a>

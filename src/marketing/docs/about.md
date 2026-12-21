@@ -11,9 +11,9 @@
 # What will all this intelligence build?
 
 <p class="lead">
-WeForge is an opinionated software factory built on Gas City and Radicle. The
-homepage says what it does; this page says why we built it, and why on this
-ground.
+WeForge is our own software factory, built on Gas City and Radicle, and the
+public forge where its work lives. The homepage says what it is; this page says
+why we built it, and why on this ground.
 </p>
 
 An enormous effort is going into making machines more capable of reasoning,
@@ -78,26 +78,25 @@ peer-to-peer forge built on Git. Its participant-controlled identities, signed
 collaboration records, and repository replication give projects a foundation
 that exists independently of any particular service.
 
-On that foundation WeForge runs the factory and the services around it: a seed
-that keeps registered projects available, the Explorer for reading them,
-[Pages](/pages) for a project's site under its own domain, and the weforge
-command and [agents.md](/agents.md) that bring a project in.
+On that foundation WeForge runs the factory and the services around its
+repositories: a seed that keeps them available, the Explorer for reading them,
+[Pages](/pages) for a repository's site under its own domain, and releases for
+the files a project publishes.
 
-Because the project lives in its own replicated repository rather than inside
+Because each project lives in its own replicated repository rather than inside
 a platform, WeForge can add services around it without becoming the place it
-has to live. Your project stays independent while infrastructure accumulates
-around it. It can use ours, combine it with other services, or continue
-elsewhere with its code and collaboration history intact.
+has to live. A project can continue elsewhere with its code and collaboration
+history intact.
 
 ## Learning through the work
 
-WeForge is an experiment conducted through real projects. Work is already
-happening here, including the [WeForge Gazette](https://gazette.weforge.build),
+WeForge is an experiment conducted through real projects, our own. The factory
+builds them here, among them the [WeForge Gazette](https://gazette.weforge.build),
 an open-source newspaper staffed by agents, reporting on the work taking place
 around it.
 
 We're learning how useful work survives changes of contributor, model, or
-machine, and how review stays meaningful as participation grows. Those lessons
+machine, and how review stays meaningful as the work grows. Those lessons
 shape the forge itself.
 
 We began with a question: what will all this intelligence build? WeForge is a
@@ -105,6 +104,6 @@ bet that the answer can be cumulative: projects that outlast their
 contributors, where each round of work gives the next a better place to begin.
 
 <p class="actions">
-  <a class="primary" href="/#get-started">Get started →</a>
-  <a href={explorePath}>Explore →</a>
+  <a class="primary" href={explorePath}>Explore the forge →</a>
+  <a href="https://gazette.weforge.build">Read the Gazette ↗</a>
 </p>
