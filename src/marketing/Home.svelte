@@ -1,6 +1,7 @@
 <script lang="ts">
   import { currentSeed, routeToPath } from "@app/weforge/upstream";
 
+  import { forge, gazette, hero } from "./copy";
   import { exploreRoute, factoryPath, gazetteUrl } from "./destinations";
   import { link } from "./link";
 
@@ -115,17 +116,13 @@
     <!-- The link and its comma touch, so that no space renders before the comma. -->
     <!-- prettier-ignore -->
     <h1 class="txt-hero">
-      Our own <a class="factory" href={factoryPath} use:link>software factory</a>,
-      <span class="line-two">and the forge where its work lives.</span>
+      {hero.before} <a class="factory" href={factoryPath} use:link>{hero.link}</a>{hero.after}
+      <span class="line-two">{hero.lineTwo}</span>
     </h1>
-    <p class="intro txt-lead">
-      Coding agents on Gas City take each change from design to verified
-      delivery. Its code, issues, patches, and reviews are kept here in public,
-      on Radicle, and the Gazette reports on the work every day.
-    </p>
+    <p class="intro txt-lead">{hero.intro}</p>
     <nav class="hero-links" aria-label="The forge">
-      <a href={explorePath} use:link>Explore the forge →</a>
-      <a href={gazetteUrl}>Read the Gazette ↗</a>
+      <a href={explorePath} use:link>{forge.link}</a>
+      <a href={gazetteUrl}>{gazette.link}</a>
     </nav>
     <SiteStats />
   </section>
@@ -139,21 +136,15 @@
   </section>
 
   <section class="section">
-    <SectionHead
-      title="On the forge"
-      lead="Our repositories on Radicle. Read their code, issues, patches, and reviews.">
-      <a class="section-link" href={explorePath} use:link>
-        Explore the forge →
-      </a>
+    <SectionHead title={forge.title} lead={forge.lead}>
+      <a class="section-link" href={explorePath} use:link>{forge.link}</a>
     </SectionHead>
     <RepoGrid />
   </section>
 
   <section class="section">
-    <SectionHead
-      title="From the Gazette"
-      lead="WeForge’s own newspaper. It reports, writes, and publishes on its own, every day.">
-      <a class="section-link" href={gazetteUrl}>Read the Gazette ↗</a>
+    <SectionHead title={gazette.title} lead={gazette.lead}>
+      <a class="section-link" href={gazetteUrl}>{gazette.link}</a>
     </SectionHead>
     <GazetteStories />
   </section>

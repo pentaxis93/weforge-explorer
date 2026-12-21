@@ -1,37 +1,7 @@
 <script lang="ts">
-  import { radicleExplorerUrl } from "./destinations";
+  import { credits } from "./copy";
 
   import SectionHead from "./SectionHead.svelte";
-
-  // The independent projects WeForge is assembled from, in the order a change
-  // meets them.
-  const parts = [
-    {
-      name: "Gas City",
-      url: "https://github.com/gastownhall/gascity",
-      body: "Runs the coding agents and coordinates their work across repositories.",
-    },
-    {
-      name: "Beads",
-      url: "https://github.com/gastownhall/beads",
-      body: "Tracks the work, in an issue tracker stored in Dolt.",
-    },
-    {
-      name: "Superpowers",
-      url: "https://github.com/obra/superpowers",
-      body: "The development methodology the factory follows for design and implementation.",
-    },
-    {
-      name: "Radicle",
-      url: "https://radicle.dev",
-      body: "The peer-to-peer forge, built on Git, that holds the code, issues, patches, and reviews.",
-    },
-    {
-      name: "Radicle Explorer",
-      url: radicleExplorerUrl,
-      body: "The base of this site, and of its browser for the forge’s repositories.",
-    },
-  ];
 </script>
 
 <style>
@@ -78,11 +48,9 @@
   }
 </style>
 
-<SectionHead
-  title="Built on independent work"
-  lead="WeForge is assembled from projects that other people make and maintain. We choose the parts, pin their versions, and keep them working together." />
+<SectionHead title={credits.title} lead={credits.lead} />
 <ul class="parts">
-  {#each parts as part}
+  {#each credits.parts as part}
     <li class="part">
       <h3 class="txt-title-m"><a href={part.url}>{part.name} ↗</a></h3>
       <p class="txt-body">{part.body}</p>

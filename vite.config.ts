@@ -4,6 +4,7 @@ import { defineConfig } from "vitest/config";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 
 import { assets } from "./vite-plugin-assets";
+import { plainText } from "./vite-plugin-plain-text";
 
 export default defineConfig({
   define: {
@@ -16,6 +17,7 @@ export default defineConfig({
   },
   plugins: [
     assets(),
+    plainText(),
     svelte({
       extensions: [".svelte", ".md"],
       // Reference: https://github.com/sveltejs/vite-plugin-svelte/issues/270#issuecomment-1033190138

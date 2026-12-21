@@ -50,3 +50,4 @@ tests/e2e/repo.spec.ts  expects the Set up WeForge wording
 tests/e2e/router.spec.ts  expects WeForge page titles and reaches the node page through the site navigation
 tests/e2e/search.spec.ts  opens the search from its header button, since the site navigation holds the centre of the header
 tests/e2e/theme.spec.ts  expects the WeForge palette and Fira Code
+vite.config.ts  builds the marketing pages' text into their served HTML through vite-plugin-plain-text.ts

@@ -12,6 +12,7 @@
     pagesRoute,
     termsRoute,
   } from "./destinations";
+  import { agentsPath } from "./copy";
 
   let explorePath: string;
 
@@ -51,6 +52,11 @@
     color: var(--color-text-primary);
   }
 
+  .footer .footer-links a.agents {
+    font-family: "Fira Code", ui-monospace, monospace;
+    font-weight: 400;
+  }
+
   @media (max-width: 44rem) {
     .footer {
       flex-direction: column;
@@ -67,6 +73,7 @@
     <a href={explorePath} use:link>Explore</a>
     <a href={routeToPath(pagesRoute)} use:link>Pages</a>
     <a href={routeToPath(termsRoute)} use:link>Terms</a>
+    <a class="agents" href={agentsPath}>agents.md</a>
     <a href={gazetteUrl}>Gazette</a>
   </nav>
 </footer>

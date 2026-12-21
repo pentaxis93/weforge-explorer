@@ -1,6 +1,7 @@
 <script lang="ts">
   import { routeToPath } from "@app/weforge/upstream";
 
+  import { whyRadicle } from "./copy";
   import { aboutRoute } from "./destinations";
   import { link } from "./link";
 
@@ -52,12 +53,8 @@
 </style>
 
 <div class="why">
-  <h2 class="txt-section">Why Radicle</h2>
-  <p class="first txt-title-l">A repository that carries its own record.</p>
-  <p class="rest txt-lead">
-    On Radicle, a repository holds its issues, patches, and reviews beside its
-    code, each signed by the key that made it. Any node can keep a copy and
-    check every signature, so the forge’s record does not depend on our server.
-  </p>
+  <h2 class="txt-section">{whyRadicle.title}</h2>
+  <p class="first txt-title-l">{whyRadicle.first}</p>
+  <p class="rest txt-lead">{whyRadicle.rest}</p>
   <a class="section-link" href={aboutPath} use:link>The longer story →</a>
 </div>

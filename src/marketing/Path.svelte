@@ -1,35 +1,8 @@
 <script lang="ts">
+  import { path } from "./copy";
   import { link } from "./link";
 
   import SectionHead from "./SectionHead.svelte";
-
-  const stages = [
-    {
-      numeral: "01",
-      title: "Decide",
-      body: "A brainstorm turns an idea into a design. The approved design is the decision; after it, the change needs only its work and its checks.",
-    },
-    {
-      numeral: "02",
-      title: "Plan",
-      body: "The design becomes a plan: tasks small enough for one session to finish, in the order they depend on each other.",
-    },
-    {
-      numeral: "03",
-      title: "Build",
-      body: "Agents work the tasks side by side, each in its own Git worktree. A task that depends on another starts from the commit that finished it.",
-    },
-    {
-      numeral: "04",
-      title: "Verify",
-      body: "Agents review the work against the design and check the code. Findings go back for repair, the fixes are reviewed again, and the repository’s own checks run before the merge.",
-    },
-    {
-      numeral: "05",
-      title: "Deliver",
-      body: "The patch merges on Radicle. Deploys and releases follow as steps of the same change, which closes only when they are done.",
-    },
-  ];
 </script>
 
 <style>
@@ -142,13 +115,11 @@
 
 <div class="path">
   <div class="head">
-    <SectionHead
-      title="How a change goes through"
-      lead="The factory takes a change through five steps. Its design, plan, patches, and reviews stay on the forge." />
+    <SectionHead title={path.title} lead={path.lead} />
   </div>
   <div class="sequence">
     <ol class="stages">
-      {#each stages as stage}
+      {#each path.stages as stage}
         <li class="stage">
           <span class="numeral" aria-hidden="true">{stage.numeral}</span>
           <h3 class="txt-title-m">{stage.title}</h3>

@@ -174,7 +174,54 @@ test("landing page invites no one in", async ({ page }) => {
   ]) {
     await expect(body).not.toContainText(text);
   }
-  await expect(page.locator('a[href="/agents.md"]')).toHaveCount(0);
+  await expect(
+    page
+      .getByRole("navigation", { name: "Footer" })
+      .getByRole("link", { name: "agents.md" }),
+  ).toHaveAttribute("href", "/agents.md");
+});
+
+test("served HTML carries each marketing page's text", async ({ request }) => {
+  for (const [path, text] of [
+    ["/", "Our own"],
+    ["/", "and the forge where its work lives."],
+    ["/", "Built on independent work"],
+    ["/about", "What will all this intelligence build?"],
+    ["/pages", "WeForge Pages"],
+    ["/terms", "Terms and Privacy"],
+  ]) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain(text);
+    expect(html).toContain('<a href="/agents.md">agents.md</a>');
+  }
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the landing and About pages read as text", async ({ page }) => {
+    await page.goto("/");
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "Our own software factory, and the forge where its work lives.",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Why Radicle" }),
+    ).toBeVisible();
+
+    await page.goto("/about");
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "What will all this intelligence build?",
+      }),
+    ).toBeVisible();
+    await expect(page).toHaveTitle("About WeForge");
+  });
 });
 
 test("landing page credits the projects it is built on", async ({ page }) => {
