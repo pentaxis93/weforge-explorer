@@ -127,11 +127,8 @@
         </li>
       {/each}
     </ol>
-    <a
-      class="section-link"
-      href="/nodes/seed.weforge.build/rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy/patches"
-      use:link>
-      Read this site’s own record →
+    <a class="section-link" href={path.record.href} use:link>
+      {path.record.text}
     </a>
   </div>
 </div>

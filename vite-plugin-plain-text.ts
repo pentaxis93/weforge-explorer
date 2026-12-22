@@ -19,16 +19,44 @@ import {
 
 // The site is a single-page app, so its served HTML held only a title, a
 // description and a notice that JavaScript is off. This plugin writes each
-// marketing page's text into the HTML the server sends, inside <noscript>:
-// the landing page into index.html, and each docs page into <page>.html,
-// which the server returns for /<page> (the seed's Caddy tries {path}.html
-// before it falls back to index.html). A reader without JavaScript, and an
-// agent that fetches the page, read the page's words; a browser running
-// scripts ignores <noscript>, so the app is unchanged.
+// marketing page's text into the HTML the server sends, in place of the
+// body's <noscript> notice: the landing page into index.html, and each docs
+// page into <page>.html, which the server returns for /<page> (the seed's
+// Caddy tries {path}.html before it falls back to index.html). It also
+// replaces the head's <noscript> style, which centred the notice in the
+// window, with one that sets the text as a readable page. A reader without
+// JavaScript, and an agent that fetches the page, read the page's words; a
+// browser running scripts ignores <noscript>, so the app is unchanged.
 
 const docsPages = ["about", "pages", "terms"] as const;
 
-const noscriptPattern = /<noscript>[\s\S]*?<\/noscript>/;
+// The <noscript> that follows <body>, not the one in <head>.
+const bodyNoscriptPattern =
+  /(<body\b[^>]*>[\s\S]*?)<noscript>[\s\S]*?<\/noscript>/;
+
+const headNoscriptPattern =
+  /<noscript>\s*<style>[\s\S]*?<\/style>\s*<\/noscript>(?=[\s\S]*<\/head>)/;
+
+const plainTextStyle = `<noscript>
+      <style>
+        .plain-text {
+          max-width: 42rem;
+          margin: 0 auto;
+          padding: 1.5rem 1rem 4rem;
+          line-height: 1.6;
+        }
+        .plain-text nav {
+          line-height: 2.75rem;
+        }
+        .plain-text a {
+          color: var(--color-text-brand);
+          text-decoration: underline;
+        }
+        .plain-text li {
+          margin-block: 0.75rem;
+        }
+      </style>
+    </noscript>`;
 
 function escape(text: string): string {
   return text
@@ -77,12 +105,13 @@ export function landingText(): string {
     .join("\n");
   return wrap(`<h1>${escape(hero.before)} ${link(factoryPath, hero.link)}${escape(hero.after)} ${escape(hero.lineTwo)}</h1>
 <p>${escape(hero.intro)}</p>
-<p>${link(forgePath, forge.link)} ${link(gazetteUrl, gazette.link)}</p>
+<p>${link(forgePath, forge.link)} · ${link(gazetteUrl, gazette.link)}</p>
 <h2>${escape(changePath.title)}</h2>
 <p>${escape(changePath.lead)}</p>
 <ol>
 ${stages}
 </ol>
+<p>${link(changePath.record.href, changePath.record.text)}</p>
 <h2>${escape(credits.title)}</h2>
 <p>${escape(credits.lead)}</p>
 <ul>
@@ -139,10 +168,15 @@ export function withText(
   title?: string,
   description?: string,
 ): string {
-  if (!noscriptPattern.test(html)) {
-    throw new Error("index.html holds no <noscript> to fill");
+  if (!bodyNoscriptPattern.test(html)) {
+    throw new Error("index.html holds no <noscript> in its body to fill");
   }
-  let result = html.replace(noscriptPattern, () => text);
+  if (!headNoscriptPattern.test(html)) {
+    throw new Error("index.html holds no <noscript> style in its head");
+  }
+  let result = html
+    .replace(headNoscriptPattern, () => plainTextStyle)
+    .replace(bodyNoscriptPattern, (_match, before: string) => before + text);
   if (title !== undefined) {
     result = result.replace(
       /<title>[^<]*<\/title>/,

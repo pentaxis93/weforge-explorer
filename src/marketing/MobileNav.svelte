@@ -240,7 +240,7 @@
               <div class="mobile-nav-text">
                 <span class="mobile-nav-title">About</span>
                 <span class="mobile-nav-description">
-                  Why WeForge exists and why it runs on Radicle.
+                  The choices behind WeForge, and why it runs on Radicle.
                 </span>
               </div>
             </a>

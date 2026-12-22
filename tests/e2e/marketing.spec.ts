@@ -3,7 +3,7 @@ import { expect, test } from "@tests/support/fixtures.js";
 const description =
   "WeForge is our own software factory, and the public forge on Radicle where its work lives.";
 const aboutDescription =
-  "Why WeForge exists: a software factory built so that useful work outlasts whoever did it, and trust grows from a record anyone can check.";
+  "What WeForge is, the choices it is built on, and the technical reasons it runs on Radicle.";
 
 // The marketing site is only served when a deployment opts in via
 // `homepage: "landing"`. Tests set it through the runtime config channel
@@ -141,7 +141,9 @@ test("mobile navigation menu links between marketing pages", async ({
   await menuButton.click();
 
   const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
-  await mobileNav.getByRole("link", { name: /^About Why WeForge/ }).click();
+  await mobileNav
+    .getByRole("link", { name: /^About The choices behind WeForge/ })
+    .click();
 
   await expect(page).toHaveURL("/about");
   await expect(
@@ -193,33 +195,46 @@ test("served HTML carries each marketing page's text", async ({ request }) => {
     const response = await request.get(path);
     expect(response.status()).toBe(200);
     const html = await response.text();
-    expect(html).toContain(text);
-    expect(html).toContain('<a href="/agents.md">agents.md</a>');
+    const body = html.slice(html.indexOf("<body"));
+    expect(body).toContain(text);
+    expect(body).toContain('<a href="/agents.md">agents.md</a>');
+    expect(html).not.toContain("Javascript not enabled");
   }
 });
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the landing and About pages read as text", async ({ page }) => {
+  for (const [path, heading] of [
+    ["/", "Our own software factory, and the forge where its work lives."],
+    ["/about", "What will all this intelligence build?"],
+    ["/pages", "WeForge Pages"],
+    ["/terms", "Terms and Privacy"],
+  ]) {
+    test(`${path} reads as text`, async ({ page }) => {
+      await page.goto(path);
+      await expect(
+        page.getByRole("heading", { level: 1, name: heading }),
+      ).toBeVisible();
+      await expect(page.getByRole("main")).toHaveCount(1);
+      await expect(page.locator("body")).not.toContainText(
+        "Javascript not enabled",
+      );
+      await expect(
+        page.getByRole("navigation", { name: "Site" }).getByRole("link", {
+          name: "agents.md",
+        }),
+      ).toHaveAttribute("href", "/agents.md");
+    });
+  }
+
+  test("the landing page's sections and the About title", async ({ page }) => {
     await page.goto("/");
-    await expect(
-      page.getByRole("heading", {
-        level: 1,
-        name: "Our own software factory, and the forge where its work lives.",
-      }),
-    ).toBeVisible();
     await expect(
       page.getByRole("heading", { level: 2, name: "Why Radicle" }),
     ).toBeVisible();
 
     await page.goto("/about");
-    await expect(
-      page.getByRole("heading", {
-        level: 1,
-        name: "What will all this intelligence build?",
-      }),
-    ).toBeVisible();
     await expect(page).toHaveTitle("About WeForge");
   });
 });
@@ -233,6 +248,10 @@ test("landing page credits the projects it is built on", async ({ page }) => {
     ["Beads ↗", "https://github.com/gastownhall/beads"],
     ["Superpowers ↗", "https://github.com/obra/superpowers"],
     ["Radicle ↗", "https://radicle.dev"],
+    [
+      "Radicle Explorer ↗",
+      "https://radicle.network/nodes/seed.radicle.dev/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5",
+    ],
   ]) {
     await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute(
       "href",

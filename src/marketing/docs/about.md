@@ -6,14 +6,14 @@
   $: explorePath = routeToPath(exploreRoute($currentSeed));
 </script>
 
-<Meta title="About WeForge" description="Why WeForge exists: a software factory built so that useful work outlasts whoever did it, and trust grows from a record anyone can check." />
+<Meta title="About WeForge" description="What WeForge is, the choices it is built on, and the technical reasons it runs on Radicle." />
 
 # What will all this intelligence build?
 
 <p class="lead">
 WeForge is our own software factory, built on Gas City and Radicle, and the
-public forge where its work lives. The homepage says what it is; this page says
-why we built it, and why on this ground.
+public forge where its work lives. The homepage says what it is; this page sets
+out the choices it is built on, and the technical reasons it runs on Radicle.
 </p>
 
 An enormous effort is going into making machines more capable of reasoning,

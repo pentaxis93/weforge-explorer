@@ -23,9 +23,10 @@ The seed holds WeForge's own repositories and, in time, those of people
 WeForge invites. `weforge init` is for them, not for other projects. It makes
 a project a public Radicle repository and registers it on the seed. Once the
 repository has reached another node, no one can recall it, WeForge included.
-Do not run it unless the project's owner was invited and means to publish it.
+Do not run it unless the repository is WeForge's own, or its owner was invited
+and means to publish it.
 
-## Start here
+## Register an invited repository
 
 1. Install `weforge`:
 
@@ -197,7 +198,7 @@ missing document means the repository does not declare Pages or the declaration
 was pushed after the last poll. `weforge status` reads it in the release
 candidate `0.2.0-rc.1`, installed with the `install.sh` at
 `https://weforge.build/releases/weforge/0.2.0-rc.1/`; the release `0.1.0` that
-Start here installs does not carry it. The label rules, site files, limits, and
+`install.sh` installs does not carry it. The label rules, site files, limits, and
 cookies are at https://weforge.build/pages.
 
 ## Trust and identity

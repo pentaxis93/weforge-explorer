@@ -22,22 +22,27 @@ export const hero = {
   after: ",",
   lineTwo: "and the forge where its work lives.",
   intro:
-    "Coding agents on Gas City take each change from design to verified delivery. Its code, issues, patches, and reviews are kept here in public, on Radicle, and the Gazette reports on the work every day.",
+    "Coding agents on Gas City take each change from design to verified delivery. The work’s code, issues, patches, and reviews are kept here in public, on Radicle, and the Gazette reports on it every day.",
 };
 
 export const path = {
   title: "How a change goes through",
   lead: "The factory takes a change through five steps. Its design, plan, patches, and reviews stay on the forge.",
+  // This site's own patches, where its changes can be read step by step.
+  record: {
+    text: "Read this site’s own record →",
+    href: `${forgePath}/rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy/patches`,
+  },
   stages: [
     {
       numeral: "01",
       title: "Decide",
-      body: "A brainstorm turns an idea into a design. The approved design is the decision; after it, the change needs only its work and its checks.",
+      body: "A brainstorm turns an idea into a design. Once approved, the design is the decision the rest of the change carries out.",
     },
     {
       numeral: "02",
       title: "Plan",
-      body: "The design becomes a plan: tasks small enough for one session to finish, in the order they depend on each other.",
+      body: "The design becomes a plan: tasks small enough for one session to finish, in the order they depend on each other. The plan is approved before the work starts.",
     },
     {
       numeral: "03",
