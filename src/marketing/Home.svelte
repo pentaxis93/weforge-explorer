@@ -74,6 +74,7 @@
   }
 
   .hero-links a {
+    position: relative;
     padding-bottom: 2px;
     border-bottom: 1px solid var(--color-border-strong);
     color: var(--color-text-primary);
@@ -83,6 +84,13 @@
 
   .hero-links a:hover {
     border-color: var(--color-text-primary);
+  }
+
+  /* A finger's target, larger than the underlined text it covers. */
+  .hero-links a::after {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -0.25rem;
   }
 
   .section {
@@ -95,8 +103,12 @@
       padding: 3rem var(--marketing-inline-gap);
     }
 
-    .line-two {
-      display: inline;
+    .hero h1 {
+      line-height: 1.08;
+    }
+
+    .hero-links {
+      gap: 1rem 2rem;
     }
 
     .intro {

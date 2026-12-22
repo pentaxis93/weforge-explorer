@@ -63,6 +63,17 @@
       align-items: flex-start;
       padding: 2rem var(--marketing-inline-gap) 2.5rem;
     }
+
+    .footer-links {
+      gap: 0 1.75rem;
+    }
+
+    /* A finger's target: each link a full row high. */
+    .footer .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
   }
 </style>
 

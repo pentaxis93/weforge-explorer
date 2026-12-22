@@ -178,7 +178,7 @@
   }
 </style>
 
-{#if loaded}
+{#if loaded && repos.length > 0}
   <ul class="grid" style:--columns={Math.min(repos.length, 3)}>
     {#each repos as repo (repo.rid)}
       <li>
