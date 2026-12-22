@@ -55,6 +55,14 @@ const plainTextStyle = `<noscript>
         .plain-text li {
           margin-block: 0.75rem;
         }
+        .plain-text pre,
+        .plain-text table {
+          display: block;
+          overflow-x: auto;
+        }
+        .plain-text code {
+          overflow-wrap: anywhere;
+        }
       </style>
     </noscript>`;
 

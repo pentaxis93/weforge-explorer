@@ -47,15 +47,31 @@ describe("the served HTML's plain text", () => {
         "utf8",
       );
       const docs = docsText(source);
-      const { html, body } = served(docs.html, docs.title, docs.description);
+      const { html, head, body } = served(
+        docs.html,
+        docs.title,
+        docs.description,
+      );
 
       expect(html).toContain(`<title>${docs.title}</title>`);
+      expect(head).toContain(`content="${docs.description}"`);
       expect(body).toContain('<main class="plain-text">');
       expect(body).not.toContain("<script>");
       expect(body).not.toContain("<Meta");
       expect(html.match(/<main\b/g)).toHaveLength(1);
     },
   );
+
+  test("a docs page's text replaces the landing text, as the build does", () => {
+    // The build writes each docs page from index.html after the landing text
+    // is already in it.
+    const landing = withText(indexHtml, landingText());
+    const html = withText(landing, "<main>docs</main>");
+
+    expect(html.match(/<main\b/g)).toHaveLength(1);
+    expect(html).not.toContain("and the forge where its work lives.");
+    expect(html.match(/\.plain-text \{/g)).toHaveLength(1);
+  });
 
   test("a docs page's unknown Svelte expression is refused", () => {
     expect(() =>
