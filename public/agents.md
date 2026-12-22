@@ -19,12 +19,12 @@ repositories. None of this needs the `weforge` command.
 
 ## Who `weforge init` is for
 
-The seed holds WeForge's own repositories and, in time, those of people
-WeForge invites. `weforge init` is for them, not for other projects. It makes
-a project a public Radicle repository and registers it on the seed. Once the
-repository has reached another node, no one can recall it, WeForge included.
-Do not run it unless the repository is WeForge's own, or its owner was invited
-and means to publish it.
+The seed holds the repositories of WeForge and of its operator's other
+projects and, in time, those of people WeForge invites. `weforge init` is for
+them, not for other projects. It makes a project a public Radicle repository
+and registers it on the seed. Once the repository has reached another node, no
+one can recall it, WeForge included. Do not run it unless the repository is
+WeForge's or its operator's, or its owner was invited and means to publish it.
 
 ## Register an invited repository
 
