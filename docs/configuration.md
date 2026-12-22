@@ -129,6 +129,6 @@ or `$path`. They do not redirect after a seed failure. This Explorer setting is
 separate from the Radicle node's `publicExplorer` setting.
 
 `supportWebsite` supplies the support link in error messages and error modals.
-WeForge uses `mailto:contact@weforge.build`, the contact address on the Terms
-page. A `mailto:` value is shown as the bare address. The application default
+WeForge uses `mailto:contact@weforge.build`, the contact address on the
+Notice page at `/terms`. A `mailto:` value is shown as the bare address. The application default
 stays upstream's community support destination.

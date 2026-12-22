@@ -24,7 +24,7 @@ const docsLoaders = new Map<
 const docsTitles = new Map<DocsPage, string>([
   ["about", "About"],
   ["pages", "Pages"],
-  ["terms", "Terms"],
+  ["terms", "Notice"],
 ]);
 
 export function docsTitle(page: DocsPage): string[] {

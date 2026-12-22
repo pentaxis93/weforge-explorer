@@ -213,7 +213,7 @@ Radicle protocol guide below.
 
 - About WeForge: https://weforge.build/about
 - WeForge Pages: https://weforge.build/pages
-- Terms and privacy: https://weforge.build/terms
+- Notice (what is public, what a visit sends and records): https://weforge.build/terms
 - Radicle: https://radicle.dev
 - Radicle protocol guide: https://radicle.dev/guides/protocol
 - Radicle user guide: https://radicle.dev/guides/user

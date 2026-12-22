@@ -83,7 +83,7 @@ const siteLinks = [
   link("/about", "About"),
   link(forgePath, "Explore"),
   link("/pages", "Pages"),
-  link("/terms", "Terms"),
+  link("/terms", "Notice"),
   link(agentsPath, "agents.md"),
   link(gazetteUrl, "Gazette"),
 ].join(" · ");

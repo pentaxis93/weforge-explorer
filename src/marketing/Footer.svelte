@@ -83,7 +83,7 @@
     <a href={routeToPath(aboutRoute)} use:link>About</a>
     <a href={explorePath} use:link>Explore</a>
     <a href={routeToPath(pagesRoute)} use:link>Pages</a>
-    <a href={routeToPath(termsRoute)} use:link>Terms</a>
+    <a href={routeToPath(termsRoute)} use:link>Notice</a>
     <a class="agents" href={agentsPath}>agents.md</a>
     <a href={gazetteUrl}>Gazette</a>
   </nav>
