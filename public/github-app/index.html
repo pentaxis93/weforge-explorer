@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The browser itself refuses to load anything from another origin. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'" />
+
+    <title>Connect your factory to GitHub · WeForge</title>
+    <meta
+      name="description"
+      content="Register your own WeForge factory as a GitHub App on your account." />
+
+    <link rel="stylesheet" href="/typography.css" />
+    <link rel="stylesheet" href="/colors.css" />
+    <link rel="stylesheet" href="/index.css" />
+    <link rel="stylesheet" href="/github-app/page.css" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <script type="module" src="/github-app/page.js"></script>
+  </head>
+  <body>
+    <main>
+      <a class="brand" href="/">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="m14 10-2-2-8 8 8 8 8-8-2-2" />
+            <path d="m14 18-2-2 8-8 8 8-8 8-2-2" />
+          </g>
+        </svg>
+        WeForge
+      </a>
+
+      <h1>Connect your factory to GitHub</h1>
+      <p class="lead">
+        This page registers your own WeForge factory as a GitHub App on your
+        account.
+      </p>
+
+      <section id="start">
+        <p>
+          It needs the link your factory makes. In a terminal on your factory’s
+          machine, run
+          <code>weforge-github-register</code>
+          followed by your GitHub username, and open the whole link it prints.
+        </p>
+        <noscript>
+          <p>
+            If you did open that link, turn on JavaScript for this page. It
+            reads the link in your browser, and cannot without it.
+          </p>
+        </noscript>
+      </section>
+
+      <section id="broken" role="alert" hidden>
+        <h2>This link cannot be used</h2>
+        <p>
+          The link is long, and part of it was probably lost before it got here.
+          Copy the whole link again from the terminal where your factory printed
+          it, and open that.
+        </p>
+        <p>If you got the link anywhere else, do not use it.</p>
+      </section>
+
+      <section id="ready" hidden>
+        <p>
+          The button sends GitHub the settings your factory chose for the App.
+          Nothing is created until you press
+          <strong>Create GitHub App</strong>
+          there.
+        </p>
+        <p>
+          Go on only if your own factory’s setup command gave you this link. Use
+          the device where that command is waiting in a terminal, because you
+          may need to copy an address back to it.
+        </p>
+        <form method="post" autocomplete="off">
+          <input type="hidden" name="manifest" />
+          <button type="submit">Continue to GitHub</button>
+        </form>
+
+        <h2>What happens next</h2>
+        <p>You have one hour to finish once you press the button.</p>
+        <ol>
+          <li>
+            On GitHub, check that you are signed in to the account that should
+            own the App. Change the App’s name if you like, then create it. If
+            you had to sign in and GitHub then shows something else, open your
+            link again.
+          </li>
+          <li>
+            GitHub sends you to an address that starts with
+            <code>http://127.0.0.1</code>
+            and is meant for your factory’s machine. In a browser on that
+            machine, the setup command takes over by itself.
+          </li>
+          <li>
+            On a phone or another computer that page will not open, and that is
+            expected. Copy its whole address from the address bar and paste it
+            into the terminal where the setup command is waiting.
+          </li>
+          <li>
+            Paste that address nowhere else: whoever has it could take over your
+            App.
+          </li>
+          <li>
+            The setup command then helps you choose the repositories your
+            factory may work in.
+          </li>
+        </ol>
+
+        <h2>What a GitHub App is</h2>
+        <p>
+          It lets a program work on GitHub under its own name. Your factory’s
+          work there then appears as the factory’s instead of yours, and it can
+          change only the repositories you choose.
+        </p>
+        <p>
+          This page keeps nothing. The settings are in your link, and they leave
+          your browser only when you press the button, for GitHub.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
