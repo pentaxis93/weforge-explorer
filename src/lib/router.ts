@@ -148,8 +148,8 @@ const loadExecutor = mutexExecutor.create();
 async function navigate(
   action: "push" | "replace",
   newRoute: Route,
-  // Optional URL fragment to preserve, so links like `/#get-started`
-  // land on the right section. `routeToPath` builds only the path, so the
+  // Optional URL fragment to preserve, so a link to a section of a page
+  // lands on that section. `routeToPath` builds only the path, so the
   // hash is appended here and picked up by `restoreScroll` below once the
   // view has rendered.
   hash: string = "",

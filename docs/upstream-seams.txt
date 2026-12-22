@@ -38,15 +38,12 @@ src/lib/router/definitions.ts  drops the route types of the deleted marketing pa
 src/modals/ErrorModal.svelte  shows the support address without its mailto: prefix
 src/views/explore/router.ts  Explore titles leave the site name to the router
 src/views/nodes/View.svelte  replaces the Learn more about Radicle link with the Built on Radicle Explorer line and drops the node switcher
-src/views/repos/Header/CloneButton.svelte  points to Set up WeForge instead of radicle.dev
-src/views/repos/Header/SeedButton.svelte  points to Set up WeForge instead of radicle.dev
 src/views/repos/Layout.svelte  adds the Built on Radicle Explorer line and drops the node switcher
 src/views/repos/Release/DownloadButton.svelte  drops the link to the Radicle Artifact CLI repository
-src/views/users/View.svelte  points to Set up WeForge instead of radicle.dev, adds the Built on Radicle Explorer line and drops the node switcher
+src/views/users/View.svelte  adds the Built on Radicle Explorer line and drops the node switcher
 tests/e2e/explore.spec.ts  finds the breadcrumb link among two named Explore now that the site navigation shows on every route
 tests/e2e/marketing.spec.ts  tests the WeForge marketing pages
 tests/e2e/node.spec.ts  drops the tests of the removed node switcher
-tests/e2e/repo.spec.ts  expects the Set up WeForge wording
 tests/e2e/router.spec.ts  expects WeForge page titles and reaches the node page through the site navigation
 tests/e2e/search.spec.ts  opens the search from its header button, since the site navigation holds the centre of the header
 tests/e2e/theme.spec.ts  expects the WeForge palette and Fira Code

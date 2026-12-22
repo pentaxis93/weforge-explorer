@@ -129,9 +129,9 @@
             </Button>
             <div slot="popover" style:width="16rem">
               <span class="follow-label">
-                <ExternalLink href="/#get-started">
-                  Set up WeForge
-                </ExternalLink>, then start following this user with:
+                Use the <ExternalLink href="https://radicle.dev">
+                  Radicle CLI
+                </ExternalLink> to start following this user.
               </span>
               <span class="follow-label">
                 Following a user ensures that their contributions are fetched

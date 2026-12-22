@@ -56,8 +56,9 @@
 
   <div slot="popover" style:width="auto">
     <span class="seed-label">
-      <ExternalLink href="/#get-started">Set up WeForge</ExternalLink>, then
-      start seeding this repository with:
+      Use the <ExternalLink href="https://radicle.dev">
+        Radicle CLI
+      </ExternalLink> to start seeding this repository.
     </span>
     <Command command={`rad seed ${repoId}`} />
   </div>
