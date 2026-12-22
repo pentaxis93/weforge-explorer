@@ -56,5 +56,5 @@
   <h2 class="txt-section">{whyRadicle.title}</h2>
   <p class="first txt-title-l">{whyRadicle.first}</p>
   <p class="rest txt-lead">{whyRadicle.rest}</p>
-  <a class="section-link" href={aboutPath} use:link>The longer story →</a>
+  <a class="section-link" href={aboutPath} use:link>{whyRadicle.more}</a>
 </div>

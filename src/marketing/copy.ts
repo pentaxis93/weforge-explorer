@@ -115,4 +115,5 @@ export const whyRadicle = {
   title: "Why Radicle",
   first: "A repository that carries its own record.",
   rest: "On Radicle, a repository holds its issues, patches, and reviews beside its code, each signed by the key that made it. Any node can keep a copy and check every signature, so the forge’s record does not depend on our server.",
+  more: "The choices behind it →",
 };

@@ -109,7 +109,8 @@ test("marketing sub-routes resolve in landing mode", async ({ page }) => {
   await page.goto("/about", { waitUntil: "domcontentloaded" });
   await expect(
     page.getByRole("heading", {
-      name: "What will all this intelligence build?",
+      name: "About WeForge",
+      level: 1,
     }),
   ).toBeVisible();
 
@@ -148,7 +149,8 @@ test("mobile navigation menu links between marketing pages", async ({
   await expect(page).toHaveURL("/about");
   await expect(
     page.getByRole("heading", {
-      name: "What will all this intelligence build?",
+      name: "About WeForge",
+      level: 1,
     }),
   ).toBeVisible();
 });
@@ -188,7 +190,7 @@ test("served HTML carries each marketing page's text", async ({ request }) => {
     ["/", "Our own"],
     ["/", "and the forge where its work lives."],
     ["/", "Built on independent work"],
-    ["/about", "What will all this intelligence build?"],
+    ["/about", "About WeForge"],
     ["/pages", "WeForge Pages"],
     ["/terms", "Terms and Privacy"],
   ]) {
@@ -207,7 +209,7 @@ test.describe("without JavaScript", () => {
 
   for (const [path, heading] of [
     ["/", "Our own software factory, and the forge where its work lives."],
-    ["/about", "What will all this intelligence build?"],
+    ["/about", "About WeForge"],
     ["/pages", "WeForge Pages"],
     ["/terms", "Terms and Privacy"],
   ]) {

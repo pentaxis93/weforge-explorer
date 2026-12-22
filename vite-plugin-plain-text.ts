@@ -132,7 +132,7 @@ ${parts}
 <h2>${escape(whyRadicle.title)}</h2>
 <p>${escape(whyRadicle.first)}</p>
 <p>${escape(whyRadicle.rest)}</p>
-<p>${link("/about", "The longer story →")}</p>`);
+<p>${link("/about", whyRadicle.more)}</p>`);
 }
 
 export type DocsText = { title: string; description: string; html: string };
