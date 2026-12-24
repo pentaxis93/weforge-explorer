@@ -133,11 +133,10 @@ several declare it, the one the record names publishes there.
 Anyone can read a repository's Pages status at
 `https://pages.weforge.build/status/rad:<rid>.json`: each derived address,
 label, and domain with its state, its `pages` commit, and the reason for it.
-`weforge status` reads it; it ships only in the release candidate `0.2.0-rc.1`,
-installed with the `install.sh` at
-`https://weforge.build/releases/weforge/0.2.0-rc.1/`, and the release `0.1.0`
-does not carry it. A missing document means the repository does not declare
-Pages, or the declaration was pushed after the last poll; allow one poll.
+`weforge status` reads it; it ships in the release `0.2.0`, which
+`https://weforge.build/install.sh` installs. A missing document means the
+repository does not declare Pages, or the declaration was pushed after the last
+poll; allow one poll.
 
 ## Site files and limits
 

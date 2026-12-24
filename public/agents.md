@@ -195,11 +195,9 @@ not `true` or `false`, turns every site off, the derived address included.
 There is no public write request or publishing credential.
 `https://pages.weforge.build/status/<rid>.json` reports each name's state; a
 missing document means the repository does not declare Pages or the declaration
-was pushed after the last poll. `weforge status` reads it in the release
-candidate `0.2.0-rc.1`, installed with the `install.sh` at
-`https://weforge.build/releases/weforge/0.2.0-rc.1/`; the release `0.1.0` that
-`install.sh` installs does not carry it. The label rules, site files, limits, and
-cookies are at https://weforge.build/pages.
+was pushed after the last poll. `weforge status` reads it; it ships in the
+release `0.2.0`, which `https://weforge.build/install.sh` installs. The label
+rules, site files, limits, and cookies are at https://weforge.build/pages.
 
 ## Trust and identity
 
