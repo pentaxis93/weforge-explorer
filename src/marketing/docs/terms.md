@@ -6,7 +6,7 @@
 
 # Notice
 
-*Updated December 22, 2026*
+*Updated December 26, 2026*
 
 WeForge runs the Radicle seed at `seed.weforge.build`, which holds the
 repositories of WeForge and of its operator's other projects; weforge.build,
@@ -37,12 +37,13 @@ weforge.build stores, such as your theme, stays in your browser.
 ## What is recorded
 
 Your web requests pass through a router that keeps no log and passes your IP
-address to none of the servers behind it. Their web servers keep no log of
-requests. Their errors go to each server's journal, and the seed's API may note
-requests in the seed's journal, all without your IP address. Each journal is
-set to drop entries after 14 days, or sooner when it is full. If you run a
-Radicle node that connects to the seed, the seed may note its IP address there
-too.
+address to none of the servers behind it. Their web servers keep a log of
+requests for about three months: the time, what was asked for, what your
+browser sent with it and how it was answered, without your IP address. Their
+errors go to each server's journal, and the seed's API may note requests in
+the seed's journal, all without your IP address. Each journal is set to drop
+entries after 14 days, or sooner when it is full. If you run a Radicle node
+that connects to the seed, the seed may note its IP address there too.
 
 ## Contact
 
